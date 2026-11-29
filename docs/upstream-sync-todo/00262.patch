@@ -1,0 +1,22 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransactionPeer.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransactionPeer.kt
+index 410ff7895a6dfe18ce8afb1135a94ca19d3535ae..89f5cd80052ebcc8bf262d6dbb2b91eb1926d31d 100644
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransactionPeer.kt
++++ b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransactionPeer.kt
+@@ -134,4 +134,17 @@ public sealed class TlGen_WalletTransactionPeer : TlGen_Object {
+       public const val MAGIC: UInt = 0xF4729499U
+     }
+   }
++
++  public data class TL_walletTransactionPeerOnchainGift(
++    public val action: TlGen_WalletOnchainGiftAction,
++  ) : TlGen_WalletTransactionPeer() {
++    public override fun serializeToStream(stream: OutputSerializedData) {
++      stream.writeInt32(MAGIC.toInt())
++      action.serializeToStream(stream)
++    }
++
++    public companion object {
++      public const val MAGIC: UInt = 0x4AF4AFF8U
++    }
++  }
+ }

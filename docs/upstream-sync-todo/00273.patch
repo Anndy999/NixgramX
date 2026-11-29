@@ -1,0 +1,96 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Dialogs.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Dialogs.kt
+index aec22d329374763704236e3a1016432f12d903a9..2a0c643be94cb54059bcfb26aca6d1c0bee9a4b2 100644
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Dialogs.kt
++++ b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Dialogs.kt
+@@ -8,14 +8,37 @@ import org.telegram.tgnet.model.TlGen_Object
+ import org.telegram.tgnet.model.TlGen_Vector
+ 
+ public sealed class TlGen_messages_Dialogs : TlGen_Object {
++  public data class TL_messages_dialogsNotModified(
++    public val count: Int,
++  ) : TlGen_messages_Dialogs() {
++    public override fun serializeToStream(stream: OutputSerializedData) {
++      stream.writeInt32(MAGIC.toInt())
++      stream.writeInt32(count)
++    }
++
++    public companion object {
++      public const val MAGIC: UInt = 0xF0E3E596U
++    }
++  }
++
+   public data class TL_messages_dialogs(
++    public val topics: List<TlGen_ForumTopic>?,
+     public val dialogs: List<TlGen_Dialog>,
+     public val messages: List<TlGen_Message>,
+     public val chats: List<TlGen_Chat>,
+     public val users: List<TlGen_User>,
+   ) : TlGen_messages_Dialogs() {
++    internal val flags: UInt
++      get() {
++        var result = 0U
++        if (topics != null) result = result or 1U
++        return result
++      }
++
+     public override fun serializeToStream(stream: OutputSerializedData) {
+       stream.writeInt32(MAGIC.toInt())
++      stream.writeInt32(flags.toInt())
++      topics?.let { TlGen_Vector.serialize(stream, it) }
+       TlGen_Vector.serialize(stream, dialogs)
+       TlGen_Vector.serialize(stream, messages)
+       TlGen_Vector.serialize(stream, chats)
+@@ -23,20 +46,30 @@ public sealed class TlGen_messages_Dialogs : TlGen_Object {
+     }
+ 
+     public companion object {
+-      public const val MAGIC: UInt = 0x15BA6C40U
++      public const val MAGIC: UInt = 0x2DFDD993U
+     }
+   }
+ 
+   public data class TL_messages_dialogsSlice(
+     public val count: Int,
++    public val topics: List<TlGen_ForumTopic>?,
+     public val dialogs: List<TlGen_Dialog>,
+     public val messages: List<TlGen_Message>,
+     public val chats: List<TlGen_Chat>,
+     public val users: List<TlGen_User>,
+   ) : TlGen_messages_Dialogs() {
++    internal val flags: UInt
++      get() {
++        var result = 0U
++        if (topics != null) result = result or 1U
++        return result
++      }
++
+     public override fun serializeToStream(stream: OutputSerializedData) {
+       stream.writeInt32(MAGIC.toInt())
++      stream.writeInt32(flags.toInt())
+       stream.writeInt32(count)
++      topics?.let { TlGen_Vector.serialize(stream, it) }
+       TlGen_Vector.serialize(stream, dialogs)
+       TlGen_Vector.serialize(stream, messages)
+       TlGen_Vector.serialize(stream, chats)
+@@ -44,20 +77,7 @@ public sealed class TlGen_messages_Dialogs : TlGen_Object {
+     }
+ 
+     public companion object {
+-      public const val MAGIC: UInt = 0x71E094F3U
+-    }
+-  }
+-
+-  public data class TL_messages_dialogsNotModified(
+-    public val count: Int,
+-  ) : TlGen_messages_Dialogs() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeInt32(count)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0xF0E3E596U
++      public const val MAGIC: UInt = 0xD1747044U
+     }
+   }
+ }

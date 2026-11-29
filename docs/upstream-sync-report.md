@@ -2,1285 +2,341 @@
 # Telegram Upstream Sync
 
 ## From
-- Telegram old base version: 13.1.1
-- old commit: 3de37c8cfb039452be7398909461da6288babf15
+- Telegram old base version: 13.2.2
+- old commit: 21f7d109da6ab3506c9e9577f98c6a38771ab335
 
 ## To
-- Telegram new version: 13.2.2
-- new build: 7303
-- new commit: 21f7d109da6ab3506c9e9577f98c6a38771ab335
+- Telegram new version: 13.3.1
+- new build: 7346
+- new commit: 5fc363df8fdccbe9bf636a4be1a958c2832f3cd5
 
 ## Sync result
-- changed files count: 1147
-- clean applied files: 991
-- conflict/adaptation files: 156
+- changed files count: 287
+- clean applied files: 226
+- conflict/adaptation files: 61
 
 ## Clean applied files
 - .gitmodules
 - TMessagesProj/jni/CMakeLists.txt
-- TMessagesProj/jni/TgNetWrapper.cpp
-- TMessagesProj/jni/prebuild/build_env.txt
-- TMessagesProj/jni/prebuild/build_ffmpeg.sh
-- TMessagesProj/jni/prebuild/build_prisma.sh
-- TMessagesProj/jni/prebuild/include/arm64-v8a/libavutil/ffversion.h
-- TMessagesProj/jni/prebuild/include/armeabi-v7a/libavutil/ffversion.h
-- TMessagesProj/jni/prebuild/include/x86/libavutil/ffversion.h
-- TMessagesProj/jni/prebuild/include/x86_64/libavutil/ffversion.h
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libavcodec.a
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libavformat.a
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libavutil.a
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libprisma.a
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libswresample.a
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libswscale.a
-- TMessagesProj/jni/prebuild/lib/arm64-v8a/libvpx.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libavcodec.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libavformat.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libavutil.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libprisma.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libswresample.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libswscale.a
-- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libvpx.a
-- TMessagesProj/jni/prebuild/lib/x86/libavcodec.a
-- TMessagesProj/jni/prebuild/lib/x86/libavformat.a
-- TMessagesProj/jni/prebuild/lib/x86/libavutil.a
-- TMessagesProj/jni/prebuild/lib/x86/libprisma.a
-- TMessagesProj/jni/prebuild/lib/x86/libswresample.a
-- TMessagesProj/jni/prebuild/lib/x86/libswscale.a
-- TMessagesProj/jni/prebuild/lib/x86/libvpx.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libavcodec.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libavformat.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libavutil.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libprisma.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libswresample.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libswscale.a
-- TMessagesProj/jni/prebuild/lib/x86_64/libvpx.a
-- TMessagesProj/jni/prebuild/patches/ffmpeg/0001-avutil-encryption_info-avoid-stack-exhaustion-freein.patch
-- TMessagesProj/jni/prebuild/patches/ffmpeg/0002-avcodec-hevc-reject-a-slice-whose-layer-is-not-in-th.patch
-- TMessagesProj/jni/prisma/CMakeLists.txt
-- TMessagesProj/jni/prisma/bridge/PrismaEngine.cpp
-- TMessagesProj/jni/prisma/generate.js
-- TMessagesProj/jni/prisma/libprisma/Highlight.h
-- TMessagesProj/jni/prisma/libprisma/SyntaxHighlighter.cpp
-- TMessagesProj/jni/prisma/libprisma/SyntaxHighlighter.h
-- TMessagesProj/jni/tgcalls
-- TMessagesProj/jni/tgnet/ConnectionsManager.cpp
-- TMessagesProj/jni/tgnet/ConnectionsManager.h
-- TMessagesProj/jni/tgnet/Defines.h
-- TMessagesProj/jni/tgnet/MTProtoScheme.cpp
-- TMessagesProj/jni/tgnet/NativeByteBuffer.cpp
-- TMessagesProj/jni/tgnet/Request.h
-- TMessagesProj/jni/third_party/ffmpeg
-- TMessagesProj/jni/third_party/libprisma
-- TMessagesProj/jni/third_party/libvpx
-- TMessagesProj/jni/twidget/exports.map
+- TMessagesProj/jni/prebuild/build_all.sh
+- TMessagesProj/jni/prebuild/build_tinyasr.sh
+- TMessagesProj/jni/prebuild/build_tinylid.sh
+- TMessagesProj/jni/prebuild/include/tinyasr/tinyasr.h
+- TMessagesProj/jni/prebuild/lib/arm64-v8a/libtinyasr.a
+- TMessagesProj/jni/prebuild/lib/arm64-v8a/libtinylid.a
+- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libtinyasr.a
+- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libtinylid.a
+- TMessagesProj/jni/prebuild/lib/x86/libtinyasr.a
+- TMessagesProj/jni/prebuild/lib/x86/libtinylid.a
+- TMessagesProj/jni/prebuild/lib/x86_64/libtinyasr.a
+- TMessagesProj/jni/prebuild/lib/x86_64/libtinylid.a
+- TMessagesProj/jni/tinyasr
+- TMessagesProj/jni/tinyasr_jni.c
+- TMessagesProj/jni/tinylid
+- TMessagesProj/jni/tinylid_jni.c
 - TMessagesProj/jni/twidget/patches/README.md
-- TMessagesProj/jni/twidget/patches/tests/canvas-aspect.html
 - TMessagesProj/jni/twidget/twidget
 - TMessagesProj/jni/twidget/twidget-bridge.cpp
-- TMessagesProj/jni/twidget/twidget-bridge.h
 - TMessagesProj/jni/twidget/twidget-client.cpp
-- TMessagesProj/jni/twidget/twidget-onload.cpp
 - TMessagesProj/jni/twidget/twidget-seccomp.cpp
-- TMessagesProj/jni/twidget/twidget.cmake
 - TMessagesProj/jni/twidget/widget-sandbox
-- TMessagesProj/jni/voip/webrtc/modules/audio_coding/neteq/normal.cc
-- TMessagesProj/jni/voip/webrtc/modules/audio_coding/neteq/normal.h
-- TMessagesProj/jni/voip/webrtc/modules/audio_coding/neteq/normal_unittest.cc
+- TMessagesProj/jni/voip/org_telegram_messenger_voip_Instance.cpp
+- TMessagesProj/jni/wallet/WalletEngineBridge.cpp
+- TMessagesProj/proguard-rules.pro
 - TMessagesProj/src/main/aidl/org/telegram/utils/twidget/IWidgetEngine.aidl
 - TMessagesProj/src/main/aidl/org/telegram/utils/twidget/IWidgetEngineCallback.aidl
 - TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/renderer-bundle.js
-- TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/sandbox-bundle.js
 - TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/sandbox-bundle.qbc
 - TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/validator-bundle.js
 - TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/validator-bundle.qbc
 - TMessagesProj/src/main/assets/WidgetSandbox/manifest.txt
 - TMessagesProj/src/main/assets/darkblue.attheme
-- TMessagesProj/src/main/assets/grammars.dat
 - TMessagesProj/src/main/assets/night.attheme
-- TMessagesProj/src/main/java/androidx/recyclerview/widget/RecyclerView.java
-- TMessagesProj/src/main/java/androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate.java
-- TMessagesProj/src/main/java/me/vkryl/android/animator/FactorAnimator.java
-- TMessagesProj/src/main/java/me/vkryl/core/reference/ReferenceList.java
-- TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+- TMessagesProj/src/main/java/androidx/recyclerview/widget/LinearLayoutManager.java
 - TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ChatObject.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ChatThemeController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ChatsWidgetService.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/DatabaseMigrationHelper.java
-- TMessagesProj/src/main/java/org/telegram/messenger/DispatchQueue2.java
-- TMessagesProj/src/main/java/org/telegram/messenger/DownloadSpeedEstimator.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FactCheckController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FeedWidgetService.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FileLoaderPriorityQueue.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FileLog.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FilePathDatabase.java
-- TMessagesProj/src/main/java/org/telegram/messenger/HeifMotionPhoto.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-- TMessagesProj/src/main/java/org/telegram/messenger/ImportingService.java
-- TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java
-- TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/LocationController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/LocationSharingService.java
+- TMessagesProj/src/main/java/org/telegram/messenger/GoogleMapsProvider.java
+- TMessagesProj/src/main/java/org/telegram/messenger/IMapsProvider.java
+- TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
+- TMessagesProj/src/main/java/org/telegram/messenger/MessageCustomParamsHelper.java
+- TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 - TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 - TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
 - TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java
-- TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-- TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
-- TMessagesProj/src/main/java/org/telegram/messenger/StatsController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/TopicsController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/TranslateController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
-- TMessagesProj/src/main/java/org/telegram/messenger/UserObject.java
-- TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java
 - TMessagesProj/src/main/java/org/telegram/messenger/VideoEncodingService.java
-- TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java
-- TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java
-- TMessagesProj/src/main/java/org/telegram/messenger/car/HomeScreen.java
-- TMessagesProj/src/main/java/org/telegram/messenger/car/MusicSongsScreen.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/PipActivityContentLayout.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/PipActivityController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/PipActivityHandler.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/PipSource.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/PipSourceContentView.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/activity/IPipActivity.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/activity/IPipActivityActionListener.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/activity/IPipActivityAnimationListener.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/activity/IPipActivityHandler.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/activity/IPipActivityListener.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/source/IPipSourceDelegate.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourceHandlerState2.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourceSnapshot.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/PipActions.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/PipDuration.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/PipPermissions.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/PipPositionObserver.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/PipSourceParams.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/PipUtils.java
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/utils/Trigger.java
-- TMessagesProj/src/main/java/org/telegram/messenger/postdrawcompat/OnPostDrawListener.java
-- TMessagesProj/src/main/java/org/telegram/messenger/postdrawcompat/ViewOnPostDraw.java
-- TMessagesProj/src/main/java/org/telegram/messenger/utils/BitmapsCache.java
-- TMessagesProj/src/main/java/org/telegram/messenger/utils/Choreographer60FpsContent.java
-- TMessagesProj/src/main/java/org/telegram/messenger/utils/OnPostDrawView.java
-- TMessagesProj/src/main/java/org/telegram/messenger/utils/ViewOutlineProviderImpl.java
-- TMessagesProj/src/main/java/org/telegram/messenger/utils/tlutils/TlUtils.java
-- TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java
-- TMessagesProj/src/main/java/org/telegram/messenger/video/OutputSurface.java
-- TMessagesProj/src/main/java/org/telegram/messenger/video/VideoAds.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/GroupCallMessagesController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPGroupNotification.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
+- TMessagesProj/src/main/java/org/telegram/messenger/VoiceLiveTap.java
+- TMessagesProj/src/main/java/org/telegram/messenger/utils/CompassHeading.java
+- TMessagesProj/src/main/java/org/telegram/messenger/utils/tlutils/AmountUtils.java
+- TMessagesProj/src/main/java/org/telegram/messenger/voip/NativeInstance.java
 - TMessagesProj/src/main/java/org/telegram/tgnet/TLRPC.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/Vector.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_aicompose.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_bots.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_forum.java
 - TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_iv.java
-- TMessagesProj/src/main/java/org/telegram/ui/AccountFrozenAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarAnimatedSubtitleOverlayContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuSlider.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_stars.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_wallet.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuSubItem.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialog.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialogDecor.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheetTabDialog.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheetTabs.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/FloatingToolbar.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/MenuOverlayHost.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/MessageDrawable.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarDoneButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenu.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenuItem.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenuOverlay.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleButtonMenuHost.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeBind.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 - TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeColors.java
-- TMessagesProj/src/main/java/org/telegram/ui/ActionIntroActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/BaseLocationAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/ContactsAdapter.java
 - TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/FiltersView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/LocationActivityAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/LocationActivitySearchAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/MentionsAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/MessagesSearchAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/SearchAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/StickersAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Adapters/StickersSearchAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/ArchiveSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ArchivedStickersActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
 - TMessagesProj/src/main/java/org/telegram/ui/AudioRecorderSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/AutoDeleteMessagesActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/AvatarPreviewer.java
-- TMessagesProj/src/main/java/org/telegram/ui/BasePermissionsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/BlurSettingsBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/BoostsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/AwayMessagesActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/BusinessBotButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/BusinessIntroActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/BusinessLinksActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/BusinessLinksEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/BusinessRecipientsHelper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/ChatAttachAlertQuickRepliesLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/ChatbotSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/ChatbotsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/GreetMessagesActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/LocationActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/OpeningHoursActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/OpeningHoursDayActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/ProfileHoursCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/ProfileLocationCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/QuickRepliesActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/QuickRepliesEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Business/TimezoneSelector.java
-- TMessagesProj/src/main/java/org/telegram/ui/CacheChatsExceptionsFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/CachedMediaLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/CameraScanActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ActiveGiftAuctionsHintCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ArchiveHintInnerCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ArchivedStickerSetCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AudioPlayerCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AvailableReactionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/BotButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/BotSwitchCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/BrightnessControlCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/BotAskCellDrawable.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatLoadingCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageAccessibilityNodeProvider.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageAudio.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageBotButtons.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageContact.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageFactCheck.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageLinkPreview.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageLocation.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePhoneCall.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageTransitionParams.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatUnreadCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/CheckBoxCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/CheckBoxUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/CollapseTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ContextLinkCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/CreationTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogRadioCell.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsEmptyCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsHintCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/EditEmojiTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/EditTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/EditTextSettingsCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/EmojiReplacementCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeaturedStickerSetCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeaturedStickerSetCell2.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeaturedStickerSetInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/GraySectionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateSectionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/HashtagSearchCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/HeaderCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/HintDialogCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/InviteUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/JoinSheetUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/LanguageCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/LetterSectionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationDirectionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/MaxFileSizeCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/NotificationsCheckCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/PaymentInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPermissionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoEditToolCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/PollCreateCheckCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/PollEditTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileSearchCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/RadioCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/RadioColorCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ReactedUserHolderView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/RecurrentPaymentsAcceptCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/RequestPeerRequirementsCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SendLocationCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SettingsSearchCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SettingsSuggestionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareTopicCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedAudioCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedMediaSectionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SlideIntChooseView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/StatisticPostInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetGroupInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetNameCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextBlockCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckBoxCell.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckCell2.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckbox2Cell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextColorCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextInfoPrivacyCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextPriceCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextRadioCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextRightIconCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextSelectionHelper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextSettingsCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemePreviewMessagesCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeTypeCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemesHorizontalListCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TooManyCommunitiesHintCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TopicExceptionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TopicSearchCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/UnconfirmedAuthHintCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell2.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/UserInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/WallpaperCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChangeBioActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChangeNameActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChangeUsernameActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Charts/BaseChartView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Charts/view_data/ChartHeaderView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Charts/view_data/LegendSignatureView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Charts/view_data/PieLegendView.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChatEditTypeActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChatLinkActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChatPullingDownDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChatReactionsEditActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChatRightsEditActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ChatUsersActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/CodeNumberField.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/AIEditorAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedAvatarContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedClickableSmallTextView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AppIconBulletinLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ArchiveHelp.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AutoDeletePopupWrapper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarConstructorFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarConstructorPreviewCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/BackButtonMenu.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/BottomPagerTabs.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/BottomSheetLayouted.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/BottomSheetWithRecyclerListView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AiAlways.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedTextView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/Bulletin.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/BulletinFactory.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/CacheChart.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterTopView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterViewAnimatedIconView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertAudioLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertColorsLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertContactsLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertGramLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayoutPreview.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPollLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatBigEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatNotificationsPopupWrapper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatReplyContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatThemeBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/CheckBox2.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChecksHintView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ClearHistoryAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ColorPicker.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ContactsEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ContextProgressView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/CreateBotAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/CreateGroupCallBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/CreateRtmpStreamBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/CustomPhoneKeyboardView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DeleteMessagesBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DialogCellTags.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DialogsActivityStatusLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DialogsActivityTopPanelLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DotDividerSpan.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DownloadsInfoBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DrawingInBackgroundThreadDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatScrimPopupContainerLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/DialogsItemAnimator.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEmoji.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EmbedBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiTabsStrip.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EmptyTextProgressView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FlickerLoadingView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FloatingDebug/FloatingDebugView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FolderBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Forum/ForumUtilities.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Forum/MessageTopicButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GalleryEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GigagroupConvertAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallFullscreenAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallPip.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallPipAlertView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallPipButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallRecordAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCreateCheckBox.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCreateSpan.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GroupVoipInviteAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/GuardBotReplaceSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/HashtagActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/HashtagHistoryView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/HintView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ImportingAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraViewBase.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/InviteLinkBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/InviteMembersBottomSheet.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/JoinCallAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/JoinCallByUrlAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/JoinGroupAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/JoinToSendSettingsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/LetterDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/LinkActionView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/LoginOrView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MapGlassSnapshot.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MarkdownParser.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MemberRequestsBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MentionsContainerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MenuToItemOptions.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MessageContainsEmojiButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePrivateSeenView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MultilineTextCheckCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/NestedRecyclerCoordinatorLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/NestedScrollCoupling.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/NestedSizeNotifierLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/NumberPicker.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/OutlineEditText.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/OutlineTextContainerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PagerSlidingTabStrip.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/LPhotoPaintView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/MaskPaintView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/MessageEntityView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/PaintTextOptionsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/PaintTypefaceListView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/StickerMakerView.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PermanentLinkBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PermissionRequest.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoFilterView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoViewerCaptionEnterView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoViewerWebView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PickerBottomLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PipRoundVideoView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PollVotesAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PopupAudioView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/AboutPremiumView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/FeaturesPageView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/GLIcon/GLIconTextureView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/GiftPremiumBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/LimitReachedBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumButtonView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumFeatureBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumGiftHeaderCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumGiftTierCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumNotAvailableBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumPreviewBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumStickersPreviewRecycler.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumTierCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/SpeedLineParticles.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/StarParticlesView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/VideoScreenPreview.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/PillMenu.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/BoostDialogs.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/BoostViaGiftsBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/PremiumPreviewGiftSentBottomSheet.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/ReassignBoostBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/SelectorBottomSheet.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/UserSelectorBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/adapters/BoostAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/adapters/GiftInfoAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/adapters/SelectorAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/ActionBtnCell.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/BaseCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/BoostTypeCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/BoostTypeSingleCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/ChatCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/DateEndCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/DurationCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/EnterPrizeCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/HeaderCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/LinkCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/ParticipantsTypeCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/SliderCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/StarGiveawayOptionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/SubtitleWithCounterCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/TableCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/TextInfoCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorHeaderCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorLetterCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorSearchCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/statistics/GiftedUserCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGooeyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileMusicView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ProximitySheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/QRCodeBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/QuoteHighlight.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RLottieDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RadialProgressView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RadioButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ReactedHeaderView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ReactedUsersListView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionTabHolderView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/AddReactionsSpan.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/BackSpaceButtonView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/CustomEmojiReactionsWindow.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/CustomReactionEditText.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsLayoutInBubble.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerAnimationScrollHelper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerPagerModel.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerPagerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerViewportFrameLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ReplyMessageLine.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ReportAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RichWidgetBlock.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RoundVideoSettings.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ScrimOptions.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SearchDownloadsContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SearchField.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SearchTagsList.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SectionsScrollView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SelectSendAsPremiumHintBulletinLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectPopup.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ShareTopView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaFastScrollTooltip.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SharingLocationsAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SiblingRecyclerPagerLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SnowflakesEffect.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SpeedIconDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StarRatingView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickerEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickerImageView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickerMasksAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickerTabView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickersArchiveAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickersDialogs.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StorageDiagramView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TableColumnBalancer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TableLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TableView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TagEditCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TermsOfServiceView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TextHelper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TextSelectionHint.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ThemeEditorView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ThemeRevealView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ThemeSmallPreviewView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TopViewCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TopicButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TopicSeparator.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/RecordedAudioPlayerView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/Stardust.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/SuggestEmojiView.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsSidePanel.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TransformableLoginButtonView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert2.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert3.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TrendingStickersAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TrendingStickersLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalAdapter.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalRecyclerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/UsersAlertBase.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VectorAvatarThumbDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoSeekPreviewImage.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoTimelineView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/WebPagePreviewView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/WebPlayerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/WidgetInlinePreview.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/WidgetSandboxPlayer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/BlurredBackgroundDrawableViewFactory.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/BlurredBackgroundWithFadeDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/DownscaleScrollableNoiseSuppressor.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/LiquidGlassEffect.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/StrokeDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawableRenderNode.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawableSource.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/GlassRim.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/GlassRimRenderer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/BlurredBackgroundColorProvider.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/BlurredBackgroundColorProviderThemed.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/impl/BlurredBackgroundProviderImpl.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/source/BlurredBackgroundSource.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/source/BlurredBackgroundSourceBitmap.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/source/BlurredBackgroundSourceColor.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/source/BlurredBackgroundSourceRenderNode.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/source/BlurredBackgroundSourceWrapped.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatInputViewsContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ViewPositionWatcher.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/WallpaperBitmapProvider.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityActionsButtonsLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/conference/message/GroupCallMessageCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/emojiview/FoundStickerPackButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/emojiview/FoundStickerPackCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/emojiview/FoundStickerPacksHeaderCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/PollAddOptionFieldLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/PollAttachButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/RecentVotersCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/attached/PollAttachedMediaFile.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/sheets/CountrySelectBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/sheets/PollStatisticsBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/CallPipActions.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/CallPipAvatarView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/CallPipSelfView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/CallSystemPipView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/GroupCallMiniTextureView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/UnreadCounterTextView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voice/NewVoice.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voice/VoiceTextPanel.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voice/VoiceTranscriber.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/voip/GroupCallPipContent.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/GroupCallRenderersContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PipEglRenderer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialog.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialogNew.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/RTMPStreamPipOverlay.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/RtmpStreamPipContent.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPPiPView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPPipContent.java
-- TMessagesProj/src/main/java/org/telegram/ui/ComposeDrawable.java
-- TMessagesProj/src/main/java/org/telegram/ui/ContactAddActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ContentPreviewViewer.java
-- TMessagesProj/src/main/java/org/telegram/ui/CountrySelectActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/CreateGroupCallSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/CreateTopicEmptyView.java
-- TMessagesProj/src/main/java/org/telegram/ui/DataAutoDownloadActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/DataSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/DataUsage2Activity.java
-- TMessagesProj/src/main/java/org/telegram/ui/DataUsageActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/DatabaseMigrationHint.java
-- TMessagesProj/src/main/java/org/telegram/ui/DebugRecordingCanvasReplayFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/DebugSettingsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/LiveCaptionsDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/LiveCaptionsView.java
 - TMessagesProj/src/main/java/org/telegram/ui/DefaultThemesPreviewCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Delegates/ChatActivityMemberRequestsDelegate.java
-- TMessagesProj/src/main/java/org/telegram/ui/Delegates/MemberRequestsDelegate.java
-- TMessagesProj/src/main/java/org/telegram/ui/DialogCacheBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/DialogOrContactPickerActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/EditWidgetActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/EmojiAnimationsOverlay.java
-- TMessagesProj/src/main/java/org/telegram/ui/EnableTopicsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ExternalActionActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/FeaturedStickersActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/FilterChatlistActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/FilteredSearchView.java
-- TMessagesProj/src/main/java/org/telegram/ui/FragmentUsernameBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/GLIconSettingsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/ActiveAuctionsSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/AuctionBidSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/AuctionJoinSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/AuctionWearingSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftMessageBottomSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/Dictation.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAi.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAsr.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAudio.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationController.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationControlsView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationGlow.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationGlowConfig.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationLanguages.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationLid.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationModels.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationOverlay.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationRebuild.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationRecognizer.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationTextAnimator.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationTranscript.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/GlassLight.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/LiveCaptions.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/SpeechPrivacySheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/SpeechSettingsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftMarketMorphMenu.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftRecipientSheet.java
 - TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/OnchainGiftConfirmSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/OnchainGiftOffers.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/OnchainGiftSale.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/OnchainOfferSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/OnchainSellPriceSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java
 - TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/SelectGiftsBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/SendGiftSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/GradientHeaderActivity.java
 - TMessagesProj/src/main/java/org/telegram/ui/GroupCallActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/GroupCallSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/GroupColorActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/GroupInviteActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/GroupStickersActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/HeaderSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/InviteContactsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/KeepMediaPopupView.java
-- TMessagesProj/src/main/java/org/telegram/ui/LinkEditActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ManageLinksActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/MessageAuthorView.java
+- TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+- TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java
 - TMessagesProj/src/main/java/org/telegram/ui/MessageSendPreview.java
-- TMessagesProj/src/main/java/org/telegram/ui/MessageStatisticActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/MultiContactsSelectorBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationsCustomSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationsSoundActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/OAuthSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/PasscodeActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PhotoAlbumPickerActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PhotoPickerActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PhotoPickerSearchActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PollCreateActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PollItemMenu.java
-- TMessagesProj/src/main/java/org/telegram/ui/PopupNotificationActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PostSuggestionsEditActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PremiumFeatureCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity2.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProfileNotificationsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProfileStoriesCollectionTabs.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProxySettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrEmojiPanel.java
-- TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareServer.java
-- TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java
-- TMessagesProj/src/main/java/org/telegram/ui/QuickRepliesSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ReportBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/RevenueSharingAdsInfoBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/RoundVideoSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/SaveToGallerySettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/SearchAdsInfoBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/SecretVoicePlayer.java
-- TMessagesProj/src/main/java/org/telegram/ui/SelectChatUserSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/SelectStoriesBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/SessionBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/SponsoredMessageInfoView.java
-- TMessagesProj/src/main/java/org/telegram/ui/StakedDiceSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/NestedRecyclerCoordinatorTestActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+- TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stars/BalanceCloud.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stars/BotStarsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/ExplainStarsSheet.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stars/GiftOfferSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/MessageSuggestionOfferSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/SellGiftEnterPriceSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftPreviewSheet.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftUniqueActionLayout.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsIntroActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsReactionsSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/StickersActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/HighlightMessageSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/LiveCommentsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/LivePlayer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/LiveStoryPipContent.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/LiveStoryPipOverlay.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/PublicStoriesList.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/SelfStoryViewsView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StealthModeAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesController.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesUtilities.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesViewPager.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryContainsEmojiButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryFailView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/bots/BotPreviewsEditContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/AlbumButton.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/PeerStoriesView.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/ButtonWithCounterView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/CaptionContainerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/CaptionStory.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/EmojiBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/GalleryListView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/HintView2.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/LivePlayerView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/MultipleStoriesSelector.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/SelectAudioAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryLinkSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryPrivacyBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryRecorder.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryThemeSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryUploadingService.java
 - TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/TestCameraFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/Weather.java
-- TMessagesProj/src/main/java/org/telegram/ui/SuggestClearDatabaseBottomSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/TON/GramEarningsWithdraw.java
 - TMessagesProj/src/main/java/org/telegram/ui/TON/TONIntroActivity.java
 - TMessagesProj/src/main/java/org/telegram/ui/TestActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/TextMessageEnterTransition.java
 - TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ThemePreviewActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ThemeSetUrlActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/TodoItemMenu.java
-- TMessagesProj/src/main/java/org/telegram/ui/TooManyCommunitiesActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/TopicCreateFragment.java
 - TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/TopicsNotifySettingsFragments.java
-- TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationSetupActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/UnlockPremiumView.java
-- TMessagesProj/src/main/java/org/telegram/ui/UsersSelectActivity.java
 - TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/VoIPFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/CollectibleCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceFieldOverlay.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceLive.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceLiveController.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceLiveOverlay.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceLiveResampler.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/CollectibleFlickerCell.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/GramWallet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/GramWalletPolling.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/GramWalletTonConnect.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/GramWalletWidget.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/NewBottomSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/OnchainGiftTransaction.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/PasswordRequest.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/ProfileWalletCardDialog.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/TonBoc.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/TransactionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActionLayout.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletCardComponent.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletImportFragment.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletAddressChipsSpan.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletEngine2.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletGiftCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletGiftStickers.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletKeysBackupFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletMessageHash.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletRecipientView.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSearchTabs.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSecretPhraseFragment.java
 - TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSendEnterAmount.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSendSelectSender.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletTestPhraseFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletTonConnectSessionsFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletWordCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/WallpapersListActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/WearAuthSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/WebAppDisclaimerAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/WebviewActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/AffiliateProgramFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotAdView.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuView.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotDownloads.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotKeyboardView.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotLocation.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotShareSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotStorage.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotVerifySheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotWebViewAttachedSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotWebViewMenuContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotWebViewSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/ChatActivityBotWebViewButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/ChatAttachAlertBotWebViewLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/SetupEmojiStatusSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/SuggestedAffiliateProgramsFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/CommunityCreateActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/CommunityEditActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/CommunityPendingRequestsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/CommunitySheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/CommunityUtils.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/cells/CommunityBanGroupConfirmCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/cells/CommunityLinkView.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/cells/CommunityLinkView2.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/cells/CommunityPendingRequestCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/cells/CommunityRequestsCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/sheet/CommunityAddOptionsSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/community/sheet/CommunityInviteOnlySheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/ChatAttachAlertRichLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichAIComposeSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichAudioCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichButtonRowCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichCaptionController.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichCommand.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichDetailsCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichDetailsEndCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichDividerCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichDocumentCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditText.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditorListView.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichInlineButtonEditor.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichMapCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichMathCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichMediaCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichQuoteAuthorCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichTableCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichTableCellGrid.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichTextCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/recyclerview/ChatListItemAnimator.java
-- TMessagesProj/src/main/java/org/telegram/ui/web/AddressBarList.java
-- TMessagesProj/src/main/java/org/telegram/ui/web/BookmarksFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/web/BotWebViewContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/web/HistoryFragment.java
-- TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java
-- TMessagesProj/src/main/java/org/telegram/utils/code/highlight/CodeHighlighting.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassCaptureSourceCanvas.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassDrawable.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassEngine.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassSettings.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeDirection.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeRangeParams.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSource.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceBitmap.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceColor.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceCrossfade.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceEmpty.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceRenderNode.java
-- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceWrapped.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/FloatingHost.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/MosaicLayout.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/PipAction.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/PipContent.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/PipCoordinator.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/PipEnvironment.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/PipSession.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/PipTextureView.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/SystemHost.java
-- TMessagesProj/src/main/java/org/telegram/utils/pip/SystemPipLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/WidgetConformanceActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/bots/BotInvite.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/audio/AudioCapture.java
 - TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoDiagnostics.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
 - TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoMp4Writer.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoRemuxer.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoTranscoder.java
-- TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetAttackRunner.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetBootRunner.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetCanvas.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetClientNative.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetConformanceRunner.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetDisplayList.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetEngine.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetEngineBackend.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetEnginePreload.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetEngineService.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetFrameNode.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetGate.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetGestureArbiter.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetHostileClientCheck.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetMedia.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetPng.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetRemoteEngine.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetPoolCheck.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxBackend.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxIntl.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxMessage.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxNative.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxPainter.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxResources.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxSession.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxTheme.java
-- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetText.java
-- TMessagesProj/src/main/java/org/webrtc/Camera2Session.java
-- TMessagesProj/src/main/java/org/webrtc/ScreenCapturerAndroid.java
-- TMessagesProj/src/main/res/drawable-hdpi/foursquare.webp
-- TMessagesProj/src/main/res/drawable-hdpi/venue_tooltip.9.png
-- TMessagesProj/src/main/res/drawable-mdpi/foursquare.webp
-- TMessagesProj/src/main/res/drawable-mdpi/venue_tooltip.9.png
-- TMessagesProj/src/main/res/drawable-night-v31/widget_badge_muted_background.xml
-- TMessagesProj/src/main/res/drawable-v31/widget_badge_muted_background.xml
-- TMessagesProj/src/main/res/drawable-xhdpi/foursquare.webp
-- TMessagesProj/src/main/res/drawable-xhdpi/venue_tooltip.9.png
-- TMessagesProj/src/main/res/drawable-xxhdpi/foursquare.webp
-- TMessagesProj/src/main/res/drawable-xxhdpi/venue_tooltip.9.png
-- TMessagesProj/src/main/res/drawable/location_city.xml
-- TMessagesProj/src/main/res/drawable/location_country.xml
-- TMessagesProj/src/main/res/drawable/menu_sidebar_right.xml
-- TMessagesProj/src/main/res/drawable/pip_camera_off.xml
-- TMessagesProj/src/main/res/drawable/pip_camera_on.xml
-- TMessagesProj/src/main/res/raw/liquid_glass_arrow_shader.agsl
-- TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
-- TMessagesProj/src/main/res/raw/permission_map.svg
-- TMessagesProj/src/main/res/raw/permission_map_dark.svg
-- TMessagesProj/src/main/res/raw/permission_pin.svg
-- TMessagesProj/src/main/res/raw/permission_pin_dark.svg
-- TMessagesProj/src/main/res/raw/tg_keep.xml
-- TMessagesProj/src/main/res/raw/topics_sidebar.json
-- TMessagesProj/src/main/res/raw/webview_ext.js
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetStressRunner.java
+- TMessagesProj/src/main/java/org/webrtc/voiceengine/WebRtcAudioRecord.java
+- TMessagesProj/src/main/res/drawable/input_dictation.xml
+- TMessagesProj/src/main/res/drawable/msg2_speech.xml
+- TMessagesProj/src/main/res/drawable/voice_field_send_text.xml
+- TMessagesProj/src/main/res/drawable/wallet_transaction_reprice.xml
+- TMessagesProj/src/main/res/drawable/wallet_transaction_swap.xml
+- TMessagesProj/src/main/res/raw/chat_audio_record_delete_outline.json
 - TMessagesProj/src/main/res/values/ids.xml
 - gradle.properties
 
-## Conflict/adaptation files — source adaptations completed
-- TMessagesProj/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00001.patch — RESOLVED (#205): added buildFeatures.aidl, cmake targets tmessages.49+twidget, firebase-bom 34.19.0 + firebase-pnv as official; kept Nix identity/signing/version/API wiring, Nix firebase-messaging/crashlytics pins, credentials 1.6.0, android-27 cmake platform; firebase-appindexing stays dropped
-- TMessagesProj/jni/prebuild/build_all.sh — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00004.patch — RESOLVED (#205): dropped build_prisma.sh (prisma now built from source via CMake add_subdirectory); kept Nix list without build_wamr.sh
-- TMessagesProj/proguard-rules.pro — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00072.patch — RESOLVED (#205): added official twidget keep rules; kept Nix broad org.telegram.messenger.* keep (official narrowing not taken: needs R8/device check against Nix reflection hooks) and ThickLanguageIdentifier rule
-- TMessagesProj/src/main/AndroidManifest.xml — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00073.patch — RESOLVED (#205): added WidgetEngineService (:widgets, isolatedProcess, not exported) and BubbleActivity configChanges; LocationSharingService already location-only; ACCESS_BACKGROUND_LOCATION kept until its callers (AlertsCreator / ChatAttachAlertLocationLayout / LocationActivity, other issues) drop the request
-- TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00092.patch — RESOLVED (#205): added SUPPORTS_FPNV, set false for NixgramX (needs own Firebase PNV setup — NEEDS HUMAN); kept Nix SUPPORTS_PASSKEYS logic
-- TMessagesProj/src/main/java/org/telegram/messenger/CaptchaController.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00093.patch — RESOLVED (#209): took official per-request generation/completed model and static native_receivedCaptchaResult(int,int,int,String) matching TgNetWrapper.cpp; kept Nix reCAPTCHA disable (imports/Recaptcha client commented, always RECAPTCHA_FAILED_NO_ACTIVITY)
-- TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00108.patch — RESOLVED (#209): took official big-file 512 KB parts; kept Nix NekoConfig.uploadBoost for non-big files
-- TMessagesProj/src/main/java/org/telegram/messenger/FilesMigrationService.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00109.patch — RESOLVED (#209): official ThemeBind adoption applied; kept Nix BulletinFactory import
-- TMessagesProj/src/main/java/org/telegram/messenger/FirebasePhoneNumberVerificationHelper.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00110.patch — DEFERRED (#205 → #209): new official file depends on ConnectionsManager.RequestException (#209) and is only called from LoginActivity (#209); adding it here would not compile — RESOLVED (#209): added official helper; api_id/api_hash from NekoXConfig like sendCode; inert while BuildVars.SUPPORTS_FPNV=false
-- TMessagesProj/src/main/java/org/telegram/messenger/GoogleLocationProvider.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00111.patch — RESOLVED (#209): took official per-listener LocationCallback map; kept Nix ILocationServiceProvider/PushListenerController.getProvider() wiring
-- TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00119.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00121.patch — RESOLVED (#209): took official caption link-hiding; folded hideLinks into Nix post-text caption cache check (NekoX translate path) instead of official early return
-- TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00126.patch — RESOLVED (#209): took official import cleanup; kept Nix limited-passkey doc, NekoXConfig credentials and android.os.Build use
-- TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java — Upstream deletion overlaps local feature/stability changes; docs/upstream-sync-todo/00153.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00176.patch — RESOLVED (#209): took official RequestException, UploadConnectionsCountPremium and captcha JNI signatures (native_receivedCaptchaResult (IIILjava/lang/String;)V, onCaptchaCheck (IIILjava/lang/String;Ljava/lang/String;)V); kept Nix AyuGhostUtils hooks
-- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_update.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00179.patch — RESOLVED (#209): no Nix delta; official 13.2.x TL_update additions applied as-is
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00181.patch — RESOLVED (#210): took official MenuOverlayHost, centerTitleAndGlass layout and theme updates; kept Nix uniform 23dp glass radius (no forum 18.33dp shape), NaConfig centered title (isCentered(), now laid out with official centering math; width-dp(120) kept), custom title/snowflake changes
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00183.patch — RESOLVED (#210): took official ThemeBind.updateAllForFrame + notifyFragmentsThemeColorsChanged; kept Nix refreshThemeColors() (LaunchActivity didSetNewTheme, ChatAttachAlert window) and spring back animation
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00184.patch — RESOLVED (#210): took official overlay sub menu + selectMenuViewUnder; kept Nix 3000 item-id threshold, toggleSubMenu(…, fromStickersAlert), anchor/sub-item helpers
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00190.patch — RESOLVED (#210): took official simple glass (useSimpleActionBar/simpleActionBar/getListViewForSimpleGlass/onThemeColorsChanged) and restored official per-fragment GlassEngine + performCreateViewImpl (never adopted in Nix, now required by 13.2.x screens); kept Nix helpers, spring back, haptics, status bar luminance
-- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00203.patch — RESOLVED (#210): took official getColorFromTable/Colorable.addColorKeys/theme frame updates; kept Nix hide-dividers in getColor before the table lookup, glass fallbacks, theme names/AMOLED changes
-- TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00250.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AboutLinkCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00252.patch — RESOLVED (#213 remaining cells): official ThemeBind/Colorable/ripple refresh; retained Nix EmojiTextView, BottomBuilder, vibration gate and full-about option
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AccountSelectCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00253.patch — RESOLVED (#213 remaining cells): official ThemeBind; retained EmojiTextView
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AdminedChannelCell.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00255.patch — RESOLVED (#213 remaining cells): official ThemeBind/Colorable and avatar palette hash refresh; no prior Nix source delta
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChannelRecommendationsCell.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00264.patch — RESOLVED (#213 remaining cells): official service paint/background theme refresh; no prior Nix source delta
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00270.patch — RESOLVED (#213, PR223): official component extraction with retained Nix hooks; independent fixed-head review and overlaid Java compilation recorded in PR223; device not tested
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsRequestedEmptyCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00288.patch — RESOLVED (#213 remaining cells): official ThemeBind/weak observer; retained Nix updateSticker-on-attach and existing observer removal fix
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00317.patch — RESOLVED (#213 remaining cells): official ThemeBind including fixed-dark clear; retained EmojiTextView/help handling
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00325.patch — RESOLVED (#213 remaining cells): official addColorKeys; retained Nix linked-channel fetch entry
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/RadioButtonCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00327.patch — RESOLVED (#213 remaining cells): official text/radio ThemeBind at Nix relocated radio constructor; retained multiline LinearLayout and public Nix APIs
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00334.patch — RESOLVED (#213 remaining cells): official ThemeBind and dot geometry; retained branded Nix loading-stub icon/background instead of official generic-device stub, and retained Nix session icon detection
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedLinkCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00341.patch — RESOLVED (#213 remaining cells): official Colorable title refresh; retained Nix vibration and spoiler options
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerEmojiCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00348.patch — RESOLVED (#213 remaining cells): official theme-bound edit icon and weak observer; retained EmojiTextView/sticker text behavior
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00353.patch — RESOLVED (#213): took official 13.2.2 setCompactLayout / getDefaultImageLeft / compact getOffsetFromImage / applyColorKeys; kept Nix Switch 38×22, setTextAndIcon(resId==0 → GONE + dp(7) padding), setTextAndCheckAndIcon(CharSequence)
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextDetailCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00359.patch — RESOLVED (#213 remaining cells): official Colorable/selector binding; retained Nix vibration gates
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/TextDetailSettingsCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00360.patch — RESOLVED (#213 remaining cells): official ThemeBind; retained EmojiTextView, multiline details and empty-value visibility
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00376.patch — RESOLVED (#213 remaining cells): official ThemeBind/custom status colors/Colorable palette keys/weak observer; retained mutual-contact icon, Nix constructor overload and offline-status override
-- TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00383.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/ChannelBoostLayout.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00384.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/ChannelColorActivity.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00385.patch — RESOLVED (#210): clean three-way (official ThemeBind/simple glass delta, Nix Bulletin.removeDelegate kept); no identity content
-- TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00386.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/ChannelMonetizationLayout.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00387.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/ChannelWallpaperActivity.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00388.patch — RESOLVED (#210): clean three-way, Nix has no delta; no identity content
-- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00393.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/ChatBackgroundDrawable.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00394.patch — RESOLVED (#210): took official (equivalent to Nix contains() guard)
-- TMessagesProj/src/main/java/org/telegram/ui/ChatEditActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00395.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/ChooseChannelFragment.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00402.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AdminLogFilterAlert2.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00405.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00406.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00413.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/BlockingUpdateView.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00420.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Bulletin.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00424.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00428.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00430.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00436.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00440.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatGreetingsView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00442.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiPacksAlert.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00468.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00470.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FiltersListBottomSheet.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00473.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00479.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentFloatingButton.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00480.patch — RESOLVED (#210): took official GlassSourceColor + null guards; kept Nix dark glass target color for sub-FABs
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ImageUpdater.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00496.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MediaActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00513.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00518.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java — Upstream deletion overlaps local feature/stability changes; docs/upstream-sync-todo/00543.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/LimitPreviewView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00552.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/AddChannelCell.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00575.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00613.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionsContainerLayout.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00617.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00619.patch — RESOLVED (#210): took official captureChildren/captureChild + bitmap sections decoration + selectorDrawableColor; kept Nix zero-color selector removal and haptics
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SearchViewPager.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00632.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SeekBarView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00634.patch — RESOLVED (#210): took official Theme.Colorable; kept Nix NaConfig slider style
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00638.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00641.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickerCategoriesListView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00648.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StickersAlert.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00653.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/StorageUsageView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00657.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SuggestEmojiView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00658.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SwipeGestureSettingsView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00659.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Switch.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00660.patch — RESOLVED (#210): took official Theme.Colorable; kept Nix NekoConfig/Monet/NaConfig switch
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00675.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/UndoView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00683.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00702.patch — RESOLVED (#210): took official GlassDrawable/GlassSource/GlassRim rewrite (RenderNode impl folded in); re-applied Nix: 4-arg setRadius keeps shader radii equal to clip radii, NaConfig strokeOnViews hides theme rim (explicit setRim kept)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/utils/Blur3Utils.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00715.patch — RESOLVED (#210): took official GlassSourceBitmap; kept Nix hashRelativeParent/IBlur3Hash helpers
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00721.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPHelper.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00748.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/ContactsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00753.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00770.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/DownloadProgressIcon.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00771.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00780.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00789.patch — RESOLVED (#215); Nix page hash (IBlur3Capture.captureCalculateHash, 0b7a6ac49e) dropped with official initBlurCapture; 13.2.2 capturePages is driven by GlassEngine invalidation with no hash consumer — ACCEPTED, pending device performance check
-- TMessagesProj/src/main/java/org/telegram/ui/IdenticonActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00802.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/LanguageSelectActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00806.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00807.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00810.patch — RESOLVED (#214); place markers NOT restored: 13.2.2 removed the whole venue pipeline (BaseLocationAdapter bot venue search searchPlacesWithQuery/setDelegate(did,…), LocationActivityAdapter places list, MapOverlayView info windows, searchAreaButton); no venue data source remains, restoring = reverting official across 3 files incl. shared ChatAttachAlertLocationLayout path → accepted drop (follow official); OSM layer names + attribution kept
-- TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00811.patch — RESOLVED (#209): took official FPNV flow + theme refresh; kept Nix disabled Play Integrity/SafetyNet, no auto passkey on show, NekoXConfig credentials, moreButtonView; requestFpnv() only when BuildVars.SUPPORTS_FPNV; FPNV fallbacks call Nix requestPasskey(false, false)
-- TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00813.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00816.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00820.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/PasskeysActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00827.patch — RESOLVED (#209): official simple-action-bar/ThemeBind adoption applied; kept Nix Browser/MessagesSearchAdapter imports
-- TMessagesProj/src/main/java/org/telegram/ui/PaymentFormActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00829.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00830.patch — RESOLVED (#210): took official color-source glass (capture pipeline removed upstream, so Nix list hash dropped); kept Nix local peer color and non-premium changes
-- TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00834.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/PrivacyUsersActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00843.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00844.patch — RESOLVED (#214); header glass idle redraw-skip NOT reconnected: capture now includes topView, header photos/gooey avatar and SharedMediaLayout.capturePages(), none hashable without new hash APIs in #211/#215 files → captureCalculateHash() explicitly unsupported() (= official), accepted regression, re-check scroll/idle smoothness on device
-- TMessagesProj/src/main/java/org/telegram/ui/ProxyListActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00848.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/ReactionsDoubleTapManageActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00855.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/SecretMediaViewer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00862.patch — RESOLVED (#211)
-- TMessagesProj/src/main/java/org/telegram/ui/SelectAnimatedEmojiDialog.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00864.patch — RESOLVED (#212)
-- TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00869.patch — RESOLVED (#214); Nix wallet entry id 27→28 (official 13.2.2 HeaderSettings uses 27); ids are local to SettingsActivity.onClick, no other users of 27
-- TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00885.patch — RESOLVED (#215); Nix idle-frame blur hash (0b7a6ac49e) dropped with the official manual blur pipeline: 13.2.2 BaseFragmentSimpleGlass/GlassCaptureSourceCanvas recaptures only on GlassEngine invalidation flags and never calls captureCalculateHash — ACCEPTED, pending device performance check
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00887.patch — RESOLVED (#215); official updateStatusDrawableColor() redraw adapted to Nix (status drawn on telegramLogoView, no emojiStatusView)
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/PeerStoriesView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00893.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/SelfStoryViewsPage.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00896.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00904.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00938.patch — RESOLVED (#214)
-- TMessagesProj/src/main/java/org/telegram/ui/bots/ChannelAffiliateProgramsFragment.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00981.patch — RESOLVED (#215)
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditorToolbar.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/01011.patch — RESOLVED (#215)
-- TMessagesProj/src/main/res/values/strings.xml — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01110.patch — RESOLVED (#216): added all 56 official new keys in official order; took official UnbanUserMonoforum text fix; kept all Nix keys and the 8 keys official removed (still possibly referenced by unadapted TODO files); no other locales touched
-- TMessagesProj_App/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01111.patch — RESOLVED (#205): not applicable — module absent from NixgramX (merged into TMessagesProj), as in 13.1.1 #186
-- TMessagesProj_AppHockeyApp/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01112.patch — RESOLVED (#205): not applicable — module absent from NixgramX, as in 13.1.1 #186
-- TMessagesProj_AppHuawei/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01113.patch — RESOLVED (#205): not applicable — module absent from NixgramX, as in 13.1.1 #186
-- TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01114.patch — RESOLVED (#205): not applicable — Huawei module absent from NixgramX
-- TMessagesProj_AppStandalone/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01115.patch — RESOLVED (#205): not applicable — module absent from NixgramX, as in 13.1.1 #186
-- TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01116.patch — RESOLVED (#205): not applicable — Standalone module absent from NixgramX
-- TMessagesProj_AppTests/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01117.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01118.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01119.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01120.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01121.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FeedItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01122.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact; official deletion already matches NixgramX (file absent)
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FeedPosition.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01123.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact; official deletion already matches NixgramX (file absent)
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01124.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01125.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01126.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01127.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserWallet.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01128.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WidgetQueryType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01129.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_FeedMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01130.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact; official deletion already matches NixgramX (file absent)
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_ForYouFeed.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01131.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact; official deletion already matches NixgramX (file absent)
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_InterestCategories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01132.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact; official deletion already matches NixgramX (file absent)
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_InterestCategory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01133.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact; official deletion already matches NixgramX (file absent)
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotWidgetQueryAnswer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01134.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_WidgetPublicData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01135.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01136.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/ui/Wallet/WalletMessageHashTest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01137.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/utils/twidget/WidgetClientTest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01138.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/tlscheme/232.json — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01139.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- TMessagesProj_AppTests/tlscheme/233.json — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01140.patch — RESOLVED (#208): TMessagesProj_AppTests not in settings.gradle; generated/ and tlscheme/ test code intentionally not vendored; no APK/CI impact
-- build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01141.patch — RESOLVED (#205): no change needed — Nix plugins block already pins google-services 4.5.0 and firebase-crashlytics 3.0.8 (official buildscript bump)
-- buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01142.patch — RESOLVED (#205): not applicable — AppTests TL codegen absent from NixgramX buildSrc (AppTests not imported), as in 13.1.1 #186
-- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01143.patch — RESOLVED (#205): not applicable — tlrpc codegen absent from NixgramX buildSrc (AppTests not imported)
-- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01144.patch — RESOLVED (#205): not applicable — tlrpc codegen absent from NixgramX buildSrc (AppTests not imported)
-- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01145.patch — RESOLVED (#205): not applicable — tlrpc codegen absent from NixgramX buildSrc (AppTests not imported)
+## Conflict/adaptation files — TODO
+- TMessagesProj/jni/voip/webrtc/examples/aarproject/gradle.properties — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00025.patch
+- TMessagesProj/src/main/AndroidManifest.xml — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00028.patch
+- TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/sandbox-bundle.js — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00032.patch
+- TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00041.patch
+- TMessagesProj/src/main/java/org/telegram/messenger/FileRefController.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00043.patch
+- TMessagesProj/src/main/java/org/telegram/messenger/MusicPlayerService.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00052.patch
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_update.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00068.patch
+- TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00081.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00085.patch
+- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00089.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00096.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00100.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00102.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatInputViewsContainer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00118.patch
+- TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00126.patch
+- TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00160.patch
+- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassEngine.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00210.patch
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetRemoteEngine.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00228.patch
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxSession.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00234.patch
+- TMessagesProj/src/main/res/values/strings.xml — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00244.patch
+- TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiMapsProvider.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00245.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00246.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotProfileWidget.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00247.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatFull.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00248.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DraftMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00249.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FeedItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00250.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FeedPosition.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00251.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputAiComposeStyle.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00252.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputFeedEvent.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00253.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00254.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageBlock.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00255.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00256.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGift.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00257.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TranscriptionModel.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00258.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00259.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletOnchainGiftAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00260.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00261.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransactionPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00262.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_agent_Model.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00263.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_agent_Models.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00264.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_agent_Provider.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00265.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_agent_ProviderKey.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00266.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_agent_Providers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00267.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_agent_Settings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00268.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_FeedMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00269.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_ForYouFeed.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00270.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_InterestCategories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00271.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_InterestCategory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00272.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Dialogs.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00273.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ForumTopics.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00274.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_PeerDialogs.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00275.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainOfferTx.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00276.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainOfferTxInitState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00277.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainOfferTxMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00278.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainSalePayload.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00279.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_updates_ChannelDifference.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00280.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_updates_Difference.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00281.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00282.patch
+- TMessagesProj_AppTests/tlscheme/234.json — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00283.patch
+- buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00284.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00285.patch
 
 ## Submodule changes
-- TMessagesProj/jni/tgcalls: ['160000', 'commit', '1398c1648f52666b3249111ec3c5b531946e41e4'] -> ['160000', 'commit', '545f5ae599f8282e1ae3f38aaff166d179d75703']
-- TMessagesProj/jni/third_party/ffmpeg: ['160000', 'commit', '45f1910444f34b02621f9f0426ea1a538a613c41'] -> ['160000', 'commit', '8dca1586f468bfcbb78ae3ed618af1361d9f140a']
-- TMessagesProj/jni/third_party/libprisma: ['160000', 'commit', '31a5d6fbbef8136e4a2b3adaf7b95e2ccaa7436d'] -> ['160000', 'commit', '94640c63c20eacdf70e37e23198d9ab53c802ebd']
-- TMessagesProj/jni/third_party/libvpx: ['160000', 'commit', '1024874c5919305883187e2953de8fcb4c3d7fa6'] -> ['160000', 'commit', '6df3ec34557879fff673706f4a1d9fbd0f3a6f0e']
-- TMessagesProj/jni/twidget/twidget: None -> ['160000', 'commit', '4769d72c5c5a9bace3c7bd8b6308cb79bc150bab']
-- TMessagesProj/jni/twidget/widget-sandbox: None -> ['160000', 'commit', 'c498cefddefaba765282c9f3ab0b330f4bc990f6']
+- TMessagesProj/jni/tinyasr: None -> ['160000', 'commit', '5a2c07675873c822163529cd90cdb9afadfebd7f']
+- TMessagesProj/jni/tinylid: None -> ['160000', 'commit', '68b7c9df54c457ace0e001d5edc4e6729984affa']
+- TMessagesProj/jni/twidget/twidget: ['160000', 'commit', '4769d72c5c5a9bace3c7bd8b6308cb79bc150bab'] -> ['160000', 'commit', 'd6eabf23422242966d096ec197520645235a38e2']
+- TMessagesProj/jni/twidget/widget-sandbox: ['160000', 'commit', 'c498cefddefaba765282c9f3ab0b330f4bc990f6'] -> ['160000', 'commit', '6623c343364d83c8d4029e7544ef62b11aa2f4be']
 
 ## Dependency changes
-- TMessagesProj/build.gradle
-- TMessagesProj_App/build.gradle
-- TMessagesProj_AppHockeyApp/build.gradle
-- TMessagesProj_AppHuawei/build.gradle
-- TMessagesProj_AppStandalone/build.gradle
-- TMessagesProj_AppTests/build.gradle
-- build.gradle
+- TMessagesProj/jni/voip/webrtc/examples/aarproject/gradle.properties
 - gradle.properties
 
 ## High-risk areas
-- TMessagesProj/jni/tgnet/ConnectionsManager.cpp
-- TMessagesProj/jni/tgnet/ConnectionsManager.h
-- TMessagesProj/jni/voip/webrtc/modules/audio_coding/neteq/normal.cc
-- TMessagesProj/jni/voip/webrtc/modules/audio_coding/neteq/normal.h
-- TMessagesProj/jni/voip/webrtc/modules/audio_coding/neteq/normal_unittest.cc
-- TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-- TMessagesProj/src/main/java/org/telegram/messenger/DownloadSpeedEstimator.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
-- TMessagesProj/src/main/java/org/telegram/messenger/FileLoaderPriorityQueue.java
 - TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
 - TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-- TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
-- TMessagesProj/src/main/java/org/telegram/messenger/TranslateController.java
 - TMessagesProj/src/main/java/org/telegram/messenger/VideoEncodingService.java
-- TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java
-- TMessagesProj/src/main/java/org/telegram/messenger/video/OutputSurface.java
-- TMessagesProj/src/main/java/org/telegram/messenger/video/VideoAds.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/GroupCallMessagesController.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPGroupNotification.java
-- TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java
-- TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 - TMessagesProj/src/main/java/org/telegram/ui/AudioRecorderSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/CachedMediaLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/AudioPlayerCell.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageAudio.java
 - TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/NotificationsCheckCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedAudioCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedMediaSectionCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell.java
 - TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterTopView.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterViewAnimatedIconView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertAudioLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatNotificationsPopupWrapper.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/DownloadsInfoBottomSheet.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/MediaActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PipRoundVideoView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/PopupAudioView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/VideoScreenPreview.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/RoundVideoSettings.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SearchDownloadsContainer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaFastScrollTooltip.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert2.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/RecordedAudioPlayerView.java
 - TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert3.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoSeekPreviewImage.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoTimelineView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityActionsButtonsLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/poll/attached/PollAttachedMediaFile.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialog.java
-- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialogNew.java
-- TMessagesProj/src/main/java/org/telegram/ui/DataAutoDownloadActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/Delegates/ChatActivityMemberRequestsDelegate.java
-- TMessagesProj/src/main/java/org/telegram/ui/DownloadProgressIcon.java
-- TMessagesProj/src/main/java/org/telegram/ui/KeepMediaPopupView.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationsCustomSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/NotificationsSoundActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/PopupNotificationActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProfileNotificationsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProxyListActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/ProxySettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/RoundVideoSettingsActivity.java
-- TMessagesProj/src/main/java/org/telegram/ui/SecretMediaViewer.java
-- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/SelectAudioAlert.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/BotDownloads.java
-- TMessagesProj/src/main/java/org/telegram/ui/bots/ChatActivityBotWebViewButton.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichAudioCell.java
-- TMessagesProj/src/main/java/org/telegram/ui/iv/RichMediaCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAudio.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/audio/AudioCapture.java
 - TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoDiagnostics.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
 - TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoMp4Writer.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoRemuxer.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
-- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoTranscoder.java
 - TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetMedia.java
-- TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt
-- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt
+- TMessagesProj/src/main/java/org/webrtc/voiceengine/WebRtcAudioRecord.java
+- TMessagesProj/src/main/res/raw/chat_audio_record_delete_outline.json
 
 ## NixgramX preservation
 - package name preserved: app.nixgramx.android (identity files retained)
@@ -1312,22 +368,10 @@
 - [ ] Proxy / network — Not tested
 - [ ] Notification — Not tested
 - [ ] Multi-account — Not tested
-- [ ] Profile header glass (13.2.2 recaptures every frame, Nix idle-skip dropped, #214) — Not tested
-- [ ] Location page: no venue markers on map in 13.2.2 (accepted drop, #214); OSM layers/attribution — Not tested
 
 ## Review gate
 Mechanical application is not semantic validation. Resolve every TODO using the official new implementation and re-weave local features. Do not revert official code, delete hooks, silence exceptions or comment out functionality to compile.
 After resolving TODOs, set docs/upstream-base.json base to the target, add its commit to synced_commits and clear pending. CI rejects pending adaptations.
 PR waiting for review. No auto merge, no release, no APK publication.
 
-## Supersedes
-- supersedes previous upstream PR #203; inspect and port any useful reviewer adaptations before merging.
-
-CI run: https://github.com/Anndy999/NixgramX/actions/runs/43144809798 (actual results in job summary).
-
-## Integration closeout
-All 156 source-adaptation rows now have implementation records. PR223 already contained ChatMessageCell adaptation and independent review; this closeout corrects its missing report marker. The fourteen omitted Cells were completed in PR233. PR234 restores the Nix debug-menu entry policy after the official page migration. PR226 and PR229 passed their scoped independent static reviews before integration.
-
-This closes source adaptation, not Android verification. Full integrated Android compilation, APK assembly and device checks remain NOT TESTED at this closeout. No input-bug fix or Beta publication is claimed. The translated-input diagnostic patch remains a separate integration step.
-
-Known device checks include Profile capture performance, widget time geometry, poll translation, and the missing former system-bold restart hint. Font-cache invalidation remains present.
+CI run: https://github.com/Anndy999/NixgramX/actions/runs/46291497189 (actual results in job summary).

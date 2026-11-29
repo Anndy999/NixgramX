@@ -1,0 +1,13 @@
+diff --git a/TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiMapsProvider.java b/TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiMapsProvider.java
+index f4d9886182a9f082f5003d47a4d5efb77086d8c3..be9129a531068ac8d69173c6272e9dcb1dd7c10e 100644
+--- a/TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiMapsProvider.java
++++ b/TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiMapsProvider.java
+@@ -297,7 +297,7 @@ public class HuaweiMapsProvider implements IMapsProvider {
+             }
+ 
+             @Override
+-            public void setRotation(int rotation) {
++            public void setRotation(float rotation) {
+                 marker.setRotation(rotation);
+             }
+ 

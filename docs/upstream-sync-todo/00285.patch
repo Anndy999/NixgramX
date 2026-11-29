@@ -1,0 +1,16 @@
+diff --git a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt b/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt
+index d520e2e65ffc5a186d901a7d335dbf88f21727a1..1e791f8bb82e9859a2f899716a49c7d7f71d985c 100644
+--- a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt
++++ b/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt
+@@ -38,6 +38,11 @@ sealed class TlSchemaParamType {
+ 
+     companion object {
+         fun parse(flags: Set<String>, typeName: String): TlSchemaParamType {
++            // a type may come in parentheses, e.g. `flags.0?(Vector<payments.StarGiftOnchainOfferTxMessage>)` (layer 234)
++            if (typeName.length > 2 && typeName.first() == '(' && typeName.last() == ')') {
++                return parse(flags, typeName.substring(1, typeName.length - 1))
++            }
++
+             if (typeName == "#") {
+                 return Flags
+             }
