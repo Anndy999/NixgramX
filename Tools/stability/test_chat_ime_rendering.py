@@ -65,6 +65,11 @@ class Background {
     void draw(Canvas canvas) { draws++; }
     int getAlpha() { return 255; }
     Rect getBounds() { return bounds; }
+    Rect getPaddedBounds() { return bounds; }
+}
+class GlowDrawer {
+    int draws;
+    void draw(Canvas canvas, Rect bounds) { if (!bounds.isEmpty()) draws++; }
 }
 class MotionEvent {
     static final int ACTION_DOWN = 0, ACTION_UP = 1, ACTION_CANCEL = 3;
@@ -80,6 +85,7 @@ class BaseView {
 }
 class Probe extends BaseView {
     boolean drawInputBackground = true, needDrawInAppKeyboard;
+    GlowDrawer dictationDrawer = new GlowDrawer(), voiceRimDrawer = new GlowDrawer(), aiGlowDrawer = new GlowDrawer();
     Rect tmpRect = new Rect();
     Background blurredBackgroundDrawable = new Background(), underKeyboardBackgroundDrawable = new Background();
     int INPUT_KEYBOARD_RADIUS = 29, inputBubbleHeightRound = 44, currentBlurredHeight = 250;
@@ -93,11 +99,13 @@ class Probe extends BaseView {
         Canvas c = new Canvas();
         p.dispatchDraw(c);
         assert p.blurredBackgroundDrawable.draws == 1;
+        assert p.dictationDrawer.draws == 1 && p.voiceRimDrawer.draws == 1 && p.aiGlowDrawer.draws == 1;
         assert p.underKeyboardBackgroundDrawable.bounds.isEmpty();
         p.drawInputBackground = false;
         p.needDrawInAppKeyboard = true;
         p.dispatchDraw(c);
         assert p.blurredBackgroundDrawable.bounds.isEmpty() && p.blurredBackgroundDrawable.draws == 1;
+        assert p.dictationDrawer.draws == 1 && p.voiceRimDrawer.draws == 1 && p.aiGlowDrawer.draws == 1;
         assert p.underKeyboardBackgroundDrawable.bounds.top == 500 && p.underKeyboardBackgroundDrawable.draws == 1;
         p.needDrawInAppKeyboard = false;
         p.dispatchDraw(c);

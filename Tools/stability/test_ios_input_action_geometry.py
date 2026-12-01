@@ -98,7 +98,10 @@ class Probe {
     }
     static class Message { boolean needResendWhenEdit() { return false; } }
     Message editingMessageObject;
-    boolean isStories, isLiveComment, suggestButtonVisible;
+    boolean isStories, isLiveComment, suggestButtonVisible, recordingAudioVideo;
+    boolean dictTypingIntoField() { return false; }
+    boolean dictHold() { return false; }
+    int dictCircleMargin() { return 75; }
     View messageEditText = new View(0, 0), attachButton = new View(DEFAULT_HEIGHT, 8);
     View sendButton = new View(DEFAULT_HEIGHT, 0), emojiButton, recordedAudioPanel, doneButton;
     View scheduledButton = new View(DEFAULT_HEIGHT, 0);
