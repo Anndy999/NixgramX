@@ -26,6 +26,14 @@ class Upstream12102BuildCompatTest(unittest.TestCase):
         self.assertIn('api "androidx.media3:media3-exoplayer:$media3Version"', app)
         self.assertNotIn('media3:media-lib-exoplayer', app)
 
+    def test_upstream_app_plugin_preserves_fork_apk_versions(self):
+        plugin = (ROOT / 'buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt').read_text(encoding='utf-8')
+        app = (ROOT / 'TMessagesProj/build.gradle').read_text(encoding='utf-8')
+        self.assertIn('GenerateStringResourceIdsAssetTask', plugin)
+        self.assertNotIn('variant.productFlavors', plugin)
+        self.assertNotIn('output.versionCode.set', plugin)
+        self.assertIn('versionCode verCode', app)
+
     def test_conflict_adaptations_keep_valid_control_flow(self):
         emoji = (ROOT / "TMessagesProj/src/main/java/org/telegram/messenger/Emoji.java").read_text(encoding="utf-8")
         launch = (ROOT / "TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java").read_text(encoding="utf-8")
