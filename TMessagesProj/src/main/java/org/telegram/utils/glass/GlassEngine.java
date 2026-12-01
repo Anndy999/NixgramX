@@ -89,6 +89,19 @@ public class GlassEngine {
         }
     }
 
+
+    /** A glass that goes away before the screen, e.g. of a bulletin: its area is not captured any more. */
+    public void unregisterDrawable(@NonNull GlassDrawable drawable) {
+        for (int a = viewPositionStates.size() - 1; a >= 0; a--) {
+            if (viewPositionStates.get(a).drawable == drawable) {
+                // the capture goes without its area on the next frame
+                if (viewPositionStates.remove(a).visible) {
+                    invalidateCapturePositions();
+                }
+            }
+        }
+    }
+
     private final RectF externalCapturePosition = new RectF();
     private boolean capturePositionsInvalidated;
 

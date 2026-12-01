@@ -1,7 +1,7 @@
 package org.telegram.plugin
 
 import com.android.build.api.artifact.SingleArtifact
-import com.android.build.api.variant.AndroidComponentsExtension
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.android.build.api.variant.ApplicationVariant
 import com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask
 import org.gradle.api.Plugin
@@ -12,12 +12,13 @@ import org.telegram.tasks.GenerateLottieMetadataAssetFileTask
 import org.telegram.tasks.TelegramStringsTask
 
 class TelegramBuildAppPlugin : Plugin<Project> {
+
     override fun apply(project: Project) {
         val telegramModule = project.project(":TMessagesProj")
         val androidComponents =
-            project.extensions.findByType(AndroidComponentsExtension::class.java)
-                ?: error("Apply com.android.application/library before org.telegram.build-app-plugin")
-
+            project.extensions.findByType(ApplicationAndroidComponentsExtension::class.java)
+                ?: error("Apply com.android.application before org.telegram.build-app-plugin")
+        // NixgramX owns APK names and install version codes in the application build.
         androidComponents.onVariants { variant ->
             val suffix = variant.name.replaceFirstChar { it.uppercase() }
 

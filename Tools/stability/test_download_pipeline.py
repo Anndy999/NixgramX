@@ -217,7 +217,12 @@ class DispatchQueue2 {
     void postRunnable(Runnable task, long delay) { pending.put(task, delay); }
 }
 class MessagesController {
-    final int largeQueueMaxActiveOperations = 2, smallQueueMaxActiveOperations = 5;
+    record ConfigInt(int value) { int get() { return value; } }
+    static class Config {
+        final ConfigInt largeQueueMaxActiveOperations = new ConfigInt(2);
+        final ConfigInt smallQueueMaxActiveOperations = new ConfigInt(5);
+    }
+    final Config config = new Config();
     static MessagesController getInstance(int account) { return new MessagesController(); }
 }
 class DownloadSpeedEstimator { static boolean isFast() { return true; } }

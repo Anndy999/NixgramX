@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     implementation(gradleApi())
-    implementation("com.android.tools.build:gradle:9.3.1")
+    implementation("com.android.tools.build:gradle:9.5.2")
     implementation("com.squareup.moshi:moshi:1.15.0")
     implementation("com.squareup.moshi:moshi-kotlin:1.15.0")
     implementation("com.github.javaparser:javaparser-core:3.25.4")

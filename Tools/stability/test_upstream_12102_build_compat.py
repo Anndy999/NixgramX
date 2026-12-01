@@ -18,11 +18,21 @@ class Upstream12102BuildCompatTest(unittest.TestCase):
         self.assertIn("it.settings.address", proxy_util)
         self.assertNotIn("{ it.address }", proxy_util)
 
-    def test_missing_media3_consumer_rules_are_filtered_for_agp9(self):
-        root_build = (ROOT / "build.gradle").read_text(encoding="utf-8")
-        filter_line = "android.defaultConfig.consumerProguardFiles.removeAll { !it.exists() }"
-        self.assertIn(filter_line, root_build)
-        self.assertGreater(root_build.index(filter_line), root_build.index("afterEvaluate"))
+    def test_media3_resolves_to_the_official_included_build(self):
+        settings = (ROOT / "settings.gradle").read_text(encoding="utf-8")
+        app = (ROOT / "TMessagesProj/build.gradle").read_text(encoding="utf-8")
+        self.assertIn("includeBuild('TMessagesProj_Modules/media/build-logic-settings')", settings)
+        self.assertIn("includeMedia3.execute(media3Dir)", settings)
+        self.assertIn('api "androidx.media3:media3-exoplayer:$media3Version"', app)
+        self.assertNotIn('media3:media-lib-exoplayer', app)
+
+    def test_upstream_app_plugin_preserves_fork_apk_versions(self):
+        plugin = (ROOT / 'buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt').read_text(encoding='utf-8')
+        app = (ROOT / 'TMessagesProj/build.gradle').read_text(encoding='utf-8')
+        self.assertIn('GenerateStringResourceIdsAssetTask', plugin)
+        self.assertNotIn('variant.productFlavors', plugin)
+        self.assertNotIn('output.versionCode.set', plugin)
+        self.assertIn('versionCode verCode', app)
 
     def test_conflict_adaptations_keep_valid_control_flow(self):
         emoji = (ROOT / "TMessagesProj/src/main/java/org/telegram/messenger/Emoji.java").read_text(encoding="utf-8")
@@ -50,13 +60,7 @@ class Upstream12102BuildCompatTest(unittest.TestCase):
         self.assertIn('ProxySettings.builder()', nix_sources)
         self.assertIn('checkProxy(pingSettings,', nix_sources)
 
-    def test_pinned_media3_keeps_its_supported_android_sdk(self):
-        root_build = (ROOT / "build.gradle").read_text(encoding="utf-8")
-
-        self.assertIn("def isPinnedMedia3Module =", root_build)
-        self.assertIn("if (!isPinnedMedia3Module) {\n                    compileSdk = 37", root_build)
-        self.assertIn("if (isPinnedMedia3Module && plugins.hasPlugin", root_build)
-
+    def test_ci_installs_the_sdks_for_the_app_and_included_build(self):
         for workflow in (ROOT / ".github/workflows").glob("*.yml"):
             contents = workflow.read_text(encoding="utf-8")
             if "platforms;android-37.0" in contents:

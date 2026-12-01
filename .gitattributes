@@ -8,3 +8,5 @@ TMessagesProj/src/main/java/org/telegram/utils/recorder/audio/AudioRecorderNativ
 TMessagesProj/src/main/java/org/telegram/utils/recorder/audio/AudioRecorderDiagnostics.java -whitespace
 TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletDiamondView.java -whitespace
 TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletCardProjection.java -whitespace
+# Keep the generated widget source aligned with the upstream bytecode bundle.
+TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/sandbox-bundle.js -whitespace
