@@ -96,7 +96,7 @@ public class GlassEngine {
             if (viewPositionStates.get(a).drawable == drawable) {
                 // the capture goes without its area on the next frame
                 if (viewPositionStates.remove(a).visible) {
-                    externalCapturePositionInvalidated = true;
+                    invalidateCapturePositions();
                 }
             }
         }

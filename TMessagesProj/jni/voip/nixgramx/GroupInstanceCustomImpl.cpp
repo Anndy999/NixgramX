@@ -585,7 +585,7 @@ public:
                 _audioChannel->SetRtpTransport(rtpTransport);
             });
 
-            const uint8_t opusPTimeMs = _outgoingAudioBitrateKbit == 32 || _dredFixedPacketLossPercent > 0 ? 120 : 10;
+            const uint8_t opusPTimeMs = 120;
 
             webrtc::Codec opusCodec = webrtc::CreateAudioCodec(111, "opus", 48000, 2);
             opusCodec.SetParam(webrtc::kCodecParamUseInbandFec, 1);
