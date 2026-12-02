@@ -9418,7 +9418,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     }
 
     public boolean isRtmpStream() {
-        return call != null && call.call.rtmp_stream;
+        return call != null && call.call != null && call.call.rtmp_stream;
     }
 
     /** Participant the user opened full screen in the call sheet, if any (utils.pip picks it first). */
@@ -9446,7 +9446,8 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             return super.dispatchKeyEvent(event);
         }
         if (event.getAction() == KeyEvent.ACTION_DOWN && (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP || event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN)) {
-            if (VoIPService.getSharedInstance() != null) {
+            VoIPService service = VoIPService.getSharedInstance();
+            if (service != null && !service.usesGroupCallMediaPlayout()) {
                 if (Build.VERSION.SDK_INT >= 32) {
                     boolean oldValue = CallAudioDevice.isSpeakerMuted();
                     AudioManager am = (AudioManager) parentActivity.getSystemService(AUDIO_SERVICE);

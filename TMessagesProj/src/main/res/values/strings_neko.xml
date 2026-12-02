@@ -88,6 +88,8 @@
     <string name="HideTimeForSticker">Hide Time on Stickers</string>
     <string name="hideGroupSticker">Hide Group Sticker</string>
     <string name="customGroupVoipAudioBitrate">Group VoIP Audio Bitrate</string>
+    <string name="GroupCallMediaStream">Use media volume in group calls</string>
+    <string name="GroupCallMediaStreamAbout">Play group calls through the media audio stream. Rejoin the call to apply.</string>
     <string name="maxRecentStickerCount">Max Recent Stickers</string>
     <string name="disableSwipeToNextChannel">Disable Swipe to Next Channel</string>
     <string name="disableChoosingSticker">Send Typing Instead of Choosing Sticker</string>

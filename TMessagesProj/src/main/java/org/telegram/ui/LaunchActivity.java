@@ -8913,8 +8913,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
         }
         if (event.getAction() == KeyEvent.ACTION_DOWN && (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP || event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN)) {
-            if (VoIPService.getSharedInstance() != null) {
-                if (Build.VERSION.SDK_INT >= 32) {
+            VoIPService service = VoIPService.getSharedInstance();
+            if (service != null) {
+                if (Build.VERSION.SDK_INT >= 32 && !service.usesGroupCallMediaPlayout()) {
                     boolean oldValue = CallAudioDevice.isSpeakerMuted();
                     AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
                     int minVolume = am.getStreamMinVolume(AudioManager.STREAM_VOICE_CALL);

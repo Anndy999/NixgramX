@@ -63,7 +63,12 @@ public final class CallAudioDevice {
 
     /** The ADM for a new call of this account. */
     public static int getMode(int account) {
-        final String name = getModeName(account);
+        return getMode(account, false);
+    }
+
+    static int getMode(int account, boolean mediaPlayout) {
+        // The Java module accepts media AudioAttributes. Native OpenSL ES chooses its own stream.
+        final String name = mediaPlayout ? NAME_JAVA : getModeName(account);
         final int mode;
         if (NAME_JAVA.equals(name)) {
             mode = MODE_JAVA;

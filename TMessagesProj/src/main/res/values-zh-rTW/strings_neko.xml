@@ -88,6 +88,8 @@
     <string name="HideTimeForSticker">隱藏貼圖傳送時間</string>
     <string name="hideGroupSticker">隱藏群組貼圖</string>
     <string name="customGroupVoipAudioBitrate">群組通話音訊位元率</string>
+    <string name="GroupCallMediaStream">群組通話使用媒體音量</string>
+    <string name="GroupCallMediaStreamAbout">使用媒體音量調整群組通話聲音。重新加入通話後生效。</string>
     <string name="maxRecentStickerCount">最近貼圖數量上限</string>
     <string name="disableSwipeToNextChannel">停用滑動到下一個頻道</string>
     <string name="disableChoosingSticker">傳送貼圖時顯示輸入中狀態</string>
