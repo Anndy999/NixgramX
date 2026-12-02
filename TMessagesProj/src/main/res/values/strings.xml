@@ -11985,7 +11985,6 @@
     <string name="FpnvConsentSimSlot">SIM Slot</string>
     <string name="FpnvConsentSimSlotValue">SIM %1$d</string>
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
-    <string name="NixDiagnostics">Diagnostics</string>
     <!-- Speech to Text -->
     <string name="SpeechToTextTitle">Speech to Text</string>
     <string name="SpeechToTextSettingsSubtitle">Voice message transcription and dictation</string>

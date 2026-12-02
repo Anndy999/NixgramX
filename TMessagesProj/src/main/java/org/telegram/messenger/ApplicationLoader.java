@@ -383,11 +383,6 @@ public class ApplicationLoader extends Application {
             applicationContext = getApplicationContext();
         }
 
-        try {
-            org.telegram.messenger.diagnostics.NgxDiagnostics.init(applicationContext);
-        } catch (Throwable ignored) {
-        }
-
         NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
 
         try {
@@ -484,7 +479,6 @@ public class ApplicationLoader extends Application {
                     applicationContext.startService(service);
                 }
             } catch (Throwable failure) {
-                org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.SERVICE_FAILED, 0);
                 FileLog.e("Local push service update failed (details omitted)");
             }
         });
@@ -906,11 +900,6 @@ public class ApplicationLoader extends Application {
     private void installCrashReportFilter() {
         Thread.UncaughtExceptionHandler crashlyticsHandler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
-            try {
-                org.telegram.messenger.diagnostics.Diagnostics.crash(thread, error);
-            } catch (Throwable diagnosticFailure) {
-                // Even class initialization/OOM must not interrupt the original handler chain.
-            }
             if (AndroidUtil.shouldReportCrashToCrashlytics(error)) {
                 if (crashlyticsHandler != null) {
                     crashlyticsHandler.uncaughtException(thread, error);

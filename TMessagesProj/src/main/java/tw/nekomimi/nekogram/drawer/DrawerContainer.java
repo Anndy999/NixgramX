@@ -24,10 +24,6 @@ import android.widget.ScrollView;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.NotificationCenter;
-import org.telegram.messenger.diagnostics.NgxDiagnosticCore.Category;
-import org.telegram.messenger.diagnostics.NgxDiagnosticCore.Field;
-import org.telegram.messenger.diagnostics.NgxDiagnosticCore.Value;
-import org.telegram.messenger.diagnostics.NgxDiagnostics;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ActionBar.Theme;
@@ -66,15 +62,11 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
     private boolean edgeGestureCandidate;
     private boolean drawerTakenOver;
     private boolean tapClosePending;
-    private boolean drawerTrackLogged;
     private float downX;
     private float downY;
     private float startProgress;
     private VelocityTracker velocityTracker;
 
-    private enum GesturePhase { START, TRACK, FINISH, CANCEL }
-    private enum DiagnosticResult { PENDING, CLOSE, RESTORE, SUCCESS }
-    private enum ThemeState { LIGHT, DARK }
 
     public DrawerContainer(Context context) {
         super(context);
@@ -265,7 +257,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
             }
             if (!tracking && shouldStartVisibleDrawerTracking(ev)) {
                 tracking = true;
-                drawerGestureEvent(GesturePhase.START, ev.getX() - downX, ev.getY() - downY, DiagnosticResult.PENDING);
                 return true;
             }
             return tracking;
@@ -287,14 +278,9 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         if (action == MotionEvent.ACTION_MOVE) {
             if (!tracking && !tapClosePending && shouldStartVisibleDrawerTracking(ev)) {
                 tracking = true;
-                drawerGestureEvent(GesturePhase.START, ev.getX() - downX, ev.getY() - downY, DiagnosticResult.PENDING);
             }
             if (tracking) {
                 updateVisibleDrawerTracking(ev);
-                if (!drawerTrackLogged) {
-                    drawerTrackLogged = true;
-                    drawerGestureEvent(GesturePhase.TRACK, ev.getX() - downX, ev.getY() - downY, DiagnosticResult.PENDING);
-                }
             }
             return true;
         }
@@ -312,7 +298,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         if (action == MotionEvent.ACTION_CANCEL) {
             if (tracking) {
                 isOpen = true;
-                drawerGestureEvent(GesturePhase.CANCEL, 0f, 0f, DiagnosticResult.RESTORE);
                 animateProgress(1f);
             }
             finishVisibleDrawerGesture();
@@ -331,7 +316,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         startProgress = progress;
         tracking = false;
         tapClosePending = !isPointInsideDrawerPanel(downX, downY);
-        drawerTrackLogged = false;
         VelocityTracker tracker = obtainVelocity();
         tracker.clear();
         tracker.addMovement(ev);
@@ -361,8 +345,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         boolean horizontalFling = Math.abs(vx) > Math.abs(vy);
         boolean close = progress < 0.5f || horizontalFling && openingVx < -400;
         isOpen = !close;
-        drawerGestureEvent(GesturePhase.FINISH, 0f, 0f,
-                close ? DiagnosticResult.CLOSE : DiagnosticResult.RESTORE);
         animateProgress(close ? 0f : 1f);
         finishVisibleDrawerGesture();
     }
@@ -371,14 +353,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         tracking = false;
         tapClosePending = false;
         recycleVelocity();
-    }
-
-    private void drawerGestureEvent(GesturePhase phase, float dx, float dy, DiagnosticResult result) {
-        NgxDiagnostics.event(Category.GESTURE, "DRAWER_CLOSE_GESTURE",
-                Value.enumValue(Field.TRIGGER, phase),
-                Value.integer(Field.DX, Math.round(dx)),
-                Value.integer(Field.DY, Math.round(dy)),
-                Value.enumValue(Field.RESULT, result));
     }
 
     private boolean isPointInsideDrawerPanel(float x, float y) {
@@ -531,9 +505,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         if (target == null) {
             return;
         }
-        NgxDiagnostics.event(Category.UI, "THEME_TOGGLE",
-                Value.enumValue(Field.OLD_STATE, activeTheme.isDark() ? ThemeState.DARK : ThemeState.LIGHT),
-                Value.enumValue(Field.NEW_STATE, toDark ? ThemeState.DARK : ThemeState.LIGHT));
         DialogsActivity.switchingTheme = true;
         headerView.animateThemeToggle(toDark);
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.needSetDayNightTheme,
@@ -559,10 +530,6 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
     public void didReceivedNotification(int id, int account, Object... args) {
         if (id == NotificationCenter.didSetNewTheme || id == NotificationCenter.themeAccentListUpdated) {
             updateThemeColors();
-            if (id == NotificationCenter.didSetNewTheme) {
-                NgxDiagnostics.event(Category.UI, "DRAWER_THEME_REFRESH",
-                        Value.enumValue(Field.RESULT, DiagnosticResult.SUCCESS));
-            }
         }
     }
 

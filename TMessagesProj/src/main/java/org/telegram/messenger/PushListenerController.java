@@ -105,12 +105,6 @@ public class PushListenerController {
     }
 
     public static void processRemoteMessage(@PushType int pushType, String data, long time) {
-        processRemoteMessage(pushType, data, time, null);
-    }
-
-    static void processRemoteMessage(@PushType int pushType, String data, long time,
-                                     org.telegram.messenger.diagnostics.FcmTiming timing) {
-        if (timing != null) timing.processEntered();
         String tag = pushType == PUSH_TYPE_FIREBASE ? "FCM" : (pushType == PUSH_TYPE_HUAWEI ? "HCM" : "UP");
         CountDownLatch countDownLatch = new CountDownLatch(1);
         FileLog.d(tag + " PRE START PROCESSING");
@@ -119,15 +113,11 @@ public class PushListenerController {
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d(tag + " PRE INIT APP");
             }
-            if (timing != null) timing.initStarted();
             ApplicationLoader.postInitApplication();
-            if (timing != null) timing.initCompleted();
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d(tag + " POST INIT APP");
             }
-            if (timing != null) timing.stageQueued();
             Utilities.stageQueue.postRunnable(() -> {
-                if (timing != null) timing.stageStarted();
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d(tag + " START PROCESSING");
                 }
@@ -345,7 +335,6 @@ public class PushListenerController {
                             arrayList.add(messageObject);
                             FileLog.d("PushListenerController push OAUTH notification to NotificationsController of " + messageOwner.dialog_id);
                             NotificationsController notifications = NotificationsController.getInstance(currentAccount);
-                            if (timing != null) timing.finish(true);
                             notifications.processNewMessages(arrayList, true, true, countDownLatch);
                             return;
                         }
@@ -1538,7 +1527,6 @@ public class PushListenerController {
                                         AndroidUtilities.runOnUIThread(() -> MessagesController.getInstance(accountFinal).reportMessageDelivery(did, mid, true));
                                     }
                                     NotificationsController notifications = NotificationsController.getInstance(currentAccount);
-                                    if (timing != null) timing.finish(true);
                                     notifications.processNewMessages(arrayList, true, true, countDownLatch);
                                 }
                             } else if ("CONF_CALL_MISSED".equalsIgnoreCase(loc_key)) {
@@ -1564,11 +1552,7 @@ public class PushListenerController {
                     if (BuildVars.LOGS_ENABLED) {
                         FileLog.e("Push parse failed (payload omitted)");
                     }
-                    org.telegram.messenger.diagnostics.Diagnostics.lastPushError = 1;
-                    org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.PUSH_PARSE_FAILED, 0);
                     FileLog.e("Push processing failed (exception message omitted)");
-                } finally {
-                    if (timing != null) timing.finish(false);
                 }
             });
         });
@@ -1799,8 +1783,6 @@ public class PushListenerController {
     }
 
     private static void onDecryptError(CountDownLatch countDownLatch) {
-        org.telegram.messenger.diagnostics.Diagnostics.lastPushError = 1;
-        org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.PUSH_PARSE_FAILED, 0);
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
             if (UserConfig.getInstance(a).isClientActivated()) {
                 ConnectionsManager.onInternalPushReceived(a);

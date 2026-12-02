@@ -129,18 +129,6 @@ Stable requires all critical cases PASS; FAIL, BLOCKED and NOT TESTED block publ
 | Android 16 | NOT TESTED | Record steps, expected/actual result and device evidence |
 | Samsung One UI | NOT TESTED | Record steps, expected/actual result and device evidence |
 
-## Diagnostics
-
-| Case | Status | Evidence / expected observation |
-| --- | --- | --- |
-| Copy local diagnostics | NOT TESTED | Record steps, expected/actual result and device evidence |
-| Clear diagnostics | NOT TESTED | Record steps, expected/actual result and device evidence |
-| Crash then restart and copy | NOT TESTED | Record steps, expected/actual result and device evidence |
-| Crash original handler chain | NOT TESTED | Record steps, expected/actual result and device evidence |
-| Rotation and full disk | NOT TESTED | Record steps, expected/actual result and device evidence |
-| No sensitive data in export | NOT TESTED | Record steps, expected/actual result and device evidence |
-| Push timestamp changes only on receipt | NOT TESTED | Record steps, expected/actual result and device evidence |
-
 ## Permanent historical regressions
 
 | ID | Bug | Origin | Status | Procedure / assertion |
@@ -163,7 +151,6 @@ Stable requires all critical cases PASS; FAIL, BLOCKED and NOT TESTED block publ
 | --- | --- | --- |
 | SQLite account isolation queries | PASS | Tools/stability/test_account_isolation.py; local host SQLite, not Android Room |
 | Stable evidence validation | PASS | Tools/stability/test_release_gate.py |
-| Logger privacy, rotation, crash cap, clear | PASS | Tools/stability/DiagnosticStoreTest.java; host JVM |
 | YAML / XML / privacy source guards | PASS | Tools/stability/static_checks.py |
 | Gradle configuration | PASS | Local ./gradlew help |
 | Android Java/Kotlin/resources/manifest | NOT TESTED | See FINAL_REPORT.md for final build outcome |

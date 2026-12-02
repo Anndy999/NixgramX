@@ -81,7 +81,6 @@ STUBS.update({
         public static void runOnUIThread(Runnable r){queued.add(r);}
         public static void drain(){while(!queued.isEmpty())queued.remove().run();} }''',
     'org/telegram/messenger/Utilities.java': '''public class Utilities { public static DispatchQueue globalQueue=new DispatchQueue(),stageQueue=new DispatchQueue(); }''',
-    'org/telegram/messenger/diagnostics/Diagnostics.java': 'public class Diagnostics { public enum Event {UPDATE_FAILED,UPDATE_VERSION,UPDATE_PARSE_FAILED,UPDATE_CHECK} public static void event(Event e,int v){} }',
     'xyz/nextalone/nagram/NaConfig.java': 'public class NaConfig { public static NaConfig INSTANCE=new NaConfig(); public static int channel=1; public NaConfig getAutoUpdateChannel(){return this;} public int Int(){return channel;} }',
 })
 STUBS['org/telegram/messenger/FileLoader.java'] = STUBS['org/telegram/messenger/FileLoader.java'].replace(

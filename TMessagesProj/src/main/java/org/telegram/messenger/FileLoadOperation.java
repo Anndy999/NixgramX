@@ -10,7 +10,6 @@ package org.telegram.messenger;
 
 import android.os.SystemClock;
 
-import org.telegram.messenger.diagnostics.Diagnostics;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
@@ -1852,7 +1851,6 @@ public class FileLoadOperation {
         forceSmallChunk = true;
         currentDownloadChunkSize = SMALL_FALLBACK_CHUNK_BYTES;
         currentMaxDownloadRequests = SMALL_FALLBACK_INITIAL_REQUESTS;
-        Diagnostics.event(Diagnostics.Event.MEDIA_DOWNLOAD_SMALL_CHUNKS, currentMaxDownloadRequests);
         startDownloadRequest(-1);
     }
 
@@ -1868,7 +1866,6 @@ public class FileLoadOperation {
                 && ++successfulSmallChunks >= currentMaxDownloadRequests) {
             currentMaxDownloadRequests *= 2;
             successfulSmallChunks = 0;
-            Diagnostics.event(Diagnostics.Event.MEDIA_DOWNLOAD_SMALL_CHUNKS, currentMaxDownloadRequests);
         }
     }
 
@@ -2190,7 +2187,6 @@ public class FileLoadOperation {
     }
 
     protected void onFail(boolean thread, final int reason) {
-        org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.MEDIA_DOWNLOAD_FAILED, reason);
         if (reason == 1) {
             try {
                 flushCheckpoint();

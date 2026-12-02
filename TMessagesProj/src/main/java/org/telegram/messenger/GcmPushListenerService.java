@@ -22,17 +22,12 @@ public class GcmPushListenerService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(RemoteMessage message) {
         if (isGooglePushDisabled()) return;
-        final org.telegram.messenger.diagnostics.FcmTiming timing =
-                org.telegram.messenger.diagnostics.FcmTiming.start(
-                        message.getSentTime(), message.getOriginalPriority(), message.getPriority());
-        org.telegram.messenger.diagnostics.Diagnostics.received(PushListenerController.PUSH_TYPE_FIREBASE);
-
         Map<String, String> data = message.getData();
         long time = message.getSentTime();
 
         FileLog.d("FCM received (payload omitted)");
 
-        PushListenerController.processRemoteMessage(PushListenerController.PUSH_TYPE_FIREBASE, data.get("p"), time, timing);
+        PushListenerController.processRemoteMessage(PushListenerController.PUSH_TYPE_FIREBASE, data.get("p"), time);
     }
 
     @Override

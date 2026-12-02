@@ -23,11 +23,6 @@ class TLRPC {
 class BuildVars { static final boolean DEBUG_VERSION = false; }
 class FileLog { static void e(Exception e) {} static class IgnoreSentException extends Exception { IgnoreSentException(String s) {} } }
 class DownloadSpeedEstimator { static boolean isFast() { return true; } }
-class Diagnostics {
-    enum Event { MEDIA_DOWNLOAD_SMALL_CHUNKS }
-    static List<Integer> windows = new ArrayList<>();
-    static void event(Event e, int requests) { windows.add(requests); }
-}
 class ConnectionsManager {
     static final int DownloadConnectionsCount = 8, ConnectionTypeDownload = 2;
     static ConnectionsManager getInstance(int i) { return new ConnectionsManager(); }
@@ -82,8 +77,9 @@ class Probe {
         p.noteSuccessfulSmallChunk(accepted, 0);
         for (int i = 0; i < 3; i++) p.noteSuccessfulSmallChunk(accepted, SMALL_FALLBACK_CHUNK_BYTES);
         assert p.currentMaxDownloadRequests == 4;
-        for (int i = 0; i < 29; i++) p.noteSuccessfulSmallChunk(accepted, SMALL_FALLBACK_CHUNK_BYTES);
-        assert Diagnostics.windows.equals(List.of(4, 8, 16));
+        p.noteSuccessfulSmallChunk(accepted, SMALL_FALLBACK_CHUNK_BYTES);
+        assert p.currentMaxDownloadRequests == 8;
+        for (int i = 0; i < 8; i++) p.noteSuccessfulSmallChunk(accepted, SMALL_FALLBACK_CHUNK_BYTES);
         assert p.currentMaxDownloadRequests * p.currentDownloadChunkSize == 512 * 1024;
         p.caughtPremiumFloodWait = true;
         p.noteSuccessfulSmallChunk(accepted, SMALL_FALLBACK_CHUNK_BYTES);

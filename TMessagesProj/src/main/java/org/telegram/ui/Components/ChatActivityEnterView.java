@@ -8887,8 +8887,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
         @Override
         public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-            final InputConnection ic = org.telegram.messenger.diagnostics.InputTextDiagnostics.wrap(
-                    super.onCreateInputConnection(editorInfo), this);
+            final InputConnection ic = super.onCreateInputConnection(editorInfo);
             if (ic == null) {
                 return null;
             }

@@ -358,7 +358,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -13669,27 +13668,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (dir == null) {
                     AndroidUtilities.runOnUIThread(progressDialog::dismiss);
                     return;
-                }
-
-                File logcatFile = new File(dir, "NixgramX-" + System.currentTimeMillis() + ".log");
-                try {
-                    ProcessBuilder pb1 = new ProcessBuilder("logcat", "-df", logcatFile.getPath());
-                    pb1.inheritIO();
-                    Process process1 = pb1.start();
-                    boolean finished1 = process1.waitFor(10, TimeUnit.SECONDS);
-                    if (!finished1) {
-                        process1.destroyForcibly();
-                    }
-
-                    ProcessBuilder pb2 = new ProcessBuilder("logcat", "-c");
-                    pb2.inheritIO();
-                    Process process2 = pb2.start();
-                    boolean finished2 = process2.waitFor(10, TimeUnit.SECONDS);
-                    if (!finished2) {
-                        process2.destroyForcibly();
-                    }
-                } catch (Exception e) {
-                    AlertUtil.showToast(e);
                 }
 
                 File zipFile = new File(dir, "logs.zip");

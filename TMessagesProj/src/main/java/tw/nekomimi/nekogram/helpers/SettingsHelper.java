@@ -1,9 +1,7 @@
 package tw.nekomimi.nekogram.helpers;
 
 import static org.telegram.messenger.LocaleController.getString;
-import static org.telegram.ui.ProfileActivity.sendLogs;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.text.TextUtils;
@@ -35,7 +33,7 @@ import tw.nekomimi.nekogram.settings.NekoTranslatorSettingsActivity;
 
 public class SettingsHelper {
 
-    public static void processDeepLink(Activity activity, Uri uri, Callback callback, Runnable unknown) {
+    public static void processDeepLink(Uri uri, Callback callback, Runnable unknown) {
         if (uri == null) {
             unknown.run();
             return;
@@ -78,9 +76,6 @@ public class SettingsHelper {
                 case "t":
                     fragment = nekox_fragment = new NekoTranslatorSettingsActivity();
                     break;
-                case "send_logs":
-                    sendLogs(activity, false);
-                    return;
                 default:
                     unknown.run();
                     return;

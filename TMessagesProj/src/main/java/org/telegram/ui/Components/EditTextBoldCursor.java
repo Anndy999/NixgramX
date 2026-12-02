@@ -964,14 +964,10 @@ public class EditTextBoldCursor extends EditTextEffects {
         canvas.save();
         canvas.translate(0, topPadding);
         try {
-            final int diagnosticSaveCount = org.telegram.messenger.diagnostics.InputTextDiagnostics.saveCount(canvas);
             final boolean previousDrawingMain = drawInMaim;
             drawInMaim = true;
             try {
                 super.onDraw(canvas);
-            } catch (Exception error) {
-                org.telegram.messenger.diagnostics.InputTextDiagnostics.drawFailure(error, canvas, diagnosticSaveCount, drawInMaim);
-                throw error;
             } finally {
                 drawInMaim = previousDrawingMain;
             }
