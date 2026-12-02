@@ -516,6 +516,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private FragmentSearchField fragmentSearchField;
     private SearchTextWatcher fragmentSearchFieldWatcher;
+    private final Runnable focusSearchField = this::focusExpandedSearchField;
 
     private SearchTabsAndFiltersLayout searchTabsAndFiltersLayout;
     private ViewPagerFixed.TabsView searchTabsView;
@@ -929,6 +930,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
             if (child == blurredView) {
                 return true;
+            }
+            // The idle search field scrolls behind the fixed toolbar.
+            if (child == fragmentSearchField && !isSearchCoveringToolbar() && child.getY() < getDialogsToolbarBottom()) {
+                int save = canvas.save();
+                canvas.clipRect(0, getDialogsToolbarBottom(), getWidth(), getHeight());
+                boolean drawn = super.drawChild(canvas, child, drawingTime);
+                canvas.restoreToCount(save);
+                return drawn;
             }
             if (SizeNotifierFrameLayout.drawingBlur) {
                 return super.drawChild(canvas, child, drawingTime);
@@ -3107,6 +3116,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onFragmentDestroy() {
         AndroidUtilities.cancelRunOnUIThread(resortAfterTopicsLoaded);
+        AndroidUtilities.cancelRunOnUIThread(focusSearchField);
         endListViews();
         super.onFragmentDestroy();
         if (observersGroup != null) {
@@ -3266,28 +3276,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         searchItem.setOnClickListener(v -> {
             showSearch(true, false, true);
             fragmentSearchFieldWatcher.toggleSearch(true);
-            AndroidUtilities.runOnUIThread(() -> {
-                fragmentSearchField.editText.requestFocus();
-                AndroidUtilities.showKeyboard(fragmentSearchField.editText);
-            }, 100);
-
-            /*
-            AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.playTogether(ObjectAnimator.ofFloat(this, SCROLL_Y, hasStories ? -dp(DialogStoriesCell.HEIGHT_IN_DP) : 0));
-            animatorSet.setInterpolator(CubicBezierInterpolator.DEFAULT);
-            animatorSet.setDuration(250);
-            animatorSet.addListener(new AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    super.onAnimationEnd(animation);
-                    showSearch(true, false, true);
-                    fragmentSearchFieldWatcher.toggleSearch(true);
-                    fragmentSearchField.editText.requestFocus();
-                    AndroidUtilities.showKeyboard(fragmentSearchField.editText);
-                }
-            });
-            animatorSet.start();
-            */
+            AndroidUtilities.runOnUIThread(focusSearchField, 100);
         });
         if (initialDialogsType == DIALOGS_TYPE_ADD_USERS_TO || isArchive() && getDialogsArray(currentAccount, initialDialogsType, folderId, false).isEmpty()) {
             searchItem.setVisibility(View.GONE);
@@ -3328,8 +3317,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         fragmentSearchField = new FragmentSearchField(context, resourceProvider) {
             @Override
             public boolean dispatchTouchEvent(MotionEvent ev) {
-                if (ev.getAction() == MotionEvent.ACTION_DOWN && getAlpha() < 0.25f) {
-                    return false;
+                if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    float touchY = getY() + ev.getY() * getScaleY();
+                    if (getAlpha() < 0.25f || !isSearchCoveringToolbar() && touchY < getDialogsToolbarBottom()) {
+                        return false;
+                    }
                 }
                 return super.dispatchTouchEvent(ev);
             }
@@ -4770,7 +4762,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     } catch (Exception e) {
                         FileLog.e(e);
                     }
-                    if (initialDialogsType == DIALOGS_TYPE_BOT_REQUEST_PEER) {
+                    if (initialDialogsType == DIALOGS_TYPE_BOT_REQUEST_PEER && !isSearchCoveringToolbar()) {
                         searchItem.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
                     }
                 }
@@ -6952,10 +6944,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     public void closeSearching() {
-        if (actionBar != null && actionBar.isSearchFieldVisible()) {
+        if (actionBar != null && (searching || searchIsShowed)) {
             actionBar.closeSearchField();
-            searchIsShowed = false;
-            updateFilterTabs(true, true);
         }
     }
 
@@ -7507,6 +7497,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onPause() {
         super.onPause();
+        AndroidUtilities.cancelRunOnUIThread(focusSearchField);
         endListViews();
         if (storiesBulletin != null) {
             storiesBulletin.hide();
@@ -7566,11 +7557,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 hideActionMode(true);
             }
             return false;
-        } else if (animatorSearchVisible.getValue()) {
+        } else if (searching || searchIsShowed) {
             if (invoked) {
-                fragmentSearchField.editText.getText().clear();
-                fragmentSearchFieldWatcher.toggleSearch(false);
-                fragmentSearchField.editText.clearFocus();
+                actionBar.closeSearchField();
             }
             return false;
         } else if (filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE && !tabsAnimationInProgress && !filterTabsView.isAnimatingIndicator() && filterTabsView.getCurrentTabId() != filterTabsView.getFirstTabId() && !startedTracking && !filterTabsView.isFirstTabSelected()) {
@@ -7736,22 +7725,31 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         showSearch(show, startFromDownloads, animated, false);
     }
 
+    private void focusExpandedSearchField() {
+        if (searchIsShowed && fragmentSearchField != null && fragmentSearchField.isAttachedToWindow()) {
+            fragmentSearchField.editText.requestFocus();
+            AndroidUtilities.showKeyboard(fragmentSearchField.editText);
+        }
+    }
+
     private void showSearch(boolean show, boolean startFromDownloads, boolean animated, boolean forceNotOnlyDialogs) {
+        AndroidUtilities.cancelRunOnUIThread(focusSearchField);
+        if (initialDialogsType != 0 && initialDialogsType != 3) {
+            animated = false;
+        }
+        searchIsShowed = show;
         animatorSearchVisible.setValue(show, animated);
+        checkUi_menuItems();
 
         if (!show) {
             updateSpeedItem(false);
         } else {
             createSearchViewPager();
         }
-        if (initialDialogsType != 0 && initialDialogsType != 3) {
-            animated = false;
-        }
         if (searchAnimator != null) {
             searchAnimator.cancel();
             searchAnimator = null;
         }
-        searchIsShowed = show;
         glassEngine.invalidate();
         if (!show) {
             updateFilterTabs(false, animated);
@@ -7878,7 +7876,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         }
                         searchWasFullyShowed = true;
                         AndroidUtilities.requestAdjustResize(getParentActivity(), classGuid);
-                        searchItem.setVisibility(View.GONE);
                         if (rightSlidingDialogContainer != null) {
                             rightSlidingDialogContainer.setVisibility(View.GONE);
                         }
@@ -8012,7 +8009,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void setSearchAnimationProgress(float progress, boolean full) {
+        final boolean wasCoveringToolbar = isSearchCoveringToolbar();
         searchAnimationProgress = progress;
+        if (wasCoveringToolbar != isSearchCoveringToolbar()) {
+            checkUi_menuItems();
+        }
         updateSearchActionBarItemsColors();
         if (fragmentView != null) {
             fragmentView.invalidate();
@@ -10686,11 +10687,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (NaConfig.INSTANCE.getAlwaysShowDownloadIcon().Bool()) {
             showDownloads = true;
         }
-        if ((getDownloadController().hasUnviewedDownloads() || showDownloads || (downloadsItem.getVisibility() == View.VISIBLE && downloadsItem.getAlpha() == 1 && !force))) {
-            downloadsItemVisible = true;
-        } else {
-            downloadsItemVisible = false;
-        }
+        downloadsItemVisible = getDownloadController().hasUnviewedDownloads() || showDownloads || (!force && downloadsItemVisible);
         checkUi_itemDownloadsVisibility();
 
         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
@@ -13922,12 +13919,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             actionBar.setBackButtonImage(R.drawable.ic_ab_other);
             actionBar.getBackButton().setImageDrawable(menuDrawable);
             actionBar.getBackButton().setContentDescription(LocaleController.getString(R.string.AccDescrOpenMenu));
-            optionsItem.setVisibility(View.GONE);
         } else {
             actionBar.setBackButtonImage(0);
             optionsItem.setIcon(R.drawable.ic_ab_other);
             optionsItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
-            optionsItem.setVisibility(View.VISIBLE);
             optionsItem.setOnClickListener(v -> {
                 getContactsController().loadGlobalPrivacySetting();
                 showItemOptions();
@@ -13938,6 +13933,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 return true;
             });
         }
+        checkUi_menuItems();
     }
 
     private boolean openNavigationDrawer() {
@@ -14238,7 +14234,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onFactorChanged(int id, float factor, float fraction, FactorAnimator callee) {
         if (id == ANIMATOR_ID_SEARCH_VISIBLE) {
-            checkUi_menuItems();
+            checkUi_itemSpeedVisibility();
             checkUi_searchFieldVisibility();
             checkUi_topPanelVisible();
             checkUi_filterTabsVisible();
@@ -14468,6 +14464,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         checkUi_itemSearchVisibility();
     }
 
+    private boolean isSearchCoveringToolbar() {
+        return searchIsShowed || searchAnimationProgress > 0f;
+    }
+
+    private float getDialogsToolbarBottom() {
+        return actionBar == null ? 0f : actionBar.getY() + actionBar.getHeight();
+    }
+
+    private float getDialogsMenuVisibility() {
+        if (isSearchCoveringToolbar()) {
+            return 0f;
+        }
+        return (1f - getRightSlidingProgress()) * (1f - animatorDoneButtonVisible.getFloatValue());
+    }
+
     private boolean shouldShowRootListBackButton() {
         return NixNavigationConfig.isDrawerEnabled()
                 || folderId != 0
@@ -14481,10 +14492,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return;
         }
 
-        final float factor1 = 1f - animatorSearchVisible.getFloatValue();
-        final float factor2 = 1f - getRightSlidingProgress();
-        final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
-        float factor = Math.max(progressToActionMode, factor1 * factor2 * factor3);
+        float factor = Math.max(progressToActionMode, getDialogsMenuVisibility());
         // Bottom tabs still create the back ImageView via setBackButtonImage(0).
         // Leaving it VISIBLE after RightSlidingDialogContainer closes makes
         // ActionBar.onLayout keep the 72dp title inset with no icon.
@@ -14495,33 +14503,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void checkUi_itemOptionsVisibility() {
-        if (NixNavigationConfig.isDrawerEnabled()) {
-            FragmentFloatingButton.setAnimatedVisibility(optionsItem, 0f);
-            return;
-        }
-        final float factor1 = 1f - animatorSearchVisible.getFloatValue();
-        final float factor2 = 1f - getRightSlidingProgress();
-        final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
-        final float factor = factor1 * factor2 * factor3;
-        FragmentFloatingButton.setAnimatedVisibility(optionsItem, factor);
+        FragmentFloatingButton.setAnimatedVisibility(optionsItem, NixNavigationConfig.isDrawerEnabled() ? 0f : getDialogsMenuVisibility());
     }
 
     private void checkUi_itemPasscodeVisibility() {
-        final float factor0 = SharedConfig.passcodeHash.isEmpty() ? 0 : 1;
-        final float factor1 = 1f - animatorSearchVisible.getFloatValue();
-        final float factor2 = 1f - getRightSlidingProgress();
-        final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
-        final float factor = factor0 * factor1 * factor2 * factor3;
-        FragmentFloatingButton.setAnimatedVisibility(passcodeItem, factor);
+        FragmentFloatingButton.setAnimatedVisibility(passcodeItem, SharedConfig.passcodeHash.isEmpty() ? 0f : getDialogsMenuVisibility());
     }
 
     private void checkUi_itemDownloadsVisibility() {
-        final float factor0 = downloadsItemVisible ? 1 : 0;
-        final float factor1 = 1f - animatorSearchVisible.getFloatValue();
-        final float factor2 = 1f - getRightSlidingProgress();
-        final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
-        final float factor = factor0 * factor1 * factor2 * factor3;
-        FragmentFloatingButton.setAnimatedVisibility(downloadsItem, factor);
+        FragmentFloatingButton.setAnimatedVisibility(downloadsItem, downloadsItemVisible ? getDialogsMenuVisibility() : 0f);
     }
 
     private void checkUi_itemSpeedVisibility() {
@@ -14534,11 +14524,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void checkUi_itemSearchVisibility() {
-        final float factor0 = isSupportSearch() ? 1 : 0;
-        final float factor1 = animatorSearchButtonVisible.getFloatValue();
-        final float factor2 = 1f - getRightSlidingProgress();
-        final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
-        final float factor = factor0 * factor1 * factor2 * factor3;
+        final float factor = isSupportSearch() ? animatorSearchButtonVisible.getFloatValue() * getDialogsMenuVisibility() : 0f;
         FragmentFloatingButton.setAnimatedVisibility(searchItem, factor);
         if (dialogStoriesCell != null) {
             dialogStoriesCell.invalidate();
