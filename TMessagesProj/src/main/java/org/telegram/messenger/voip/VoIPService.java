@@ -260,6 +260,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	private int spAllowTalkId;
 	private boolean needPlayEndSound;
 	private boolean hasAudioFocus;
+	private boolean groupCallMediaPlayout;
 	private boolean micMute;
 	private boolean unmutedByHold;
 	private BluetoothAdapter btAdapter;
@@ -1027,7 +1028,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	}
 
 	public static boolean hasRtmpStream() {
-		return getSharedInstance() != null && getSharedInstance().groupCall != null && getSharedInstance().groupCall.call.rtmp_stream;
+		VoIPService service = getSharedInstance();
+		return service != null && service.isRtmpStreamCall();
+	}
+
+	public boolean usesGroupCallMediaPlayout() {
+		return groupCallMediaPlayout;
 	}
 
     public static VoIPServiceState getSharedState() {
@@ -1714,7 +1720,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	}
 
 	public void onGroupCallParticipantsUpdate(TL_update.TL_updateGroupCallParticipants update) {
-		if (groupCall == null || groupCall.call.id != update.call.id) {
+		if (groupCall == null || groupCall.call == null || update == null || update.call == null || groupCall.call.id != update.call.id) {
 			return;
 		}
 		groupCall.shadyLeftParticipants.clear();
@@ -1769,7 +1775,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
 	private TLRPC.GroupCall lastGroupCallUpdate;
 	public void onGroupCallUpdated(TLRPC.GroupCall call) {
-		if (groupCall == null || groupCall.call.id != call.id) {
+		if (call == null) {
+			return;
+		}
+		if (groupCall == null || groupCall.call == null || groupCall.call.id != call.id) {
 			lastGroupCallUpdate = call;
 			return;
 		}
@@ -3348,7 +3357,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 					}
 					broadcastUnknownParticipants(taskPtr, unknown);
 				});
-			}, conference != null, type == CAPTURE_DEVICE_SCREEN ? CallAudioDevice.MODE_LEGACY : CallAudioDevice.getMode(currentAccount), GroupCallEngine.isReference(currentAccount),
+			}, conference != null, type == CAPTURE_DEVICE_SCREEN ? CallAudioDevice.MODE_LEGACY : CallAudioDevice.getMode(currentAccount, groupCallMediaPlayout), GroupCallEngine.isReference(currentAccount),
 				type == CAPTURE_DEVICE_SCREEN ? OpusDred.GroupSettings.NONE : OpusDred.forGroupCall(currentAccount));
 			tgVoip[type].setOnStateUpdatedListener((state, inTransition) -> updateConnectionState(type, state, inTransition));
 			if (type == CAPTURE_DEVICE_CAMERA) {
@@ -5145,9 +5154,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			FileLog.d("configureDeviceForCall, route to set = " + audioRouteToSet);
 		}
 
-		if (Build.VERSION.SDK_INT >= 21) {
-			CallAudioDevice.setPlayoutUsage(hasRtmpStream() ? AudioAttributes.USAGE_MEDIA : AudioAttributes.USAGE_VOICE_COMMUNICATION);
-			CallAudioDevice.setPlayoutStreamType(hasRtmpStream() ? AudioManager.USE_DEFAULT_STREAM_TYPE : AudioManager.STREAM_VOICE_CALL);
+		final boolean rtmp = isRtmpStreamCall();
+		groupCallMediaPlayout = chat != null && groupCall != null && groupCall.call != null && !rtmp && NekoConfig.groupCallMediaStream.Bool();
+		final boolean mediaPlayout = rtmp || groupCallMediaPlayout;
+		CallAudioDevice.setPlayoutUsage(mediaPlayout ? AudioAttributes.USAGE_MEDIA : AudioAttributes.USAGE_VOICE_COMMUNICATION);
+		CallAudioDevice.setPlayoutStreamType(rtmp ? AudioManager.USE_DEFAULT_STREAM_TYPE
+				: groupCallMediaPlayout ? AudioManager.STREAM_MUSIC : AudioManager.STREAM_VOICE_CALL);
+		if (groupCallMediaPlayout) {
+			CallAudioDevice.setSpeakerMute(false);
 		}
 
 		needPlayEndSound = true;
@@ -5155,7 +5169,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 		if (!USE_CONNECTION_SERVICE) {
 			Utilities.globalQueue.postRunnable(() -> {
 				try {
-					if (hasRtmpStream()) {
+					if (mediaPlayout) {
 						am.setMode(AudioManager.MODE_NORMAL);
 						VoipAudioManager.get().setBluetoothOn(false);
 						AndroidUtilities.runOnUIThread(() -> {
@@ -5218,9 +5232,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			});
 		}
 
-		SensorManager sm = (SensorManager) getSystemService(SENSOR_SERVICE);
-		Sensor proximity = sm.getDefaultSensor(Sensor.TYPE_PROXIMITY);
+		if (groupCallMediaPlayout) {
+			return;
+		}
 		try {
+			SensorManager sm = (SensorManager) getSystemService(SENSOR_SERVICE);
+			Sensor proximity = sm == null ? null : sm.getDefaultSensor(Sensor.TYPE_PROXIMITY);
 			if (proximity != null && !NekoConfig.disableProximityEvents.Bool()) {
 				proximityWakelock = ((PowerManager) getSystemService(Context.POWER_SERVICE)).newWakeLock(PROXIMITY_SCREEN_OFF_WAKE_LOCK, "telegram-voip-prx");
 				sm.registerListener(this, proximity, SensorManager.SENSOR_DELAY_NORMAL);
@@ -5325,7 +5342,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 				if (BuildVars.LOGS_ENABLED) {
 					FileLog.d("SCO already active, setting audio routing");
 				}
-				if (!hasRtmpStream()) {
+				if (!isRtmpStreamCall() && !groupCallMediaPlayout) {
 					am.setSpeakerphoneOn(false);
 					vam.setBluetoothOn(true);
 				}
@@ -5333,7 +5350,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 				if (BuildVars.LOGS_ENABLED) {
 					FileLog.d("startBluetoothSco");
 				}
-				if (!hasRtmpStream()) {
+				if (!isRtmpStreamCall() && !groupCallMediaPlayout) {
 					needSwitchToBluetoothAfterScoActivates = true;
 					AndroidUtilities.runOnUIThread(() -> {
 						try {
@@ -5946,7 +5963,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	}
 
 	public void updateOutputGainControlState() {
-		if (hasRtmpStream()) {
+		if (isRtmpStreamCall() || groupCallMediaPlayout) {
 			return;
 		}
 //		if (tgVoip[CAPTURE_DEVICE_CAMERA] != null) {

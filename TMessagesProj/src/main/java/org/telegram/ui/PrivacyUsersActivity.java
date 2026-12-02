@@ -30,12 +30,11 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
-import org.telegram.ui.ActionBar.ActionBarMenu;
-import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ActionBar.ThemeDescription;
@@ -105,7 +104,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
 
     public PrivacyUsersActivity(int type, ArrayList<Long> users, boolean group, boolean always) {
         super();
-        uidArray = users;
+        uidArray = users == null ? new ArrayList<>() : users;
         isAlwaysShare = always;
         isGroup = group;
         blockedUsersActivity = false;
@@ -118,6 +117,9 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.updateInterfaces);
         if (currentType == TYPE_BLOCKED) {
             NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.blockedUsersDidLoad);
+            if (getMessagesController().totalBlockedCount < 0) {
+                getMessagesController().getBlockedPeers(true);
+            }
         }
         return true;
     }
@@ -168,41 +170,14 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
             public void onItemClick(int id) {
                 if (id == -1) {
                     finishFragment();
-                } else if (id == unblockAll) {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                    builder.setTitle(getString(R.string.UnblockAll));
-                    if (getMessagesController().totalBlockedCount != 0) {
-                        builder.setMessage(getString(R.string.UnblockAllWarn));
-                        builder.setPositiveButton(getString(R.string.UnblockAll), (dialog, which) -> {
-                            new Thread(() -> getMessagesController().unblockAllUsers(false, true)).start();
-                        });
-                        builder.setNegativeButton(getString(R.string.Cancel), null);
-                    } else {
-                        builder.setMessage(getString(R.string.BlockedListEmpty));
-                        builder.setPositiveButton(getString(R.string.OK),null);
-                    }
-                    showDialog(builder.create());
-                } else if (id == unblockDeleted) {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                    builder.setTitle(getString(R.string.UnblockDeleted));
-                    if (getMessagesController().totalBlockedCount != 0) {
-                        builder.setMessage(getString(R.string.UnblockDeletedWarn));
-                        builder.setPositiveButton(getString(R.string.UnblockDeleted), (dialog, which) -> {
-                            new Thread(() -> getMessagesController().unblockAllUsers(true, true)).start();
-                        });
-                        builder.setNegativeButton(getString(R.string.Cancel), null);
-                    } else {
-                        builder.setMessage(getString(R.string.BlockedListEmpty));
-                        builder.setPositiveButton(getString(R.string.OK),null);
-                    }
-                    showDialog(builder.create());
+                } else if (id == unblockAll || id == unblockDeleted) {
+                    showUnblockConfirmation(id == unblockDeleted);
                 }
             }
         });
 
         if (blockedUsersActivity) {
-            ActionBarMenu menu = actionBar.createMenu();
-            ActionBarMenuItem otherItem = menu.addItem(0, R.drawable.ic_ab_other);
+            SimpleActionBarMenuItem otherItem = simpleActionBar.createMenu().addItem(0, R.drawable.ic_ab_other);
             otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
             otherItem.addSubItem(unblockAll, getString(R.string.UnblockAll));
             otherItem.addSubItem(unblockDeleted, getString(R.string.UnblockDeleted));
@@ -212,11 +187,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         FrameLayout frameLayout = (FrameLayout) fragmentView;
 
         emptyView = new EmptyTextProgressView(context);
-        if (currentType == TYPE_BLOCKED) {
-            emptyView.setText(getString(R.string.NoBlocked));
-        } else {
-            emptyView.setText(getString(R.string.NoContacts));
-        }
+        emptyView.setText(getString(currentType == TYPE_BLOCKED ? R.string.NoBlocked : R.string.NoContacts));
 
         listView = new RecyclerListView(context);
         listView.setSections();
@@ -236,6 +207,9 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         frameLayout.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
         listView.setOnItemClickListener((view, position) -> {
+            if (position < 0 || position >= rowCount || getParentActivity() == null) {
+                return;
+            }
             if (position == deleteAllRow) {
                 AlertDialog alert = AlertsCreator.createSimpleAlert(getContext(),
                         getString(R.string.NotificationsDeleteAllExceptionTitle), getString(R.string.NotificationsDeleteAllExceptionAlert), getString(R.string.Delete), () -> {
@@ -280,58 +254,48 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                     presentFragment(fragment);
                 }
             } else if (position >= usersStartRow && position < usersEndRow) {
-                if (currentType == TYPE_BLOCKED) {
-                    Bundle args = new Bundle();
-                    args.putLong("user_id", getMessagesController().blockePeers.keyAt(position - usersStartRow));
-                    presentFragment(new ProfileActivity(args));
-                } else {
-                    Bundle args = new Bundle();
-                    long uid = uidArray.get(position - usersStartRow);
-                    if (DialogObject.isUserDialog(uid)) {
-                        args.putLong("user_id", uid);
-                    } else {
-                        args.putLong("chat_id", -uid);
-                    }
-                    presentFragment(new ProfileActivity(args));
+                long uid = getBoundPeerId(view);
+                if (uid == 0) {
+                    return;
                 }
+                Bundle args = new Bundle();
+                if (DialogObject.isUserDialog(uid)) {
+                    args.putLong("user_id", uid);
+                } else {
+                    args.putLong("chat_id", -uid);
+                }
+                presentFragment(new ProfileActivity(args));
             }
         });
 
         listView.setOnItemLongClickListener((view, position) -> {
             if (position >= usersStartRow && position < usersEndRow) {
-                if (currentType == TYPE_BLOCKED) {
-                    showUnblockAlert(getMessagesController().blockePeers.keyAt(position - usersStartRow), view);
-                } else {
-                    showUnblockAlert(uidArray.get(position - usersStartRow), view);
-                }
-                return true;
+                return showUnblockAlert(getBoundPeerId(view), view);
             }
             return false;
         });
 
         if (currentType == TYPE_BLOCKED) {
+            emptyView.setOnTouchListener(null);
+            emptyView.setOnClickListener(v -> {
+                getMessagesController().getBlockedPeers(true);
+                updateBlockedEmptyView();
+            });
             listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
                 @Override
                 public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
                     if (getMessagesController().blockedEndReached) {
                         return;
                     }
-                    int firstVisibleItem = layoutManager.findFirstVisibleItemPosition();
-                    int visibleItemCount = Math.abs(layoutManager.findLastVisibleItemPosition() - firstVisibleItem) + 1;
-                    int totalItemCount = recyclerView.getAdapter().getItemCount();
-                    if (visibleItemCount > 0) {
-                        if (layoutManager.findLastVisibleItemPosition() >= totalItemCount - 10) {
-                            getMessagesController().getBlockedPeers(false);
-                        }
+                    RecyclerView.Adapter<?> adapter = recyclerView.getAdapter();
+                    int lastVisible = layoutManager.findLastVisibleItemPosition();
+                    if (adapter != null && lastVisible != RecyclerView.NO_POSITION && lastVisible >= adapter.getItemCount() - 10) {
+                        getMessagesController().getBlockedPeers(false);
                     }
                 }
             });
 
-            if (getMessagesController().totalBlockedCount < 0) {
-                emptyView.showProgress();
-            } else {
-                emptyView.showTextView();
-            }
+            updateBlockedEmptyView();
         }
 
         updateRows();
@@ -342,15 +306,60 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         delegate = privacyActivityDelegate;
     }
 
-    private void showUnblockAlert(Long uid, View view) {
+    private void updateBlockedEmptyView() {
+        if (emptyView == null) {
+            return;
+        }
+        MessagesController controller = getMessagesController();
+        boolean waitingForFirstPage = controller.totalBlockedCount < 0;
+        boolean canRetry = waitingForFirstPage && !controller.loadingBlockedPeers;
+        emptyView.setClickable(canRetry);
+        if (waitingForFirstPage && controller.loadingBlockedPeers) {
+            emptyView.showProgress();
+        } else {
+            emptyView.setText(getString(canRetry ? R.string.Retry : R.string.NoBlocked));
+            emptyView.showTextView();
+        }
+    }
+
+    private void showUnblockConfirmation(boolean onlyDeletedUsers) {
         if (getParentActivity() == null) {
             return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        int action = onlyDeletedUsers ? R.string.UnblockDeleted : R.string.UnblockAll;
+        builder.setTitle(getString(action));
+        if (getMessagesController().totalBlockedCount == 0) {
+            builder.setMessage(getString(R.string.BlockedListEmpty));
+            builder.setPositiveButton(getString(R.string.OK), null);
+        } else {
+            builder.setMessage(getString(onlyDeletedUsers ? R.string.UnblockDeletedWarn : R.string.UnblockAllWarn));
+            builder.setPositiveButton(getString(action), (dialog, which) -> getMessagesController().unblockAllUsers(onlyDeletedUsers));
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+        }
+        showDialog(builder.create());
+    }
+
+    // A click can be dispatched after a refresh has moved or removed the bound row.
+    private long getBoundPeerId(View view) {
+        if (!(view.getTag() instanceof Long uid) || uid == 0) {
+            return 0;
+        }
+        boolean stillListed = currentType == TYPE_BLOCKED
+                ? getMessagesController().blockePeers.indexOfKey(uid) >= 0
+                : uidArray.contains(uid);
+        return stillListed ? uid : 0;
+    }
+
+    private boolean showUnblockAlert(long uid, View view) {
+        if (uid == 0 || getParentActivity() == null) {
+            return false;
         }
         ItemOptions.makeOptions(this, view)
             .setScrimViewBackground(new ColorDrawable(Theme.getColor(Theme.key_windowBackgroundWhite)))
             .addIf(currentType == TYPE_BLOCKED, 0, getString(R.string.Unblock), () -> getMessagesController().unblockPeer(uid))
             .addIf(currentType != TYPE_BLOCKED, currentType == TYPE_PRIVACY ? R.drawable.msg_user_remove : 0, getString(R.string.Remove), true, () -> {
-                uidArray.remove(uid);
+                uidArray.remove(Long.valueOf(uid));
                 updateRows();
                 if (delegate != null) {
                     delegate.didUpdateUserList(uidArray, false);
@@ -361,12 +370,16 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
             })
             .setMinWidth(190)
             .show();
+        return true;
     }
 
     private void updateRows() {
         rowCount = 0;
         blockUserRow = -1;
         usersHeaderRow = -1;
+        usersStartRow = -1;
+        usersEndRow = -1;
+        usersDetailRow = -1;
         blockUserDetailRow = -1;
         deleteAllRow = -1;
         if (!blockedUsersActivity || getMessagesController().totalBlockedCount >= 0) {
@@ -392,12 +405,6 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                 if (currentType != TYPE_BLOCKED) {
                     deleteAllRow = rowCount++;
                 }
-            } else {
-                usersHeaderRow = -1;
-                usersStartRow = -1;
-                usersEndRow = -1;
-                usersDetailRow = -1;
-                deleteAllRow = -1;
             }
 
 
@@ -415,7 +422,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                 updateVisibleRows(mask);
             }
         } else if (id == NotificationCenter.blockedUsersDidLoad) {
-            emptyView.showTextView();
+            updateBlockedEmptyView();
             updateRows();
         }
     }
@@ -430,14 +437,6 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
             if (child instanceof ManageChatUserCell) {
                 ((ManageChatUserCell) child).update(mask);
             }
-        }
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (listViewAdapter != null) {
-            listViewAdapter.notifyDataSetChanged();
         }
     }
 
@@ -468,7 +467,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                     view = new ManageChatUserCell(mContext, 7, 6, true);
                     ((ManageChatUserCell) view).setDelegate((cell, click) -> {
                         if (click) {
-                            showUnblockAlert((Long) cell.getTag(), cell);
+                            return showUnblockAlert(getBoundPeerId(cell), cell);
                         }
                         return true;
                     });
@@ -500,12 +499,15 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
             switch (holder.getItemViewType()) {
                 case 0:
                     ManageChatUserCell userCell = (ManageChatUserCell) holder.itemView;
-                    long uid;
-                    if (currentType == TYPE_BLOCKED) {
-                        uid = getMessagesController().blockePeers.keyAt(position - usersStartRow);
-                    } else {
-                        uid = uidArray.get(position - usersStartRow);
+                    int index = position - usersStartRow;
+                    boolean blocked = currentType == TYPE_BLOCKED;
+                    int size = blocked ? getMessagesController().blockePeers.size() : uidArray.size();
+                    if (usersStartRow < 0 || index < 0 || index >= size) {
+                        userCell.setTag(null);
+                        userCell.setData(null, null, null, false);
+                        break;
                     }
+                    long uid = blocked ? getMessagesController().blockePeers.keyAt(index) : uidArray.get(index);
                     userCell.setTag(uid);
                     if (uid > 0) {
                         TLRPC.User user = getMessagesController().getUser(uid);
@@ -519,6 +521,8 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                                 number = getString(R.string.NumberUnknown);
                             }
                             userCell.setData(user, null, number, position != usersEndRow - 1);
+                        } else {
+                            userCell.setData(null, null, null, false);
                         }
                     } else {
                         TLRPC.Chat chat = getMessagesController().getChat(-uid);
@@ -534,6 +538,8 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                                 subtitle = getString(R.string.MegaPublic);
                             }
                             userCell.setData(chat, null, subtitle, position != usersEndRow - 1);
+                        } else {
+                            userCell.setData(null, null, null, false);
                         }
                     }
                     break;

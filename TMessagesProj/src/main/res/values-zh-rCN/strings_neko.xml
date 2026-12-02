@@ -88,6 +88,8 @@
     <string name="HideTimeForSticker">隐藏贴纸发送时间</string>
     <string name="hideGroupSticker">隐藏群组贴纸</string>
     <string name="customGroupVoipAudioBitrate">群组通话音频比特率</string>
+    <string name="GroupCallMediaStream">群组通话使用媒体音量</string>
+    <string name="GroupCallMediaStreamAbout">使用媒体音量调节群组通话声音。重新加入通话后生效。</string>
     <string name="maxRecentStickerCount">最近贴纸数量上限</string>
     <string name="disableSwipeToNextChannel">禁用滑动切换到下一个频道</string>
     <string name="disableChoosingSticker">在选择贴纸时发送输入状态</string>

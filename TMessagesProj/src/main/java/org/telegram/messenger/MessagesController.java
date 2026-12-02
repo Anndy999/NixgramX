@@ -277,6 +277,9 @@ public class MessagesController extends BaseController implements NotificationCe
     private LongSparseArray<TLRPC.Dialog> clearingHistoryDialogs = new LongSparseArray<>();
 
     public boolean loadingBlockedPeers = false;
+    private boolean bulkUnblockingPeers;
+    private Runnable pendingBulkUnblock;
+    private int blockedPeersGeneration;
     public LongSparseIntArray blockePeers = new LongSparseIntArray();
     public int totalBlockedCount = -1;
     public boolean blockedEndReached;
@@ -4548,6 +4551,9 @@ public class MessagesController extends BaseController implements NotificationCe
         currentDeletingTaskMediaMids = null;
         gettingNewDeleteTask = false;
         loadingBlockedPeers = false;
+        bulkUnblockingPeers = false;
+        pendingBulkUnblock = null;
+        blockedPeersGeneration++;
         totalBlockedCount = -1;
         blockedEndReached = false;
         firstGettingTask = false;
@@ -7030,8 +7036,12 @@ public class MessagesController extends BaseController implements NotificationCe
                 return;
             }
         }
-        totalBlockedCount--;
-        blockePeers.delete(id);
+        if (blockePeers.indexOfKey(id) >= 0) {
+            blockePeers.delete(id);
+            if (totalBlockedCount > 0) {
+                totalBlockedCount--;
+            }
+        }
         if (user != null) {
             req.id = getInputPeer(user);
         } else {
@@ -7046,16 +7056,30 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void getBlockedPeers(boolean reset) {
+        if (!bulkUnblockingPeers) {
+            getBlockedPeers(reset, null);
+        }
+    }
+
+    private void getBlockedPeers(boolean reset, Utilities.Callback<Boolean> onComplete) {
         if (!getUserConfig().isClientActivated() || loadingBlockedPeers) {
+            if (onComplete != null) {
+                onComplete.run(false);
+            }
             return;
         }
         loadingBlockedPeers = true;
+        final int generation = blockedPeersGeneration;
         TLRPC.TL_contacts_getBlocked req = new TLRPC.TL_contacts_getBlocked();
         req.offset = reset ? 0 : blockePeers.size();
         req.limit = reset ? 20 : 100;
         getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response != null) {
-                TLRPC.contacts_Blocked res = (TLRPC.contacts_Blocked) response;
+            if (generation != blockedPeersGeneration) {
+                return;
+            }
+            loadingBlockedPeers = false;
+            final boolean success = response instanceof TLRPC.contacts_Blocked;
+            if (response instanceof TLRPC.contacts_Blocked res) {
                 putUsers(res.users, false);
                 putChats(res.chats, false);
                 getMessagesStorage().putUsersAndChats(res.users, res.chats, true, true);
@@ -7063,61 +7087,96 @@ public class MessagesController extends BaseController implements NotificationCe
                     blockePeers.clear();
                 }
                 totalBlockedCount = Math.max(res.count, res.blocked.size());
-                blockedEndReached = res.blocked.size() < req.limit;
                 for (int a = 0, N = res.blocked.size(); a < N; a++) {
                     TLRPC.TL_peerBlocked blocked = res.blocked.get(a);
                     blockePeers.put(MessageObject.getPeerId(blocked.peer_id), 1);
                 }
-                loadingBlockedPeers = false;
+                blockedEndReached = res.blocked.size() < req.limit || blockePeers.size() >= totalBlockedCount;
+            }
+            if (success || totalBlockedCount < 0) {
                 getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
-                if (!reset && !blockedEndReached && NekoConfig.ignoreBlocked.Bool()) {
-                    getBlockedPeers(false);
-                }
+            }
+            if (onComplete != null) {
+                onComplete.run(success);
+            } else if (pendingBulkUnblock != null) {
+                Runnable pending = pendingBulkUnblock;
+                pendingBulkUnblock = null;
+                pending.run();
+            } else if (success && !reset && !blockedEndReached && NekoConfig.ignoreBlocked.Bool()) {
+                getBlockedPeers(false);
             }
         }));
     }
 
-    public void unblockAllUsers(boolean isDeleted, boolean retry) {
+    public void unblockAllUsers(boolean onlyDeletedUsers) {
+        if (bulkUnblockingPeers || totalBlockedCount == 0 || !getUserConfig().isClientActivated()) {
+            return;
+        }
+        bulkUnblockingPeers = true;
+        final int generation = blockedPeersGeneration;
+        if (loadingBlockedPeers) {
+            pendingBulkUnblock = () -> loadBlockedPeersForBulkUnblock(onlyDeletedUsers, generation);
+        } else {
+            loadBlockedPeersForBulkUnblock(onlyDeletedUsers, generation);
+        }
+    }
 
-        if (totalBlockedCount == 0) return;
+    private void loadBlockedPeersForBulkUnblock(boolean onlyDeletedUsers, int generation) {
+        int loaded = blockePeers.size();
+        if (blockedEndReached || totalBlockedCount >= 0 && loaded >= totalBlockedCount) {
+            unblockNextPeer(blockePeers.clone(), 0, onlyDeletedUsers, generation);
+            return;
+        }
+        getBlockedPeers(loaded == 0, success -> {
+            if (generation != blockedPeersGeneration) {
+                return;
+            }
+            if (!success || !blockedEndReached && blockePeers.size() <= loaded) {
+                bulkUnblockingPeers = false;
+                return;
+            }
+            loadBlockedPeersForBulkUnblock(onlyDeletedUsers, generation);
+        });
+    }
 
-        if (blockePeers.size() == 0) getBlockedPeers(true);
-
-        LongSparseIntArray blockedCopy = blockePeers.clone();
-
-        if (blockedCopy.size() == 0) return;
-
-        for (int index = 0; index < blockedCopy.size(); index++) {
-            long peer_id = blockedCopy.keyAt(index);
-            if (isDeleted) {
-                if (peer_id > 0) {
-                    TLRPC.User user = getMessagesController().getUser(peer_id);
-                    if (!UserObject.isDeleted(user)) {
-                        continue;
-                    }
-                } else {
+    private void unblockNextPeer(LongSparseIntArray peers, int firstIndex, boolean onlyDeletedUsers, int generation) {
+        if (generation != blockedPeersGeneration) {
+            return;
+        }
+        if (getUserConfig().isClientActivated()) {
+            for (int index = firstIndex; index < peers.size(); index++) {
+                long peerId = peers.keyAt(index);
+                if (blockePeers.indexOfKey(peerId) < 0) {
                     continue;
                 }
+                if (onlyDeletedUsers) {
+                    TLRPC.User user = peerId > 0 ? getUser(peerId) : null;
+                    if (user == null || !UserObject.isDeleted(user)) {
+                        continue;
+                    }
+                }
+                TLRPC.TL_contacts_unblock request = new TLRPC.TL_contacts_unblock();
+                request.id = getInputPeer(peerId);
+                final int nextIndex = index + 1;
+                getConnectionsManager().sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                    if (generation != blockedPeersGeneration) {
+                        return;
+                    }
+                    if (!(response instanceof TLRPC.TL_boolTrue)) {
+                        bulkUnblockingPeers = false;
+                        return;
+                    }
+                    if (blockePeers.indexOfKey(peerId) >= 0) {
+                        blockePeers.delete(peerId);
+                        totalBlockedCount = Math.max(0, totalBlockedCount - 1);
+                        getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
+                    }
+                    AndroidUtilities.runOnUIThread(() -> unblockNextPeer(peers, nextIndex, onlyDeletedUsers, generation), 200);
+                }));
+                return;
             }
-            TLRPC.TL_contacts_unblock req = new TLRPC.TL_contacts_unblock();
-            req.id = getInputPeer(peer_id);
-            getConnectionsManager().sendRequest(req, (response, error) -> {
-
-                totalBlockedCount--;
-                blockePeers.delete(peer_id);
-
-                AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad));
-
-            });
-            try {
-                Thread.sleep(200);
-            } catch (InterruptedException ignored) {}
         }
-
-        if (retry) {
-            unblockAllUsers(isDeleted, !isDeleted && retry);
-        }
-
+        bulkUnblockingPeers = false;
     }
 
     public void deleteUserPhoto(TLRPC.InputPhoto photo) {

@@ -714,7 +714,9 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                 listAdapter.notifyDataSetChanged();
             }
         } else if (id == NotificationCenter.blockedUsersDidLoad) {
-            listAdapter.notifyItemChanged(blockedRow);
+            if (listAdapter != null && blockedRow >= 0 && blockedRow < rowCount) {
+                listAdapter.notifyItemChanged(blockedRow);
+            }
         } else if (id == NotificationCenter.didSetOrRemoveTwoStepPassword) {
             if (args.length > 0) {
                 currentPassword = (TL_account.Password) args[0];
