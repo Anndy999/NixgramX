@@ -31,10 +31,13 @@ class NixLocalizationCoverageTest(unittest.TestCase):
         self.assertEqual([], sorted(required - zh_cn.keys()))
         self.assertEqual([], sorted(required - zh_tw.keys()))
 
-    def test_nix_crash_diagnostics_are_localized(self):
+    def test_manual_diagnostics_are_localized(self):
         zh_cn = read_strings(RES / "values-zh-rCN")
         zh_tw = read_strings(RES / "values-zh-rTW")
-        required = {"NixDiagnostics", "NixLastCrash", "NixCrashPrivacy"}
+        required = {
+            "NixDiagnostics", "ProblemDiagnostics", "ProblemDiagnosticsStart",
+            "ProblemDiagnosticsExport", "ProblemDiagnosticsClear", "ProblemDiagnosticsAdvanced",
+        }
 
         self.assertEqual([], sorted(required - zh_cn.keys()))
         self.assertEqual([], sorted(required - zh_tw.keys()))

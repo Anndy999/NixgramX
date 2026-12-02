@@ -353,8 +353,6 @@
     <string name="DisableSwipeToNext">禁用滑动切到下一个</string>
     <string name="ForceFontWeightFallback">强制字体粗细回退</string>
     <string name="NixDiagnostics">诊断信息</string>
-    <string name="NixLastCrash">NixgramX 上次发生崩溃</string>
-    <string name="NixCrashPrivacy">可复制本地报告，包含设备信息和脱敏调用栈，不包含聊天正文或令牌。</string>
     <string name="NgxDiagnostics">NGX 诊断</string>
     <string name="NgxDiagnosticsLevel">诊断级别</string>
     <string name="NgxDiagnosticsLevelOff">关闭</string>

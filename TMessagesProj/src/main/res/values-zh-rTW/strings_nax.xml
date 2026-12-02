@@ -353,8 +353,6 @@
     <string name="DrawerMenuVisible">顯示</string>
     <string name="DrawerMenuHidden">隱藏</string>
     <string name="NixDiagnostics">診斷資訊</string>
-    <string name="NixLastCrash">NixgramX 上次發生崩潰</string>
-    <string name="NixCrashPrivacy">可複製本機報告，包含裝置資訊和經過去識別化的呼叫堆疊，不包含聊天內容或權杖。</string>
     <string name="NgxDiagnostics">NGX 診斷</string>
     <string name="NgxDiagnosticsLevel">診斷層級</string>
     <string name="NgxDiagnosticsLevelOff">關閉</string>

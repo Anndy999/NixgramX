@@ -11986,8 +11986,6 @@
     <string name="FpnvConsentSimSlotValue">SIM %1$d</string>
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
     <string name="NixDiagnostics">Diagnostics</string>
-    <string name="NixLastCrash">NixgramX crashed last time</string>
-    <string name="NixCrashPrivacy">Copy a local report with device information and sanitized stack frames. No chat text or tokens.</string>
     <!-- Speech to Text -->
     <string name="SpeechToTextTitle">Speech to Text</string>
     <string name="SpeechToTextSettingsSubtitle">Voice message transcription and dictation</string>

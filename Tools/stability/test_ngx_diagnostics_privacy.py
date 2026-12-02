@@ -95,6 +95,18 @@ def _settings_pages():
 
 
 class NgxDiagnosticsPrivacyTest(unittest.TestCase):
+    def test_saved_crash_report_is_available_through_settings_only(self):
+        ui = DIAG.parents[1] / "ui"
+        launch = (ui / "LaunchActivity.java").read_text(encoding="utf-8")
+        diagnostics = (DIAG / "Diagnostics.java").read_text(encoding="utf-8")
+        settings = (ui / "SettingsActivity.java").read_text(encoding="utf-8")
+        nix_settings = (SETTINGS / "NekoSettingsActivity.java").read_text(encoding="utf-8")
+        self.assertNotIn("promptLastCrash", launch + diagnostics)
+        self.assertNotIn("Diagnostics.show(", launch)
+        self.assertIn('store().read("last-crash.txt",', diagnostics)
+        self.assertIn("Diagnostics.show(getParentActivity())", nix_settings)
+        self.assertIn("new tw.nekomimi.nekogram.settings.ProblemDiagnosticsActivity()", settings)
+
     def test_typed_api_only(self):
         for path in DIAG.glob("*.java"):
             text = path.read_text(encoding="utf-8")

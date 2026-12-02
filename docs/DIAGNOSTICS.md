@@ -2,8 +2,8 @@
 
 Entry: NixgramX Settings → Diagnostics (existing settings list; Copy / Clear / Close).
 A Java uncaught crash is saved before the existing crash-report filter/handler is invoked.
-Next unlocked launch offers Copy / Close; the report is retained until Clear and offered once
-per process. No native signal, OS kill or ANR capture is claimed.
+Open Diagnostics to view the saved crash. The report stays available until replaced by a new
+crash or cleared from Diagnostics. Capture covers uncaught Java exceptions.
 
 Storage: Context.getNoBackupFilesDir()/diagnostics/ (typically
 /data/user/0/app.nixgramx.android/no_backup/diagnostics/; `_base` has its own package sandbox).

@@ -11,7 +11,6 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Local-only allowlisted events. Never pass payloads, paths, URLs or exception messages. */
 public final class Diagnostics {
@@ -26,7 +25,6 @@ public final class Diagnostics {
     private static final ThreadPoolExecutor IO = new ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(128), r -> { Thread t = new Thread(r, "NixgramX-diagnostics"); t.setDaemon(true); return t; },
             (task, executor) -> dropped.incrementAndGet());
-    private static final AtomicBoolean crashPrompted = new AtomicBoolean();
     private static volatile boolean ioFailed;
     public static volatile boolean keepAliveRunning;
     public static volatile int lastPushError;
@@ -194,25 +192,6 @@ public final class Diagnostics {
                         try { store().clear(); ioFailed = false; } catch (Throwable failure) { ioFailed = true; }
                     })).setNegativeButton(LocaleController.getString(R.string.Close), null).show();
             });
-        });
-    }
-
-    public static void promptLastCrash(Activity activity) {
-        if (!crashPrompted.compareAndSet(false, true)) return;
-        WeakReference<Activity> target = new WeakReference<>(activity);
-        IO.execute(() -> {
-            try {
-                String report = store().read("last-crash.txt", DiagnosticStore.CRASH_BYTES);
-                if (report.isEmpty()) return;
-                AndroidUtilities.runOnUIThread(() -> {
-                    Activity current = target.get();
-                    if (current == null || current.isFinishing() || current.isDestroyed()) { crashPrompted.set(false); return; }
-                    new AlertDialog.Builder(current).setTitle(LocaleController.getString(R.string.NixLastCrash))
-                            .setMessage(LocaleController.getString(R.string.NixCrashPrivacy))
-                            .setPositiveButton(LocaleController.getString(R.string.Copy), (d, w) -> AndroidUtilities.addToClipboard(report))
-                            .setNegativeButton(LocaleController.getString(R.string.Close), null).show();
-                });
-            } catch (Throwable failure) { ioFailed = true; }
         });
     }
 }
