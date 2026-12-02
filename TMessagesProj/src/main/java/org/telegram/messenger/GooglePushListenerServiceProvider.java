@@ -52,7 +52,6 @@ public class GooglePushListenerServiceProvider implements PushListenerController
 
     @Override
     public void onRequestPushToken() {
-        org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.TOKEN_REQUEST, 0);
         String currentPushString = SharedConfig.pushString;
         if (!TextUtils.isEmpty(currentPushString)) {
             if (BuildVars.DEBUG_PRIVATE_VERSION) {
@@ -77,7 +76,6 @@ public class GooglePushListenerServiceProvider implements PushListenerController
                                     FileLog.e("Failed to get FCM regid (no exception)");
                                     SharedConfig.pushStringLastError = "getToken failed (no exception)";
                                 }
-                                org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.TOKEN_FAILED, 0);
                                 SharedConfig.pushStringStatus = "__FIREBASE_FAILED__";
                                 PushListenerController.sendRegistrationToServer(getPushType(), null);
                                 return;
@@ -87,14 +85,12 @@ public class GooglePushListenerServiceProvider implements PushListenerController
                             SharedConfig.pushStringStatus = "";
                             String token = task.getResult();
                             if (!TextUtils.isEmpty(token)) {
-                                org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.TOKEN_OK, token.length());
                                 PushListenerController.sendRegistrationToServer(getPushType(), token);
                             }
                         });
             } catch (Throwable e) {
                 FileLog.e("FCM token request failed (details omitted)");
                 SharedConfig.pushStringLastError = e.getClass().getSimpleName();
-                org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.TOKEN_FAILED, 0);
                 SharedConfig.pushStringStatus = "__FIREBASE_FAILED__";
             }
         });

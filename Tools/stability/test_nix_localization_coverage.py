@@ -31,14 +31,6 @@ class NixLocalizationCoverageTest(unittest.TestCase):
         self.assertEqual([], sorted(required - zh_cn.keys()))
         self.assertEqual([], sorted(required - zh_tw.keys()))
 
-    def test_nix_crash_diagnostics_are_localized(self):
-        zh_cn = read_strings(RES / "values-zh-rCN")
-        zh_tw = read_strings(RES / "values-zh-rTW")
-        required = {"NixDiagnostics", "NixLastCrash", "NixCrashPrivacy"}
-
-        self.assertEqual([], sorted(required - zh_cn.keys()))
-        self.assertEqual([], sorted(required - zh_tw.keys()))
-
     def test_settings_do_not_embed_known_user_visible_english(self):
         passcode_settings = (
             ROOT
@@ -55,41 +47,10 @@ class NixLocalizationCoverageTest(unittest.TestCase):
         self.assertNotIn('setText("Clear passcodes"', passcode_settings)
         self.assertIn("getString(R.string.PasscodeClearAll)", passcode_settings)
 
-        diagnostics_settings = (
-            ROOT
-            / "TMessagesProj"
-            / "src"
-            / "main"
-            / "java"
-            / "tw"
-            / "nekomimi"
-            / "nekogram"
-            / "settings"
-            / "NgxDiagnosticsSettingsActivity.java"
-        ).read_text(encoding="utf-8")
-        self.assertNotIn('" / dropped "', diagnostics_settings)
-        self.assertNotIn('" / capture"', diagnostics_settings)
-
-    def test_async_diagnostics_refreshes_defer_during_layout(self):
-        settings_dir = (
-            ROOT
-            / "TMessagesProj"
-            / "src"
-            / "main"
-            / "java"
-            / "tw"
-            / "nekomimi"
-            / "nekogram"
-            / "settings"
-        )
-        advanced = (settings_dir / "NgxDiagnosticsSettingsActivity.java").read_text(
+    def test_async_settings_refreshes_defer_during_layout(self):
+        base = (ROOT / "TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java").read_text(
             encoding="utf-8"
         )
-        base = (settings_dir / "BaseNekoSettingsActivity.java").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("listView.isComputingLayout()", advanced)
-        self.assertIn("listView.post(this::refreshAdapterSafely)", advanced)
         self.assertIn("listView.isComputingLayout()", base)
         self.assertIn("listView.post(this::refreshRowsSafely)", base)
 

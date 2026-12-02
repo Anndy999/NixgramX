@@ -154,20 +154,6 @@ jobs:
           python3 -m pip install 'PyYAML==6.0.2'
           python3 Tools/stability/static_checks.py
           python3 -m unittest discover -s Tools/stability -p 'test_*.py'
-          mkdir -p /tmp/diagnostic-tests
-          javac -d /tmp/diagnostic-tests \
-            TMessagesProj/src/main/java/org/telegram/messenger/diagnostics/DiagnosticStore.java \
-            TMessagesProj/src/main/java/org/telegram/messenger/diagnostics/NgxDiagnosticCore.java \
-            TMessagesProj/src/main/java/org/telegram/messenger/diagnostics/NgxDiagnosticStore.java \
-            TMessagesProj/src/main/java/org/telegram/messenger/diagnostics/NgxDiagnosticWriter.java \
-            TMessagesProj/src/main/java/org/telegram/messenger/diagnostics/NgxDiagnosticExport.java \
-            TMessagesProj/src/main/java/org/telegram/messenger/diagnostics/NgxDiagnosticSelfTest.java \
-            Tools/stability/NgxDiagnosticCoreTest.java \
-            Tools/stability/NgxDiagnosticInfrastructureTest.java \
-            Tools/stability/DiagnosticStoreTest.java
-          java -cp /tmp/diagnostic-tests DiagnosticStoreTest
-          java -cp /tmp/diagnostic-tests NgxDiagnosticCoreTest
-          java -cp /tmp/diagnostic-tests NgxDiagnosticInfrastructureTest
           while IFS= read -r f || [ -n "$f" ]; do
             [ -z "$f" ] && continue
             [ -f "$f" ] || continue

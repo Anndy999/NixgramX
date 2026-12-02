@@ -83,7 +83,6 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private int importSettingsRow;
     private int exportSettingsRow;
     private int resetSettingsRow;
-    private int diagnosticsRow;
     private int appRestartRow;
     private int nSettingsEndRow;
 
@@ -108,7 +107,6 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         exportSettingsRow = addRow();
         importSettingsRow = addRow();
         resetSettingsRow = addRow();
-        diagnosticsRow = addRow();
         appRestartRow = addRow();
         nSettingsEndRow = addRow();
 
@@ -357,9 +355,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     @SuppressLint("ApplySharedPref")
     @Override
     protected void onItemClick(View view, int position, float x, float y) {
-        if (position == diagnosticsRow) {
-            org.telegram.messenger.diagnostics.Diagnostics.show(getParentActivity());
-        } else if (position == chatRow) {
+        if (position == chatRow) {
             presentFragment(new NekoChatSettingsActivity());
         } else if (position == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
@@ -420,9 +416,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                 }
                 case TYPE_TEXT: {
                     TextCell textCell = (TextCell) holder.itemView;
-                    if (position == diagnosticsRow) {
-                        textCell.setTextAndIcon(getString(R.string.NixDiagnostics), R.drawable.msg_info, true);
-                    } else if (position == chatRow) {
+                    if (position == chatRow) {
                         textCell.setTextAndIcon(getString(R.string.Chat), R.drawable.msg_discussion, true);
                     } else if (position == generalRow) {
                         textCell.setTextAndIcon(getString(R.string.General), R.drawable.msg_theme, true);
@@ -455,7 +449,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                 return TYPE_SHADOW;
             } else if (position == chatRow || position == generalRow || position == passcodeRow || position == experimentRow || position == translatorRow ||
                     position == importSettingsRow || position == exportSettingsRow || position == resetSettingsRow || position == appRestartRow ||
-                    position == aboutRow || position == diagnosticsRow) {
+                    position == aboutRow) {
                 return TYPE_TEXT;
             }
             return TYPE_SHADOW;

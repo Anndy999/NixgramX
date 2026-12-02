@@ -702,7 +702,6 @@ public class ConnectionsManager extends BaseController {
 
     public void setPushConnectionEnabled(boolean value) {
         native_setPushConnectionEnabled(currentAccount, value);
-        org.telegram.messenger.diagnostics.Diagnostics.pushConnection(currentAccount, value);
     }
 
     public void init(int version, int layer, int apiId, String deviceModel, String systemVersion, String appVersion, String langCode, String systemLangCode, String configPath, String logPath, String regId, String cFingerprint, int timezoneOffset, long userId, boolean userPremium, boolean enablePushConnection) {
@@ -899,7 +898,6 @@ public class ConnectionsManager extends BaseController {
     public static void onConnectionStateChanged(final int state, final int currentAccount) {
         AndroidUtilities.runOnUIThread(() -> {
             if (getInstance(currentAccount).connectionState != state) {
-                org.telegram.messenger.diagnostics.Diagnostics.event(org.telegram.messenger.diagnostics.Diagnostics.Event.CONNECTION_STATE, state);
             }
             getInstance(currentAccount).connectionState = state;
             FeedReports.connectionChanged(currentAccount, state); // reads in flight at a drop (O7)
@@ -1035,8 +1033,6 @@ public class ConnectionsManager extends BaseController {
 
     public static void setProxySettings(boolean enabled, ProxySettings settings) {
         DownloadSpeedEstimator.onRouteChanged();
-        org.telegram.messenger.diagnostics.Diagnostics.event(
-                org.telegram.messenger.diagnostics.Diagnostics.Event.PROXY_CHANGE, enabled ? 1 : 0);
         String address = "";
         int port = 0;
         String username = "";

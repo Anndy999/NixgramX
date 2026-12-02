@@ -21,10 +21,6 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
-import org.telegram.messenger.diagnostics.NgxDiagnosticCore.Category;
-import org.telegram.messenger.diagnostics.NgxDiagnosticCore.Field;
-import org.telegram.messenger.diagnostics.NgxDiagnosticCore.Value;
-import org.telegram.messenger.diagnostics.NgxDiagnostics;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AvatarDrawable;
@@ -46,8 +42,6 @@ public class DrawerAccountPickerView extends FrameLayout {
     private final RecyclerView recyclerView;
     private final ItemTouchHelper itemTouchHelper;
     private View draggingItemView;
-    private int dragStartIndex = RecyclerView.NO_POSITION;
-    private int dragCurrentIndex = RecyclerView.NO_POSITION;
     private boolean expanded;
     private int heightLimit = Integer.MAX_VALUE;
     private Runnable onAccountSelected;
@@ -88,11 +82,7 @@ public class DrawerAccountPickerView extends FrameLayout {
                         || fromPosition >= accounts.size() || toPosition >= accounts.size()) {
                     return false;
                 }
-                diagnostic("ACCOUNT_REORDER_MOVE",
-                        Value.integer(Field.INDEX, fromPosition),
-                        Value.integer(Field.TARGET_INDEX, toPosition));
                 adapter.swapElements(fromPosition, toPosition);
-                dragCurrentIndex = toPosition;
                 return true;
             }
 
@@ -103,15 +93,12 @@ public class DrawerAccountPickerView extends FrameLayout {
             @Override
             public void onSelectedChanged(RecyclerView.ViewHolder holder, int actionState) {
                 if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && holder != null) {
-                    dragStartIndex = holder.getAdapterPosition();
-                    dragCurrentIndex = dragStartIndex;
                     draggingItemView = holder.itemView;
                     draggingItemView.setPressed(false);
                     draggingItemView.jumpDrawablesToCurrentState();
                     draggingItemView.setElevation(dp(4));
                     recyclerView.setChildDrawingOrderCallback(drawingOrderCallback);
                     recyclerView.invalidate();
-                    diagnostic("ACCOUNT_REORDER_START", Value.integer(Field.INDEX, dragStartIndex));
                 }
                 super.onSelectedChanged(holder, actionState);
             }
@@ -128,13 +115,6 @@ public class DrawerAccountPickerView extends FrameLayout {
                 }
                 rv.setChildDrawingOrderCallback(null);
                 rv.invalidate();
-                int finalIndex = dragCurrentIndex != RecyclerView.NO_POSITION
-                        ? dragCurrentIndex : holder.getAdapterPosition();
-                if (dragStartIndex != RecyclerView.NO_POSITION && finalIndex != RecyclerView.NO_POSITION) {
-                    diagnostic("ACCOUNT_REORDER_END", Value.integer(Field.INDEX, finalIndex));
-                }
-                dragStartIndex = RecyclerView.NO_POSITION;
-                dragCurrentIndex = RecyclerView.NO_POSITION;
             }
         });
         itemTouchHelper.attachToRecyclerView(recyclerView);
@@ -222,10 +202,6 @@ public class DrawerAccountPickerView extends FrameLayout {
             }
         }
         return null;
-    }
-
-    private void diagnostic(String event, Value... values) {
-        NgxDiagnostics.event(Category.NAVIGATION, event, values);
     }
 
     private static int dp(float value) {

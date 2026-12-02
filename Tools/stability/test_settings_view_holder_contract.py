@@ -1,15 +1,4 @@
-"""NGX diagnostics sources must stay typed and free of production-path instrumentation.
-
-This suite also guards the BaseNekoSettingsActivity ViewHolder type contract.
-The shared factory owns the concrete class instantiated for every TYPE_* slot, so a
-settings page that relies on that factory must never consume a slot as a different
-class. The contract is stated as "factory producer type == consumer cast type" rather
-than "the page must import one particular HeaderCell implementation", so it keeps
-holding if the shared framework ever changes which HeaderCell it uses.
-
-Pages that override onCreateViewHolder define their own factory and are therefore
-out of scope of the shared-factory contract.
-"""
+"""Settings pages must bind the same ViewHolder types that their factory creates."""
 
 from pathlib import Path
 import re
@@ -17,26 +6,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DIAG = ROOT / "TMessagesProj/src/main/java/org/telegram/messenger/diagnostics"
 SETTINGS = ROOT / "TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings"
 BASE = SETTINGS / "BaseNekoSettingsActivity.java"
-PROBLEM_DIAGNOSTICS = SETTINGS / "ProblemDiagnosticsActivity.java"
-FORBIDDEN_APIS = (
-    "Value.string",
-    "Value.label",
-    "event(String",
-    "Map<String,String>",
-    "JSONObject",
-    "Bundle dump",
-)
-FORBIDDEN_FILES = (
-    "ChatActivity.java",
-    "PhotoViewer.java",
-    "ConnectionsManager.java",
-    "TranslateController.java",
-    "MediaController.java",
-)
-
 IMPORT_RE = re.compile(r"^import\s+(?!static\s)([\w.]+)\s*;\s*$", re.M)
 CASE_RE = re.compile(r"case\s+(TYPE_\w+)\s*:(.*?)(?=case\s+TYPE_\w+\s*:|break\s*;)", re.S)
 CTOR_RE = re.compile(r"new\s+([A-Za-z_][\w.]*)\s*\(")
@@ -82,10 +53,6 @@ def _consumed_types(text):
     return resolved
 
 
-def _simple(fqn):
-    return fqn.rsplit(".", 1)[-1]
-
-
 def _settings_pages():
     return sorted(
         path
@@ -94,33 +61,7 @@ def _settings_pages():
     )
 
 
-class NgxDiagnosticsPrivacyTest(unittest.TestCase):
-    def test_typed_api_only(self):
-        for path in DIAG.glob("*.java"):
-            text = path.read_text(encoding="utf-8")
-            for token in FORBIDDEN_APIS:
-                self.assertNotIn(token, text, path.name)
-
-    def test_no_value_string_factory(self):
-        core = (DIAG / "NgxDiagnosticCore.java").read_text(encoding="utf-8")
-        self.assertIn("public static Value bool", core)
-        self.assertIn("public static Value integer", core)
-        self.assertNotIn("public static Value string", core)
-
-    def test_problem_diagnostics_matches_factory_header_cell(self):
-        """The page must consume TYPE_HEADER as the class the factory produces."""
-        factory = _factory_type_map(BASE.read_text(encoding="utf-8"))
-        self.assertIn("TYPE_HEADER", factory, "shared factory lost its TYPE_HEADER branch")
-        text = PROBLEM_DIAGNOSTICS.read_text(encoding="utf-8")
-        consumed = {t for t in _consumed_types(text) if _simple(t) == "HeaderCell"}
-        self.assertTrue(consumed, "ProblemDiagnosticsActivity no longer casts a HeaderCell")
-        self.assertEqual(
-            {factory["TYPE_HEADER"]},
-            consumed,
-            "ProblemDiagnosticsActivity consumes %s but BaseNekoSettingsActivity "
-            "TYPE_HEADER produces %s" % (sorted(consumed), factory["TYPE_HEADER"]),
-        )
-
+class SettingsViewHolderContractTest(unittest.TestCase):
     def test_settings_pages_respect_factory_type_contract(self):
         """A page using the shared factory may only cast to types it really produces."""
         factory = _factory_type_map(BASE.read_text(encoding="utf-8"))

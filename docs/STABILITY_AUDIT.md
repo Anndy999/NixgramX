@@ -38,7 +38,6 @@ ChatAttachAlert onDestroy/mention adapter, ChatAvatarContainer attach/detach obs
 registrations, Translator AppScope callbacks. Existing #27 already includes the Exteraless fixes; no additional
 leak proven. Animator listeners need lifetime analysis, not a one-to-one text-count rule.
 Stories, WebView and media player paths were included in the global search but not exhaustively traced.
-Diagnostics asynchronous UI callbacks use WeakReference<Activity>; no retained Activity in the log queue.
 
 No measured hot-path performance patch. ChatMessageCell drawing, RecyclerView binding, ImageLoader,
 FileLoader/FileLoadOperation, MessagesStorage, deleted DB, translation layout, Blur3 and notification
