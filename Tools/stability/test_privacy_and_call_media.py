@@ -192,18 +192,15 @@ class Probe {
     def test_media_stream_is_opt_in_for_regular_chat_group_calls(self):
         source = (JAVA / 'org/telegram/messenger/voip/VoIPService.java').read_text()
         production = section(source, '\t\tfinal boolean rtmp = isRtmpStreamCall();', '\t\tneedPlayEndSound = true;')
+        self.assertIn("isRtmpStreamCall() || groupCallMediaPlayout ? CallAudioDevice.getMediaMode()", source)
         rtmp = section(source, '\tprivate boolean isRtmpStreamCall()', '\tprivate RtmpStreamPlayer getRtmpStreamPlayer()')
         run_java('''
 class Probe {
     static class AudioAttributes { static final int USAGE_MEDIA = 1, USAGE_VOICE_COMMUNICATION = 2; }
-    static class AudioManager {
-        static final int USE_DEFAULT_STREAM_TYPE = -1, STREAM_MUSIC = 3, STREAM_VOICE_CALL = 0;
-    }
     static class CallAudioDevice {
-        static int usage, streamType;
+        static int usage;
         static boolean muted;
         static void setPlayoutUsage(int value) { usage = value; }
-        static void setPlayoutStreamType(int value) { streamType = value; }
         static void setSpeakerMute(boolean value) { muted = value; }
     }
     static class Flag { boolean enabled; boolean Bool() { return enabled; } }
@@ -223,15 +220,15 @@ class Probe {
         call.groupCall = new Group();
         call.groupCall.call = new Call();
         call.configure();
-        assert !call.groupCallMediaPlayout && CallAudioDevice.streamType == AudioManager.STREAM_VOICE_CALL;
+        assert !call.groupCallMediaPlayout && CallAudioDevice.usage == AudioAttributes.USAGE_VOICE_COMMUNICATION;
         NekoConfig.groupCallMediaStream.enabled = true;
         CallAudioDevice.muted = true;
         call.configure();
         assert call.groupCallMediaPlayout && CallAudioDevice.usage == AudioAttributes.USAGE_MEDIA;
-        assert CallAudioDevice.streamType == AudioManager.STREAM_MUSIC && !CallAudioDevice.muted;
+        assert !CallAudioDevice.muted;
         call.groupCall.call.rtmp_stream = true;
         call.configure();
-        assert !call.groupCallMediaPlayout && CallAudioDevice.streamType == AudioManager.USE_DEFAULT_STREAM_TYPE;
+        assert !call.groupCallMediaPlayout && CallAudioDevice.usage == AudioAttributes.USAGE_MEDIA;
         call.groupCall.call.rtmp_stream = false;
         call.chat = null; // Ad hoc conference.
         call.configure();
@@ -243,7 +240,7 @@ class Probe {
         call.chat = null;
         call.groupCall = null; // Private call.
         call.configure();
-        assert !call.groupCallMediaPlayout && CallAudioDevice.streamType == AudioManager.STREAM_VOICE_CALL;
+        assert !call.groupCallMediaPlayout && CallAudioDevice.usage == AudioAttributes.USAGE_VOICE_COMMUNICATION;
     }
 }
 ''')

@@ -3357,7 +3357,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 					}
 					broadcastUnknownParticipants(taskPtr, unknown);
 				});
-			}, conference != null, type == CAPTURE_DEVICE_SCREEN ? CallAudioDevice.MODE_LEGACY : CallAudioDevice.getMode(currentAccount, groupCallMediaPlayout), GroupCallEngine.isReference(currentAccount),
+			}, conference != null, isRtmpStreamCall() || groupCallMediaPlayout ? CallAudioDevice.getMediaMode() : CallAudioDevice.getMode(currentAccount), GroupCallEngine.isReference(currentAccount),
 				type == CAPTURE_DEVICE_SCREEN ? OpusDred.GroupSettings.NONE : OpusDred.forGroupCall(currentAccount));
 			tgVoip[type].setOnStateUpdatedListener((state, inTransition) -> updateConnectionState(type, state, inTransition));
 			if (type == CAPTURE_DEVICE_CAMERA) {
@@ -5158,8 +5158,6 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 		groupCallMediaPlayout = chat != null && groupCall != null && groupCall.call != null && !rtmp && NekoConfig.groupCallMediaStream.Bool();
 		final boolean mediaPlayout = rtmp || groupCallMediaPlayout;
 		CallAudioDevice.setPlayoutUsage(mediaPlayout ? AudioAttributes.USAGE_MEDIA : AudioAttributes.USAGE_VOICE_COMMUNICATION);
-		CallAudioDevice.setPlayoutStreamType(rtmp ? AudioManager.USE_DEFAULT_STREAM_TYPE
-				: groupCallMediaPlayout ? AudioManager.STREAM_MUSIC : AudioManager.STREAM_VOICE_CALL);
 		if (groupCallMediaPlayout) {
 			CallAudioDevice.setSpeakerMute(false);
 		}

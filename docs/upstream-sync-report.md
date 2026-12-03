@@ -1,10 +1,10 @@
-# Telegram Android 13.4.0 integration
+# Telegram Android 13.4.1 integration
 
-The integration starts at NixgramX public Beta 1366. The upstream range begins at Telegram 13.2.2 (7303), includes 13.3.1 (7346), and ends at Telegram 13.4.0 (7371), commit `378037ad3c81fe838d8e16fbf3af0b4b58e9f0df`. This branch incorporates the 13.3.1 preparation in PR #247.
+NixgramX Beta at `d1df94d8` moves from Telegram Android 13.4.0 (7371) to 13.4.1 (7382), commit `f816ca5b092c3c0a6dd91532685c43e1c621f4be`. The base includes PR #249 and PR #250.
 
-- Integrate the Media3 included build and the WebRTC Android library. Keep the NixgramX application ID, updater pointers, build inputs, and release signing configuration.
-- Keep NixgramX download settings and update-file reference refresh, and connect the upstream speech-model reference refresh to the same loader.
-- Adapt the local composer and search layout to the new input, dialog, and navigation paths. Connect the configured round-video camera direction and group-call bitrate to the new recording and call implementations.
-- The translated-input capture experiment remains a separate diagnostic draft in PR #236.
+- Integrate Telegram database schema 184, including the dialog sort index and deferred indexes for large databases.
+- Integrate the new attachment gallery provider, list paging and scan changes, updated FFmpeg assets, and native Rust bundle.
+- Adapt media routing to the upstream WebRTC Java audio device. Keep the NixgramX option for group call media volume.
+- Keep the NixgramX tab positions and user-configured folder swipes. Retain the custom startup, diagnostics removal, and dialogs search fixes.
 
-Android CI and release validation are required before distribution. Recorder, group-call bitrate, device keyboard performance, and account-gated features need device coverage.
+See the Android CI run for build results. Device validation covers upgrades with an existing database, attachment selection, notifications, and audio routing.
