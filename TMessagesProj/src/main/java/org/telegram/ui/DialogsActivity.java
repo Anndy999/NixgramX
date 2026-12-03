@@ -375,6 +375,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private boolean wasDrawn;
     public boolean hasMainTabs;
 
+    /** With News enabled, defer to a main-tab swipe unless the user selected folder swipes. */
+    private boolean foldersTapOnly() {
+        return hasMainTabs && getMessagesController().newsFeedAllowed()
+                && SharedConfig.getChatSwipeAction(currentAccount) != SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS;
+    }
+
     public MessagesStorage.TopicKey getOpenedDialogId() {
         return openedDialogId;
     }
@@ -1459,7 +1465,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 } else if (ev != null && ev.getAction() == MotionEvent.ACTION_DOWN) {
                     additionalOffset = 0;
                 }
-                if (ev != null && ev.getAction() == MotionEvent.ACTION_DOWN && !startedTracking && !maybeStartTracking && filterTabsView.getVisibility() == VISIBLE) {
+                if (ev != null && ev.getAction() == MotionEvent.ACTION_DOWN && !startedTracking && !maybeStartTracking && filterTabsView.getVisibility() == VISIBLE && !foldersTapOnly()) {
                     startedTrackingPointerId = ev.getPointerId(0);
                     maybeStartTracking = true;
                     startedTrackingX = (int) ev.getX();
@@ -13887,6 +13893,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return true;
         }
 
+        if (foldersTapOnly()) {
+            return true;
+        }
         if (filterTabsView != null
                 && filterTabsView.getVisibility() == View.VISIBLE
                 && filterTabsView.getTabsCount() > 1
