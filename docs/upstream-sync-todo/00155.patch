@@ -1,0 +1,31 @@
+diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
+index a7b081f10cbbc0bb125acb9a160ebabff6f51f4c..b5872779aa1dedc34a3701ab409204b1e992fb29 100644
+--- a/TMessagesProj/src/main/res/values/strings.xml
++++ b/TMessagesProj/src/main/res/values/strings.xml
+@@ -11963,6 +11963,8 @@
+     <string name="NewsCaughtUpSubtitleHeadlines">Your brain deserves a little vacation.</string>
+     <string name="NewsAddedEmpty">Posts from channels you add will appear here.</string>
+     <string name="NewsSaveInterests">Save Interests</string>
++    <string name="NewsNewPosts">New posts</string>
++    <string name="NewsNewPostsCount">%1$d new</string>
+     <string name="NewsInterestsSaved">Interests saved</string>
+     <string name="NewsInterestsError">Could not save your interests. Please try again.</string>
+     <string name="ChannelAddToNews">Add to News</string>
+@@ -12074,6 +12076,7 @@
+     <string name="SpeechToTextTranscriptionsDeleted_one">%1$d local transcription deleted</string>
+     <string name="SpeechToTextTranscriptionsDeleted_other">%1$d local transcriptions deleted</string>
+     <string name="SpeechToTextDownload">Download</string>
++    <string name="SpeechToTextSelect">Select</string>
+     <string name="SpeechToTextUpdate">Update</string>
+     <string name="SpeechToTextAccNotDownloaded">Not downloaded</string>
+     <string name="SpeechToTextAccDownloading">Downloading, %1$d%%</string>
+@@ -12117,6 +12120,9 @@
+     <string name="VideoPlayerLiveCaptions">Live Captions</string>
+     <string name="VideoPlayerLiveCaptionsOn">Enabled</string>
+     <string name="VideoPlayerLiveCaptionsOff">Disabled</string>
++    <string name="LanguageUzLatinRussian">Mixed</string>
++    <string name="LanguageHiDeva">All Devanagari</string>
++    <string name="LanguageMrDeva">All Devanagari</string>
+     <!-- [ADS-SHEET-COMPACT] -->
+     <string name="AdsInfoCompactTitle">Telegram Ads</string>
+     <string name="AdsInfoCompactPrivateTitle">Private</string>
