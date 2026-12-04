@@ -86,12 +86,12 @@ public class Utilities {
     public static native void generateQrBackdrop(Bitmap bitmap, Bitmap ringBitmap, float cell, int count, float[] geom, int[] colors, float[] wave);
     public static native boolean applySoftLight(Bitmap inputBitmap, Bitmap outputBitmap, int color);
     public static native boolean applyAlphaInvert(Bitmap inputBitmap, Bitmap outputBitmap, int intensity);
+    public static native boolean applyMultiply(Bitmap inputBitmap, Bitmap outputBitmap, float factor);
     public static native boolean expandAlphaToBlack(Bitmap inputBitmap, Bitmap outputBitmap);
     public static native boolean extractAlpha(Bitmap inputBitmap, Bitmap outputBitmap);
     public static native boolean copyBitmaps(Bitmap src, Bitmap dst);
     public static native int averageBitmapColor(Bitmap bitmap, int left, int top, int right, int bottom);
     public static native boolean drawReplyLinePattern(Bitmap bitmap, int color1, int color2, int color3, int barHeight, boolean hasColor3);
-    public static native void setupNativeCrashesListener(String path);
 
     public static Bitmap stackBlurBitmapMax(Bitmap bitmap) {
         return stackBlurBitmapMax(bitmap, false);

@@ -1,0 +1,17 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
+index f6af677bfad37be07c0c00bb35c4bcc9156c4d9b..28c27e3241d3590b6a1fd28e7291685237f32953 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
+@@ -175,7 +175,11 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
+             loadFrameTask = null;
+             BitmapsCache.incrementTaskCounter();
+             RLottieDrawable.lottieCacheGenerateQueue.postRunnable(cacheGenRunnable = () -> {
+-                bitmapsCache.createCache();
++                try {
++                    bitmapsCache.createCache();
++                } catch (Throwable e) {
++                    FileLog.e(e);
++                }
+                 AndroidUtilities.runOnUIThread(() -> {
+                     if (cacheGenRunnable != null) {
+                         BitmapsCache.decrementTaskCounter();
