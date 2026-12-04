@@ -18,11 +18,15 @@
     "378037ad3c81fe838d8e16fbf3af0b4b58e9f0df",
     "f816ca5b092c3c0a6dd91532685c43e1c621f4be"
   ],
-  "pending": null,
+  "pending": {
+    "version": "13.4.4",
+    "build": "7407",
+    "commit": "7606ec2c479e52973bb7f6bee76ce30dfa925370"
+  },
   "prepared_target": {
-    "version": "13.4.1",
-    "build": "7382",
-    "commit": "f816ca5b092c3c0a6dd91532685c43e1c621f4be"
+    "version": "13.4.4",
+    "build": "7407",
+    "commit": "7606ec2c479e52973bb7f6bee76ce30dfa925370"
   },
   "prepared_base": "beta",
   "refreshed_nix_base": "d1df94d8e23e0eede84c4da66610304773b8c952"

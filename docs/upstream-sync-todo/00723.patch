@@ -1,0 +1,173 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index ef506a69086c9b67aec5daf1fd01968f0ec52ef9..771e289571dbd29c98d91f2d708c837e8ec4c2f0 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -8,6 +8,7 @@
+ 
+ package org.telegram.ui;
+ 
++import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
+ import static org.telegram.messenger.AndroidUtilities.dp;
+ import static org.telegram.messenger.AndroidUtilities.lerp;
+ import static org.telegram.messenger.LocaleController.formatPluralStringComma;
+@@ -94,6 +95,7 @@ import android.view.VelocityTracker;
+ import android.view.ViewConfiguration;
+ import android.view.ViewGroup;
+ import android.view.ViewOutlineProvider;
++import android.view.ViewParent;
+ import android.view.ViewTreeObserver;
+ import android.view.WindowInsets;
+ import android.view.WindowManager;
+@@ -347,7 +349,6 @@ import org.telegram.ui.iv.RichEditorListView;
+ import org.telegram.ui.iv.RichHtml;
+ import org.telegram.utils.glass.GlassEngine;
+ import org.telegram.utils.glass.positions.GlassPositionsArray;
+-import org.telegram.utils.glass.positions.GlassPositionsMerger;
+ 
+ import java.io.BufferedReader;
+ import java.io.BufferedWriter;
+@@ -3632,7 +3633,6 @@ public class ChatActivity extends BaseFragment implements
+         final GlassEngine glassEngine = getGlassEngine();
+         if (parentChatActivity == null) {
+             glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
+-            glassEngine.setPositionsMerger(new GlassPositionsMerger(Float.POSITIVE_INFINITY, dp(48)));
+             if (scrollableViewNoiseSuppressor != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                 glassEngine.addNoiseSuppressor(scrollableViewNoiseSuppressor);
+             }
+@@ -3771,12 +3771,9 @@ public class ChatActivity extends BaseFragment implements
+         if (chatAttachAlert != null) {
+             try {
+                 if (chatAttachAlert.isShowing()) {
+-                    chatAttachAlert.dismiss();
+-                    if (!chatAttachAlert.isDismissed()) {
+-                        // dismiss() only closes an opened camera (or asks to discard the selection) and keeps the alert,
+-                        // but it is destroyed right below: it would stay on screen ignoring touches (fold / unfold)
+-                        chatAttachAlert.dismissInternal();
+-                    }
++                    // the view is rebuilt (a fold, a theme change) and the sheet is destroyed right below: it closes at
++                    // once, without a prompt (the selection is lost) and without a close animation
++                    chatAttachAlert.dismissForHostRecreation();
+                 }
+             } catch (Exception ignore) {
+ 
+@@ -4668,6 +4665,11 @@ public class ChatActivity extends BaseFragment implements
+ 
+         chatInputBubbleContainer = chatInputViewsContainer.getInputIslandBubbleContainer();
+         chatInputBubbleContainer.setClipChildren(false);
++        enterViewGestureExclusionActive = false;
++        enterViewGestureExclusionRect.setEmpty();
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
++            chatInputBubbleContainer.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> updateEnterViewGestureExclusionRects());
++        }
+ 
+         chatInputInAppContainer = chatInputViewsContainer.getInAppKeyboardBubbleContainer();
+ 
+@@ -8010,6 +8012,13 @@ public class ChatActivity extends BaseFragment implements
+             public void setVisibility(int visibility) {
+                 super.setVisibility(visibility);
+                 bottomViewsVisibilityController.setViewVisible(MESSAGE_INPUT_CONTAINER, visibility == VISIBLE, getMeasuredWidth() > 0 && !restoringFirstViewPageVisibility);
++                updateEnterViewGestureExclusionRects();
++            }
++
++            @Override
++            protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
++                super.onLayout(changed, left, top, right, bottom);
++                updateEnterViewGestureExclusionRects();
+             }
+ 
+             @Override
+@@ -18398,10 +18407,6 @@ public class ChatActivity extends BaseFragment implements
+         @Override
+         public void onUpdateBackgroundDrawable(Drawable drawable) {
+             super.onUpdateBackgroundDrawable(drawable);
+-            if (drawable instanceof MotionBackgroundDrawable) {
+-                ((MotionBackgroundDrawable) drawable).setFastRenderAllowed();
+-            }
+-
+             final GlassSource source = wallpaperBitmapProvider.updateSourceFromBackgroundViewDrawable(drawable);
+             final int statusBarColor = wallpaperBitmapProvider.getStatusBarColor(source);
+             final float statusBarBrightness = AndroidUtilities.computePerceivedBrightness(statusBarColor);
+@@ -18741,7 +18746,7 @@ public class ChatActivity extends BaseFragment implements
+             // the topics panel pushes the chat to the left
+             // the wallpaper and its top and bottom fades stay: they show behind the panel's rounded corners;
+             // the chat's menu stays too: it is opened over the panel, from its button
+-            final float push = child != topicsPanel && child != backgroundView && child != chatActivityFadeView && !(child instanceof SimpleActionBarMenuOverlay) ? getTopicsPanelPush() : 0;
++            final float push = child != topicsPanel && !isBackgroundChild(child) && child != chatActivityFadeView && !(child instanceof SimpleActionBarMenuOverlay) ? getTopicsPanelPush() : 0;
+             if (push <= 0) {
+                 return drawChildUnpushed(canvas, child, drawingTime);
+             }
+@@ -48239,6 +48244,7 @@ public class ChatActivity extends BaseFragment implements
+             chatInputViewsContainer.setInputBubbleAlpha((int) (255 * (1f - hideFactor)));
+             chatInputViewsContainer.setInputBubbleTranslationY(dp(54) * hideFactor);
+         }
++        updateEnterViewGestureExclusionRects();
+ 
+ 
+         if (bottomChannelButtonsLayout != null) {
+@@ -48259,6 +48265,66 @@ public class ChatActivity extends BaseFragment implements
+         checkUi_inputIslandHeight();
+     }
+ 
++    private final Rect enterViewGestureExclusionRect = new Rect();
++    private final List<Rect> enterViewGestureExclusionRects = Collections.singletonList(enterViewGestureExclusionRect);
++    private boolean enterViewGestureExclusionActive;
++
++    private void updateEnterViewGestureExclusionRects() {
++        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || chatInputBubbleContainer == null) {
++            return;
++        }
++        final int containerW = chatInputBubbleContainer.getWidth();
++        final int containerH = chatInputBubbleContainer.getHeight();
++        boolean shouldExclude = false;
++        if (containerW > 0 && containerH > 0
++                && chatActivityEnterView != null
++                && chatActivityEnterView.getVisibility() == View.VISIBLE
++                && chatActivityEnterView.getAlpha() > 0f
++                && chatActivityEnterView.sendButtonContainer != null
++                && chatActivityEnterView.sendButtonContainer.getVisibility() == View.VISIBLE) {
++            final View audioVideoBtn = chatActivityEnterView.getAudioVideoButtonContainer();
++            final View sendBtn = chatActivityEnterView.getSendButtonInternal();
++            final boolean audioVideoVisible = audioVideoBtn != null && audioVideoBtn.getVisibility() == View.VISIBLE;
++            final boolean sendVisible = sendBtn != null && sendBtn.getVisibility() == View.VISIBLE;
++            if (audioVideoVisible || sendVisible) {
++                int top = 0;
++                View v = chatActivityEnterView.sendButtonContainer;
++                while (v != null && v != chatInputBubbleContainer) {
++                    top += v.getTop() + Math.round(v.getTranslationY());
++                    ViewParent p = v.getParent();
++                    v = p instanceof View ? (View) p : null;
++                }
++                if (v == chatInputBubbleContainer) {
++                    int btnWidth = dp(ChatActivityEnterView.DEFAULT_HEIGHT);
++                    if (sendVisible && sendBtn instanceof ChatActivityEnterView.SendButton) {
++                        btnWidth = Math.max(btnWidth, ((ChatActivityEnterView.SendButton) sendBtn).width());
++                    }
++                    final int marginRight = containerW - chatActivityEnterView.getRight();
++                    final int left = Math.max(0, containerW - marginRight - btnWidth - dp(4));
++                    final int rectTop = Math.max(0, top - dp(4));
++                    final int rectBottom = Math.min(containerH, top + chatActivityEnterView.sendButtonContainer.getHeight() + dp(4));
++                    if (rectBottom > rectTop && containerW > left) {
++                        shouldExclude = true;
++                        if (!enterViewGestureExclusionActive
++                                || enterViewGestureExclusionRect.left != left
++                                || enterViewGestureExclusionRect.top != rectTop
++                                || enterViewGestureExclusionRect.right != containerW
++                                || enterViewGestureExclusionRect.bottom != rectBottom) {
++                            enterViewGestureExclusionRect.set(left, rectTop, containerW, rectBottom);
++                            chatInputBubbleContainer.setSystemGestureExclusionRects(enterViewGestureExclusionRects);
++                            enterViewGestureExclusionActive = true;
++                        }
++                    }
++                }
++            }
++        }
++        if (!shouldExclude && enterViewGestureExclusionActive) {
++            enterViewGestureExclusionRect.setEmpty();
++            chatInputBubbleContainer.setSystemGestureExclusionRects(Collections.emptyList());
++            enterViewGestureExclusionActive = false;
++        }
++    }
++
+     /**
+      * The glass panels record what is behind them (chat content over the wallpaper) into their own display lists, which are
+      * only re-recorded when the chat content changes: re-record them when the wallpaper or the theme colors change, or
