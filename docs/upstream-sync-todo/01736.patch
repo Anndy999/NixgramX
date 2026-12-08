@@ -1,0 +1,36 @@
+diff --git a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaObject.kt b/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaObject.kt
+deleted file mode 100644
+index b408deb46e1219b691ca2d66ac5a0f777c17f51b..0000000000000000000000000000000000000000
+--- a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaObject.kt
++++ /dev/null
+@@ -1,29 +0,0 @@
+-package org.telegram.tlrpc.schema
+-
+-data class TlSchemaObject(
+-    val magic: UInt,
+-    val name: String,
+-    val type: String,
+-    val params: List<TlSchemaParam>,
+-    val layer: Int?
+-) {
+-    companion object {
+-        fun from(json: TlSchemaJson.JsonTlObject): TlSchemaObject {
+-            val magic = Integer.parseInt(json.magic).toUInt()
+-
+-            val flags = json.params.filter { it.type == "#" }.map { it.name }.toSet()
+-            val params = json.params.map { it -> TlSchemaParam(
+-                name = it.name,
+-                type = TlSchemaParamType.parse(flags, it.type))
+-            }
+-
+-            return TlSchemaObject(
+-                magic = magic,
+-                name = json.name,
+-                type = json.type,
+-                params = params,
+-                layer = json.layer
+-            )
+-        }
+-    }
+-}
+\ No newline at end of file

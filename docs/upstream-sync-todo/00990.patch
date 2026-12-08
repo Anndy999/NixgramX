@@ -1,0 +1,121 @@
+diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
+index a7b081f10cbbc0bb125acb9a160ebabff6f51f4c..da8c1b75a2015341141d6aa5547ef0f43ba36fe7 100644
+--- a/TMessagesProj/src/main/res/values/strings.xml
++++ b/TMessagesProj/src/main/res/values/strings.xml
+@@ -5537,7 +5537,6 @@
+     <string name="PushReactStory">%2$s to your story</string>
+     <string name="PushReactStoryHidden">New reaction to your story</string>
+     <string name="PushReactStoryHiddenSender">Story Reaction</string>
+-    <string name="BlurInChat">Blur in chat</string>
+ 
+     <string name="AllowBackgroundActivity">Allow background activity</string>
+     <string name="AllowBackgroundActivityInfo">This will improve reliability for incoming notifications and Telegram calls.</string>
+@@ -9915,6 +9914,8 @@
+     <string name="Gift2Unpin">Unpin</string>
+     <string name="Gift2Pin">Pin</string>
+     <string name="Gift2Reorder">Reorder</string>
++    <string name="ReorderDiscardTitle">Discard changes?</string>
++    <string name="ReorderDiscardText">The new order will not be saved.</string>
+     <string name="Gift2ShowGift">Show</string>
+     <string name="Gift2HideGift">Hide</string>
+     <string name="Gift2Wear">Wear</string>
+@@ -10090,6 +10091,7 @@
+     <string name="ResellGiftBuyEq_one">Equals to ⭐️%d</string>
+     <string name="ResellGiftBuyEq_other">Equals to ⭐️%d</string>
+     <string name="ResellGiftBuyTON">Buy for ⭐️%s TON</string>
++    <string name="ResellGiftBuyOrTON">or ⭐️%s TON</string>
+     <string name="BoughtResoldGiftTitle">Gift acquired</string>
+     <string name="BoughtResoldGiftText">%s is now yours.</string>
+     <string name="BoughtResoldGiftToTitle">Gift sent</string>
+@@ -11963,8 +11965,49 @@
+     <string name="NewsCaughtUpSubtitleHeadlines">Your brain deserves a little vacation.</string>
+     <string name="NewsAddedEmpty">Posts from channels you add will appear here.</string>
+     <string name="NewsSaveInterests">Save Interests</string>
++    <string name="NewsNewPosts">New posts</string>
++    <string name="NewsNewPostsCount">%1$d new</string>
+     <string name="NewsInterestsSaved">Interests saved</string>
+     <string name="NewsInterestsError">Could not save your interests. Please try again.</string>
++    <string name="NewsSourcesArchive_one">Include %1$d archived channel here?</string>
++    <string name="NewsSourcesArchive_other">Include %1$d archived channels here?</string>
++    <string name="NewsSourcesYes">Yes</string>
++    <string name="NewsSourcesNo">No</string>
++    <string name="NewsSourcesFolders">Show channels from these folders:</string>
++    <string name="NewsSourcesFoldersSave">Save</string>
++    <string name="NewsPinchOutHint">Pinch out to expand the list</string>
++    <string name="NewsPinchInHint">Pinch in to collapse the list</string>
++    <string name="NewsTranslatePrompt">Translate posts in other languages into %1$s?</string>
++    <string name="NewsTranslateYes">Translate</string>
++    <string name="NewsTranslateNotNow">Not now</string>
++    <string name="NewsTranslateSkip">Don\'t translate posts in</string>
++    <string name="NewsTranslateMore">More</string>
++    <string name="NewsTranslateSave">Save</string>
++    <string name="NewsTranslating">Translating…</string>
++    <string name="NewsTranslatingShort">Translating</string>
++    <string name="NewsTranslatedFrom">Translated from %1$s.</string>
++    <string name="NewsTranslatedFromOther">Translated from %1$s.</string>
++    <string name="NewsTranslated">Translated.</string>
++    <string name="NewsShowTranslation">Show Translation</string>
++    <string name="NewsSettings">News Settings</string>
++    <string name="NewsSettingsInterests">Interests</string>
++    <string name="NewsSettingsInterestsInfo">Posts on these topics appear in For You.</string>
++    <string name="NewsSettingsSources">Sources</string>
++    <string name="NewsSettingsIncludeArchive">Include archived channels</string>
++    <string name="NewsSettingsIncludeArchiveInfo">Show posts from your archived channels.</string>
++    <string name="NewsSettingsFolders">Channels from folders</string>
++    <string name="NewsSettingsFoldersInfo">Select folders to see their channels in News.</string>
++    <string name="NewsSettingsTranslation">Translation</string>
++    <string name="NewsSettingsTranslateTo">Translate posts to</string>
++    <string name="NewsSettingsTranslatePosts">Translate Posts</string>
++    <string name="NewsSettingsHidden">Hidden Channels</string>
++    <string name="NewsSettingsHiddenEmpty">No hidden channels</string>
++    <string name="NewsSettingsHiddenInfo">Channels you marked as not interesting.</string>
++    <string name="NewsSettingsUnhidden">**%1$s** will appear in For you again.</string>
++    <string name="NewsSettingsShowInNews">Unhide</string>
++    <string name="NewsHiddenChannelsLimit">You can hide up to 1000 channels. Unhide some in News Settings to hide more.</string>
++    <string name="NewsSettingsSaved">Settings saved</string>
++    <string name="NewsSettingsSavedText">You can change them here anytime.</string>
+     <string name="ChannelAddToNews">Add to News</string>
+     <string name="ChannelAddedToNews">Added to News</string>
+     <string name="ChannelAddedToChats">Added to Chats</string>
+@@ -11973,10 +12016,10 @@
+     <string name="ChannelRemoveFromNews">Remove from News</string>
+     <string name="ChannelNotify">Notify</string>
+     <string name="ChannelDoNotNotify">Do Not Notify</string>
+-    <string name="ChannelAddedToNewsBulletin">**%1$s** added to **News**.</string>
+-    <string name="ChannelAddedToChatsBulletin">**%1$s** added to **Chats**.</string>
+-    <string name="ChannelRemovedFromNewsBulletin">**%1$s** removed from **News**.</string>
+-    <string name="ChannelRemovedFromChatsBulletin">**%1$s** removed from **Chats**.</string>
++    <string name="ChannelAddedToNewsToast">Channel added to **News**.</string>
++    <string name="ChannelAddedToChatsToast">Channel added to **Chats**.</string>
++    <string name="ChannelRemovedFromNewsToast">Channel removed from **News**.</string>
++    <string name="ChannelRemovedFromChatsToast">Channel removed from **Chats**.</string>
+     <string name="ChannelNotifyBulletin">Notifications enabled for **%1$s**.</string>
+     <string name="ChannelDoNotNotifyBulletin">Notifications disabled for **%1$s**.</string>
+     <string name="ChannelArchivedBulletin">**%1$s** archived.</string>
+@@ -12063,6 +12106,8 @@
+     <string name="SpeechToTextLangDownloading">Downloading… %1$d%%</string>
+     <string name="SpeechToTextLiveText">Transcribe while recording</string>
+     <string name="SpeechToTextLiveTextInfo">Lets you send text instead of a voice message.</string>
++    <string name="SpeechToTextParagraphs">Divide into paragraphs</string>
++    <string name="SpeechToTextParagraphsInfo">Divides text transcriptions larger than 300 characters into paragraphs to make it easy to read.</string>
+     <string name="SpeechToTextOnDevice2">On-device voices transcription</string>
+     <string name="SpeechToTextDictationHeader">Dictation</string>
+     <string name="SpeechToTextPageTitle">Transcription</string>
+@@ -12074,6 +12119,7 @@
+     <string name="SpeechToTextTranscriptionsDeleted_one">%1$d local transcription deleted</string>
+     <string name="SpeechToTextTranscriptionsDeleted_other">%1$d local transcriptions deleted</string>
+     <string name="SpeechToTextDownload">Download</string>
++    <string name="SpeechToTextSelect">Select</string>
+     <string name="SpeechToTextUpdate">Update</string>
+     <string name="SpeechToTextAccNotDownloaded">Not downloaded</string>
+     <string name="SpeechToTextAccDownloading">Downloading, %1$d%%</string>
+@@ -12117,6 +12163,9 @@
+     <string name="VideoPlayerLiveCaptions">Live Captions</string>
+     <string name="VideoPlayerLiveCaptionsOn">Enabled</string>
+     <string name="VideoPlayerLiveCaptionsOff">Disabled</string>
++    <string name="LanguageUzLatinRussian">Mixed</string>
++    <string name="LanguageHiDeva">All Devanagari</string>
++    <string name="LanguageMrDeva">All Devanagari</string>
+     <!-- [ADS-SHEET-COMPACT] -->
+     <string name="AdsInfoCompactTitle">Telegram Ads</string>
+     <string name="AdsInfoCompactPrivateTitle">Private</string>

@@ -1,0 +1,30 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPhoneCall.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPhoneCall.kt
+deleted file mode 100644
+index 566b9b24e58b6f1501b36822ab34937aa44ce46b..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPhoneCall.kt
++++ /dev/null
+@@ -1,24 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.Long
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_InputPhoneCall : TlGen_Object {
+-  public data class TL_inputPhoneCall(
+-    public val id: Long,
+-    public val access_hash: Long,
+-  ) : TlGen_InputPhoneCall() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeInt64(id)
+-      stream.writeInt64(access_hash)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0x1E36FDEDU
+-    }
+-  }
+-}

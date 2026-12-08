@@ -132,7 +132,6 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import org.telegram.utils.glass.GlassEngine;
 import org.telegram.utils.glass.positions.GlassPositionsArray;
-import org.telegram.utils.glass.positions.GlassPositionsMerger;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -631,33 +630,6 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         return !commentTextView.isPopupVisible();
                     }
                 };
-            }
-
-            @Override
-            protected void drawList(Canvas blurCanvas, boolean top, ArrayList<IViewWithInvalidateCallback> views) {
-                if (gridView.getVisibility() == View.VISIBLE && gridView.getAlpha() >= 0.0f) {
-                    blurCanvas.save();
-                    blurCanvas.translate(gridView.getX(), gridView.getY());
-                    gridView.draw(blurCanvas);
-                    blurCanvas.restore();
-                }
-                if (topicsGridView.getVisibility() == View.VISIBLE && topicsGridView.getAlpha() >= 0.0f) {
-                    blurCanvas.save();
-                    blurCanvas.translate(topicsGridView.getX(), topicsGridView.getY());
-                    topicsGridView.draw(blurCanvas);
-                    blurCanvas.restore();
-                }
-                if (searchGridView.getVisibility() == View.VISIBLE && searchGridView.getAlpha() >= 0.0f) {
-                    blurCanvas.save();
-                    blurCanvas.translate(searchGridView.getX(), searchGridView.getY());
-                    searchGridView.draw(blurCanvas);
-                    blurCanvas.restore();
-                }
-            }
-
-            @Override
-            protected Theme.ResourcesProvider getResourceProvider() {
-                return ShareAlert.this.resourcesProvider;
             }
 
             @Override
@@ -1905,7 +1877,6 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
 
         glassEngine.setRoot(containerView);
         glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
-        glassEngine.setPositionsMerger(new GlassPositionsMerger(Float.POSITIVE_INFINITY, dp(48)));
 
         AndroidUtilities.updateViewVisibilityAnimated(gridView, true, 1f, false);
         AndroidUtilities.updateViewVisibilityAnimated(searchGridView, false, 1f, false);

@@ -1,0 +1,28 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatlist.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatlist.kt
+deleted file mode 100644
+index c1a8d269a0ea152ce2989445c9e29e05cc873b29..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatlist.kt
++++ /dev/null
+@@ -1,22 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.Int
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_InputChatlist : TlGen_Object {
+-  public data class TL_inputChatlistDialogFilter(
+-    public val filter_id: Int,
+-  ) : TlGen_InputChatlist() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeInt32(filter_id)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0xF3E0DA33U
+-    }
+-  }
+-}

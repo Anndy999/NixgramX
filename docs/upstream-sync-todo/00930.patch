@@ -1,0 +1,46 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index 58639adf6146a6918c05a362f6baeb18bd579944..6c90195786afa99dee16c9bf6f46237088e8b17a 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -85,7 +85,6 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
+ import org.telegram.ui.Cells.TextCell;
+ import org.telegram.ui.Wallet.GramWallet;
+ import org.telegram.ui.Wallet.WalletActivity;
+-import org.telegram.utils.settings.SharedSettings;
+ import org.telegram.messenger.UserConfig;
+ import org.telegram.messenger.UserObject;
+ import org.telegram.messenger.browser.Browser;
+@@ -841,14 +840,6 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+         items.add(SettingCell.Factory.of(23, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_features, getString(R.string.TelegramFeatures)));
+         items.add(SettingCell.Factory.of(19, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_policy, getString(R.string.PrivacyPolicy)));
+ 
+-        if (SharedSettings.experimentalSettingsAllowed.get()) {
+-            items.add(UItem.asShadow(null));
+-            items.add(UItem.asHeader(getString(R.string.SettingsExperimental)));
+-            items.add(SettingCell.Factory.of(24, 0xFFF45255, 0xFFDF3955, 0, getString(R.string.RoundVideoSettings)));
+-            items.add(SettingCell.Factory.of(26, 0xFF55CA47, 0xFF27B434, 0, getString(R.string.AudioRecorderSettings)));
+-            items.add(SettingCell.Factory.of(27, 0xFF3D8BEB, 0xFF2A6FD9, 0, getString(R.string.HeaderSettings)));
+-        }
+-
+         if (BuildVars.LOGS_ENABLED || BuildVars.DEBUG_PRIVATE_VERSION) {
+             items.add(UItem.asShadow(null));
+             items.add(UItem.asHeader(getString(R.string.SettingsDebug)));
+@@ -990,18 +981,6 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+                 }
+                 break;
+             }
+-            case 24: {
+-                presentFragment(new RoundVideoSettingsActivity());
+-                break;
+-            }
+-            case 26: {
+-                presentFragment(new AudioRecorderSettingsActivity());
+-                break;
+-            }
+-            case 27: {
+-                presentFragment(new HeaderSettingsActivity());
+-                break;
+-            }
+         }
+     }
+ 

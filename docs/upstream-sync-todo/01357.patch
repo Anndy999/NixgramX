@@ -1,0 +1,32 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftBackground.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftBackground.kt
+deleted file mode 100644
+index d3037a11dc1c8432ee9cf55929888141f7c72ed5..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftBackground.kt
++++ /dev/null
+@@ -1,26 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.Int
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_StarGiftBackground : TlGen_Object {
+-  public data class TL_starGiftBackground(
+-    public val center_color: Int,
+-    public val edge_color: Int,
+-    public val text_color: Int,
+-  ) : TlGen_StarGiftBackground() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeInt32(center_color)
+-      stream.writeInt32(edge_color)
+-      stream.writeInt32(text_color)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0xAFF56398U
+-    }
+-  }
+-}

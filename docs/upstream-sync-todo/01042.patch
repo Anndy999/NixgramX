@@ -1,0 +1,12 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CdnConfig.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CdnConfig.kt
+deleted file mode 100644
+index b81a3297e6750d1d06fdc7d36a8f4e8f50bd1179..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CdnConfig.kt
++++ /dev/null
+@@ -1,6 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_CdnConfig : TlGen_Object

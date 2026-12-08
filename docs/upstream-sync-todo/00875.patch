@@ -1,0 +1,22 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
+index 14637b3903c0e05015e4c4721eb81587ae9824e7..d2cc3bcd117b5b7f18d1844908253b2ecf284958 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
+@@ -279,7 +279,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
+             if (holder == null) {
+                 continue;
+             }
+-            paddingLeft += holder.visibilityAnimator.getValue() ? dp(44 + 10) : 0;
++            paddingLeft += Math.round(holder.visibilityAnimator.getFloatValue() * dp(44 + 10)); // [CHANNEL-BAR]
+         }
+ 
+         for (final int buttonId : buttonsOrderRight) {
+@@ -287,7 +287,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
+             if (holder == null) {
+                 continue;
+             }
+-            paddingRight += holder.visibilityAnimator.getValue() ? dp(44 + 10) : 0;
++            paddingRight += Math.round(holder.visibilityAnimator.getFloatValue() * dp(44 + 10));
+         }
+ 
+         final MarginLayoutParams lp = (MarginLayoutParams) container.getLayoutParams();
