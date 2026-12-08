@@ -1,10 +1,1874 @@
-# Telegram Android 13.4.1 integration
+<!-- nixgramx-upstream-sync -->
+# Telegram Upstream Sync
 
-NixgramX Beta at `d1df94d8` moves from Telegram Android 13.4.0 (7371) to 13.4.1 (7382), commit `f816ca5b092c3c0a6dd91532685c43e1c621f4be`. The base includes PR #249 and PR #250.
+## From
+- Telegram old base version: 13.4.1
+- old commit: f816ca5b092c3c0a6dd91532685c43e1c621f4be
 
-- Integrate Telegram database schema 184, including the dialog sort index and deferred indexes for large databases.
-- Integrate the new attachment gallery provider, list paging and scan changes, updated FFmpeg assets, and native Rust bundle.
-- Adapt media routing to the upstream WebRTC Java audio device. Keep the NixgramX option for group call media volume.
-- Keep the NixgramX tab positions and user-configured folder swipes. Retain the custom startup, diagnostics removal, and dialogs search fixes.
+## To
+- Telegram new version: 13.4.6
+- new build: 7421
+- new commit: 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
 
-See the Android CI run for build results. Device validation covers upgrades with an existing database, attachment selection, notifications, and audio routing.
+## Sync result
+- changed files count: 1744
+- clean applied files: 964
+- conflict/adaptation files: 780
+
+## Clean applied files
+- .gitmodules
+- TMessagesProj/jni/TgNetWrapper.cpp
+- TMessagesProj/jni/image.cpp
+- TMessagesProj/jni/prebuild/build_all.sh
+- TMessagesProj/jni/prebuild/build_nova.sh
+- TMessagesProj/jni/prebuild/build_rust_bundle.sh
+- TMessagesProj/jni/prebuild/build_twidget_rust.sh
+- TMessagesProj/jni/prebuild/include/RUST_BUNDLE_COMMITS
+- TMessagesProj/jni/prebuild/include/nova/NOVA_COMMIT
+- TMessagesProj/jni/prebuild/include/nova/nova_engine.h
+- TMessagesProj/jni/prebuild/include/tinyasr/tinyasr.h
+- TMessagesProj/jni/prebuild/include/twidget_rust/COMMITS
+- TMessagesProj/jni/prebuild/include/twidget_rust/twidget_rust.h
+- TMessagesProj/jni/prebuild/lib/arm64-v8a/libnova_embed_ffi.a
+- TMessagesProj/jni/prebuild/lib/arm64-v8a/libtgrust.a
+- TMessagesProj/jni/prebuild/lib/arm64-v8a/libtwidget_rust.a
+- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libnova_embed_ffi.a
+- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libtgrust.a
+- TMessagesProj/jni/prebuild/lib/armeabi-v7a/libtwidget_rust.a
+- TMessagesProj/jni/prebuild/lib/x86/libnova_embed_ffi.a
+- TMessagesProj/jni/prebuild/lib/x86/libtgrust.a
+- TMessagesProj/jni/prebuild/lib/x86/libtwidget_rust.a
+- TMessagesProj/jni/prebuild/lib/x86_64/libnova_embed_ffi.a
+- TMessagesProj/jni/prebuild/lib/x86_64/libtgrust.a
+- TMessagesProj/jni/prebuild/lib/x86_64/libtwidget_rust.a
+- TMessagesProj/jni/rust-bundle/Cargo.lock
+- TMessagesProj/jni/rust-bundle/Cargo.toml
+- TMessagesProj/jni/rust-bundle/src/lib.rs
+- TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+- TMessagesProj/jni/tgnet/ConnectionsManager.h
+- TMessagesProj/jni/tgnet/ConnectionsManagerEngine.cpp
+- TMessagesProj/jni/tgnet/ENGINE_MODE.md
+- TMessagesProj/jni/tgnet/Request.h
+- TMessagesProj/jni/third_party/breakpad/Android.mk
+- TMessagesProj/jni/third_party/breakpad/src/breakpad_googletest_includes.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/crash_generation/client_info.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/crash_generation/crash_generation_client.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/crash_generation/crash_generation_client.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/crash_generation/crash_generation_server.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/crash_generation/crash_generation_server.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/data/linux-gate-amd.sym
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/data/linux-gate-intel.sym
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/mapping_info.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/raw_context_cpu.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/seccomp_unwinder.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/seccomp_unwinder.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/thread_info.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/thread_info.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/ucontext_reader.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/dump_writer_common/ucontext_reader.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/handler/exception_handler.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/handler/exception_handler.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/handler/exception_handler_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/handler/minidump_descriptor.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/handler/minidump_descriptor.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/log/log.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/log/log.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/microdump_writer/microdump_writer.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/microdump_writer/microdump_writer.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/microdump_writer/microdump_writer_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/cpu_set.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/cpu_set_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/directory_reader.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/directory_reader_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/line_reader.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/line_reader_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_core_dumper.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_core_dumper.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_core_dumper_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_dumper.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_dumper.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_dumper_unittest_helper.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_ptrace_dumper.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_ptrace_dumper.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/linux_ptrace_dumper_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/minidump_writer.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/minidump_writer.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/minidump_writer_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/minidump_writer_unittest_utils.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/minidump_writer_unittest_utils.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/proc_cpuinfo_reader.h
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/minidump_writer/proc_cpuinfo_reader_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/linux/sender/google_crash_report_sender.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/minidump_file_writer-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/client/minidump_file_writer.cc
+- TMessagesProj/jni/third_party/breakpad/src/client/minidump_file_writer.h
+- TMessagesProj/jni/third_party/breakpad/src/client/minidump_file_writer_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/android/breakpad_getcontext.S
+- TMessagesProj/jni/third_party/breakpad/src/common/android/breakpad_getcontext_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/android/include/elf.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/include/sgidefs.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/include/stab.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/include/sys/procfs.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/include/sys/signal.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/include/ucontext.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/testing/include/wchar.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/testing/mkdtemp.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/testing/pthread_fixes.h
+- TMessagesProj/jni/third_party/breakpad/src/common/android/ucontext_constants.h
+- TMessagesProj/jni/third_party/breakpad/src/common/basictypes.h
+- TMessagesProj/jni/third_party/breakpad/src/common/byte_cursor.h
+- TMessagesProj/jni/third_party/breakpad/src/common/byte_cursor_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/common.gyp
+- TMessagesProj/jni/third_party/breakpad/src/common/convert_UTF.c
+- TMessagesProj/jni/third_party/breakpad/src/common/convert_UTF.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/bytereader-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/bytereader.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/bytereader.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/bytereader_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/cfi_assembler.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/cfi_assembler.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2diehandler.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2diehandler.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2diehandler_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2enums.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2reader.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2reader.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2reader_cfi_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2reader_die_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/dwarf2reader_test_common.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/functioninfo.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/functioninfo.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/line_state_machine.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf/types.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_cfi_to_module.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_cfi_to_module.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_cfi_to_module_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_cu_to_module.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_cu_to_module.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_cu_to_module_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_line_to_module.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_line_to_module.h
+- TMessagesProj/jni/third_party/breakpad/src/common/dwarf_line_to_module_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/language.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/language.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/crc32.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/crc32.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/dump_symbols.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/dump_symbols.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/dump_symbols_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/eintr_wrapper.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_core_dump.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_core_dump.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_core_dump_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_gnu_compat.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_symbols_to_module.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_symbols_to_module.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elf_symbols_to_module_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elfutils-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elfutils.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/elfutils.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/file_id.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/file_id.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/file_id_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/google_crashdump_uploader.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/google_crashdump_uploader.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/google_crashdump_uploader_test.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/guid_creator.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/guid_creator.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/http_upload.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/http_upload.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/ignore_ret.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/libcurl_wrapper.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/libcurl_wrapper.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/linux_libc_support.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/linux_libc_support.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/linux_libc_support_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/memory_mapped_file.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/memory_mapped_file.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/memory_mapped_file_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/safe_readlink.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/safe_readlink.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/safe_readlink_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/synth_elf.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/synth_elf.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/synth_elf_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/tests/auto_testfile.h
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/tests/crash_generator.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/linux/tests/crash_generator.h
+- TMessagesProj/jni/third_party/breakpad/src/common/md5.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/md5.h
+- TMessagesProj/jni/third_party/breakpad/src/common/memory.h
+- TMessagesProj/jni/third_party/breakpad/src/common/memory_range.h
+- TMessagesProj/jni/third_party/breakpad/src/common/memory_range_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/memory_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/minidump_type_helper.h
+- TMessagesProj/jni/third_party/breakpad/src/common/module.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/module.h
+- TMessagesProj/jni/third_party/breakpad/src/common/module_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/scoped_ptr.h
+- TMessagesProj/jni/third_party/breakpad/src/common/simple_string_dictionary.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/simple_string_dictionary.h
+- TMessagesProj/jni/third_party/breakpad/src/common/simple_string_dictionary_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/dump_symbols.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/dump_symbols.h
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/file_id.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/file_id.h
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/guid_creator.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/guid_creator.h
+- TMessagesProj/jni/third_party/breakpad/src/common/solaris/message_output.h
+- TMessagesProj/jni/third_party/breakpad/src/common/stabs_reader.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/stabs_reader.h
+- TMessagesProj/jni/third_party/breakpad/src/common/stabs_reader_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/stabs_to_module.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/stabs_to_module.h
+- TMessagesProj/jni/third_party/breakpad/src/common/stabs_to_module_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/string_conversion.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/string_conversion.h
+- TMessagesProj/jni/third_party/breakpad/src/common/symbol_data.h
+- TMessagesProj/jni/third_party/breakpad/src/common/test_assembler.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/test_assembler.h
+- TMessagesProj/jni/third_party/breakpad/src/common/test_assembler_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/common/testdata/func-line-pairing.h
+- TMessagesProj/jni/third_party/breakpad/src/common/unordered.h
+- TMessagesProj/jni/third_party/breakpad/src/common/using_std_string.h
+- TMessagesProj/jni/third_party/breakpad/src/config.h.in
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/breakpad_types.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_amd64.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_arm.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_arm64.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_mips.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_ppc.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_ppc64.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_sparc.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_cpu_x86.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_exception_linux.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_exception_mac.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_exception_ps3.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_exception_solaris.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_exception_win32.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_format.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/common/minidump_size.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/basic_source_line_resolver.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/call_stack.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/code_module.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/code_modules.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/dump_context.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/dump_object.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/exploitability.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/fast_source_line_resolver.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/memory_region.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/microdump.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/microdump_processor.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/minidump.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/minidump_processor.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/process_result.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/process_state.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/source_line_resolver_base.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/source_line_resolver_interface.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/stack_frame.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/stack_frame_cpu.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/stack_frame_symbolizer.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/stackwalker.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/symbol_supplier.h
+- TMessagesProj/jni/third_party/breakpad/src/google_breakpad/processor/system_info.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/address_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/address_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/address_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/basic_code_module.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/basic_code_modules.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/basic_code_modules.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/basic_source_line_resolver.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/basic_source_line_resolver_types.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/basic_source_line_resolver_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/binarystream.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/binarystream.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/binarystream_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/call_stack.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/cfi_frame_info-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/cfi_frame_info.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/cfi_frame_info.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/cfi_frame_info_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/contained_range_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/contained_range_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/contained_range_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/disassembler_x86.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/disassembler_x86.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/disassembler_x86_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/dump_context.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/dump_object.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/exploitability.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/exploitability_linux.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/exploitability_linux.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/exploitability_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/exploitability_win.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/exploitability_win.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/fast_source_line_resolver.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/fast_source_line_resolver_types.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/fast_source_line_resolver_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/linked_ptr.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/logging.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/logging.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/map_serializers-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/map_serializers.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/map_serializers_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump_processor.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump_processor_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump_stackwalk.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump_stackwalk_machine_readable_test
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump_stackwalk_test
+- TMessagesProj/jni/third_party/breakpad/src/processor/microdump_stackwalk_test_vars
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_dump.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_dump_test
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_processor.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_processor_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_stackwalk.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_stackwalk_machine_readable_test
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_stackwalk_test
+- TMessagesProj/jni/third_party/breakpad/src/processor/minidump_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/module_comparer.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/module_comparer.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/module_factory.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/module_serializer.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/module_serializer.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/pathname_stripper.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/pathname_stripper.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/pathname_stripper_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/postfix_evaluator-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/postfix_evaluator.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/postfix_evaluator_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/process_state.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/processor.gyp
+- TMessagesProj/jni/third_party/breakpad/src/processor/processor_tools.gypi
+- TMessagesProj/jni/third_party/breakpad/src/processor/range_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/range_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/range_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/simple_serializer-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/simple_serializer.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/simple_symbol_supplier.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/simple_symbol_supplier.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/source_line_resolver_base.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/source_line_resolver_base_types.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stack_frame_cpu.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stack_frame_symbolizer.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalk_common.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalk_common.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_address_list.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_address_list.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_address_list_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_amd64.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_amd64.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_amd64_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_arm.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_arm.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_arm64.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_arm64.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_arm64_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_arm_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_mips.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_mips.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_mips_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_ppc.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_ppc.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_ppc64.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_ppc64.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_selftest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_selftest_sol.s
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_sparc.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_sparc.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_unittest_utils.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_x86.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_x86.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/stackwalker_x86_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_address_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_address_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_address_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_contained_range_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_contained_range_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_contained_range_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_map_iterator-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_map_iterator.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_range_map-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_range_map.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/static_range_map_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/symbolic_constants_win.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/symbolic_constants_win.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/synth_minidump.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/synth_minidump.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/synth_minidump_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/synth_minidump_unittest_data.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/tokenize.cc
+- TMessagesProj/jni/third_party/breakpad/src/processor/tokenize.h
+- TMessagesProj/jni/third_party/breakpad/src/processor/windows_frame_info.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/COPYING
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/curl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/curlbuild.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/curlrules.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/curlver.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/easy.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/mprintf.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/multi.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/stdcheaders.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/typecheck-gcc.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/curl/types.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/libglog.pc.in
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/base/commandlineflags.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/base/googleinit.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/base/mutex.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/config.h.in
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/config_for_unittests.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/demangle.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/demangle.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/demangle_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/demangle_unittest.sh
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/demangle_unittest.txt
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/glog/log_severity.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/glog/logging.h.in
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/glog/raw_logging.h.in
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/glog/stl_logging.h.in
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/glog/vlog_is_on.h.in
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/googletest.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging_striplog_test.sh
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging_striptest10.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging_striptest2.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging_striptest_main.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/logging_unittest.err
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/mock-log.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/mock-log_test.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/raw_logging.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/signalhandler.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/signalhandler_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/signalhandler_unittest.sh
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace_generic-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace_libunwind-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace_powerpc-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace_x86-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stacktrace_x86_64-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/stl_logging_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/symbolize.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/symbolize.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/symbolize_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/utilities.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/utilities.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/utilities_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/vlog_is_on.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/config.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/glog/log_severity.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/glog/logging.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/glog/raw_logging.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/glog/stl_logging.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/glog/vlog_is_on.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/port.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/port.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/glog/src/windows/preprocess.sh
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/Makefile.am
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/TODO
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_implicit.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_implicit.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_insn.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_insn.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_invariant.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_invariant.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_modrm.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_modrm.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_opcode_tables.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_opcode_tables.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_operand.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_operand.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_reg.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_reg.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_settings.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/ia32_settings.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/libdis.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/libdisasm.gyp
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/qword.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/Makefile
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/README
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/libdisasm.i
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/libdisasm_oop.i
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/perl/Makefile-swig
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/perl/Makefile.PL
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/python/Makefile-swig
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/ruby/Makefile-swig
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/ruby/extconf.rb
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/swig/tcl/Makefile-swig
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_disasm.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_format.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_imm.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_imm.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_insn.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_misc.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_operand_list.c
+- TMessagesProj/jni/third_party/breakpad/src/third_party/libdisasm/x86_operand_list.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/linux/include/gflags/gflags.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/linux/include/gflags/gflags_completions.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/linux/lib/gflags/libgflags.a
+- TMessagesProj/jni/third_party/breakpad/src/third_party/linux/lib/glog/libglog.a
+- TMessagesProj/jni/third_party/breakpad/src/third_party/lss/linux_syscall_support.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/Makefile.am
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/SEBS
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/code_generator.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/code_generator.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/command_line_interface.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/command_line_interface.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/command_line_interface_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_bootstrap_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_enum.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_enum.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_enum_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_enum_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_extension.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_extension.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_file.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_file.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_generator.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_generator.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_helpers.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_helpers.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_message.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_message.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_message_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_message_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_plugin_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_primitive_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_primitive_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_service.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_service.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_string_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_string_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_test_bad_identifiers.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/cpp/cpp_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/importer.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/importer.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/importer_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_enum.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_enum.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_enum_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_enum_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_extension.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_extension.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_file.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_file.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_generator.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_generator.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_helpers.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_helpers.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_message.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_message.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_message_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_message_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_plugin_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_primitive_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_primitive_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_service.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_service.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_string_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/java/java_string_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/main.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/mock_code_generator.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/mock_code_generator.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/package_info.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/parser.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/parser.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/parser_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/plugin.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/plugin.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/plugin.pb.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/plugin.pb.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/plugin.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/python/python_generator.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/python/python_generator.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/python/python_plugin_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/subprocess.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/subprocess.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/test_plugin.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/zip_output_unittest.sh
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/zip_writer.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/compiler/zip_writer.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor.pb.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor.pb.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor_database.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor_database.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor_database_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/descriptor_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/dynamic_message.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/dynamic_message.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/dynamic_message_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/extension_set.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/extension_set.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/extension_set_heavy.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/extension_set_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/generated_message_reflection.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/generated_message_reflection.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/generated_message_reflection_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/generated_message_util.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/generated_message_util.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/coded_stream.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/coded_stream.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/coded_stream_inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/coded_stream_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/gzip_stream.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/gzip_stream.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/gzip_stream_unittest.sh
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/package_info.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/printer.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/printer.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/printer_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/tokenizer.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/tokenizer.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/tokenizer_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream_impl_lite.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream_impl_lite.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/io/zero_copy_stream_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/lite_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/message.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/message.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/message_lite.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/message_lite.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/message_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/package_info.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/reflection_ops.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/reflection_ops.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/reflection_ops_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/repeated_field.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/repeated_field.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/repeated_field_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/service.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/service.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/common.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/common.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/common_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/hash.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/map-util.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/once.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/once.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/once_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/stl_util-inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/structurally_valid.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/structurally_valid_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/strutil.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/strutil.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/strutil_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/substitute.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/stubs/substitute.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/test_util.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/test_util.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/test_util_lite.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/test_util_lite.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testdata/golden_message
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testdata/golden_packed_fields_message
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testdata/text_format_unittest_data.txt
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testdata/text_format_unittest_extensions_data.txt
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testing/file.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testing/file.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testing/googletest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testing/googletest.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testing/zcgunzip.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/testing/zcgzip.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/text_format.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/text_format.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/text_format_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_custom_options.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_embed_optimize_for.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_empty.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_enormous_descriptor.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_import.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_import_lite.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_lite.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_lite_imports_nonlite.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_mset.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_no_generic_services.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unittest_optimize_for.proto
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unknown_field_set.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unknown_field_set.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/unknown_field_set_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/wire_format.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/wire_format.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/wire_format_lite.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/wire_format_lite.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/wire_format_lite_inl.h
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/google/protobuf/wire_format_unittest.cc
+- TMessagesProj/jni/third_party/breakpad/src/third_party/protobuf/protobuf/src/solaris/libstdc++.la
+- TMessagesProj/jni/tinyasr
+- TMessagesProj/jni/tinyasr_jni.c
+- TMessagesProj/jni/tinylid
+- TMessagesProj/jni/tlottie
+- TMessagesProj/jni/twidget/README.md
+- TMessagesProj/jni/twidget/client/.gitignore
+- TMessagesProj/jni/twidget/client/Cargo.lock
+- TMessagesProj/jni/twidget/client/Cargo.toml
+- TMessagesProj/jni/twidget/client/include/twidget_client.h
+- TMessagesProj/jni/twidget/client/rust-toolchain.toml
+- TMessagesProj/jni/twidget/client/rustfmt.toml
+- TMessagesProj/jni/twidget/client/src/lib.rs
+- TMessagesProj/jni/twidget/nova
+- TMessagesProj/jni/twidget/nova-safe
+- TMessagesProj/jni/twidget/patches/README.md
+- TMessagesProj/jni/twidget/patches/tests/canvas-aspect.html
+- TMessagesProj/jni/twidget/rust/.gitignore
+- TMessagesProj/jni/twidget/rust/Cargo.lock
+- TMessagesProj/jni/twidget/rust/Cargo.toml
+- TMessagesProj/jni/twidget/rust/include/twidget_rust.h
+- TMessagesProj/jni/twidget/rust/oracle/build.sh
+- TMessagesProj/jni/twidget/rust/oracle/encode_oracle.cpp
+- TMessagesProj/jni/twidget/rust/rust-toolchain.toml
+- TMessagesProj/jni/twidget/rust/rustfmt.toml
+- TMessagesProj/jni/twidget/rust/src/backend.rs
+- TMessagesProj/jni/twidget/rust/src/encode.rs
+- TMessagesProj/jni/twidget/rust/src/ffi.rs
+- TMessagesProj/jni/twidget/rust/src/lib.rs
+- TMessagesProj/jni/twidget/rust/src/render.rs
+- TMessagesProj/jni/twidget/rust/src/scan.rs
+- TMessagesProj/jni/twidget/rust/src/session.rs
+- TMessagesProj/jni/twidget/rust/tests/encode_oracle.rs
+- TMessagesProj/jni/twidget/rust/tests/session.rs
+- TMessagesProj/jni/twidget/twidget
+- TMessagesProj/jni/twidget/twidget-bridge.cpp
+- TMessagesProj/jni/twidget/twidget-client.cpp
+- TMessagesProj/jni/twidget/twidget-onload.cpp
+- TMessagesProj/jni/twidget/twidget-seccomp.cpp
+- TMessagesProj/jni/twidget/twidget.cmake
+- TMessagesProj/jni/twidget/widget-sandbox
+- TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/validator-bundle.js
+- TMessagesProj/src/main/assets/WidgetSandbox/manifest.txt
+- TMessagesProj/src/main/assets/arctic.attheme
+- TMessagesProj/src/main/assets/bluebubbles.attheme
+- TMessagesProj/src/main/assets/darkblue.attheme
+- TMessagesProj/src/main/assets/night.attheme
+- TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+- TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
+- TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+- TMessagesProj/src/main/java/org/telegram/messenger/ChatThemeController.java
+- TMessagesProj/src/main/java/org/telegram/messenger/DatabaseMigrationHelper.java
+- TMessagesProj/src/main/java/org/telegram/messenger/FilePathDatabase.java
+- TMessagesProj/src/main/java/org/telegram/messenger/FileRefController.java
+- TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
+- TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java
+- TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+- TMessagesProj/src/main/java/org/telegram/messenger/MusicPlayerService.java
+- TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
+- TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java
+- TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+- TMessagesProj/src/main/java/org/telegram/messenger/TranslateController.java
+- TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java
+- TMessagesProj/src/main/java/org/telegram/messenger/simbinding/SimBindController.java
+- TMessagesProj/src/main/java/org/telegram/messenger/simbinding/SimBindDiagnostics.java
+- TMessagesProj/src/main/java/org/telegram/messenger/simbinding/SimInfoReader.java
+- TMessagesProj/src/main/java/org/telegram/messenger/utils/BitmapsCache.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/TLRPC.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_account.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_feed.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuSlider.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuSubItem.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialog.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/MenuOverlayHost.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/MessageDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarDoneButton.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenu.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenuOverlay.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeColors.java
+- TMessagesProj/src/main/java/org/telegram/ui/BlurSettingsBottomSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Business/ChatAttachAlertQuickRepliesLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/AboutLinkCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageBotButtons.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageContact.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageLinkPreview.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageTransitionParams.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeedCategoriesCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeedItemCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeedPinchArt.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/FeedPromptCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/PatternCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemePreviewMessagesCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemesHorizontalListCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/WallpaperCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/ChatBackgroundDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedMultilineTextDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AttachSheetChrome.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AttachSheetDialog.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AttachSheetMetrics.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/BlurredFrameLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/BulletinFactory.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertAudioLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertColorsLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertContactsLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertEmojiLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertGramLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertHeader.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayoutPreview.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPollLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachRestrictedLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatThemeBottomSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/EdgeEffectTrackerFactory.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEmoji.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/FloatingDebug/FloatingDebugView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/IViewWithInvalidateCallback.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/MapGlassSnapshot.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/MotionBackgroundDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/MotionBackgroundPaint.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/LPhotoPaintView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/PillBulletinLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileBackdrop.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileMetaballView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/RLottieDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/SearchViewPager.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/TagEditCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ThemePreviewDrawable.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ThemeSmallPreviewView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/UnreadCounterTextView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/WebPlayerView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/WallpaperBitmapProvider.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/inset/WindowAnimatedInsetsProvider.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/inset/WindowInsetsStateHolder.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/spoilers/SpoilerEffect.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voice/VoiceRimWaves.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/GroupCallMiniTextureView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialog.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialogNew.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPTextureView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIpGradientLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/ContactsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/DebugSettingsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/DialogOrContactPickerActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/Dictation.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAsr.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAudio.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationController.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationGlow.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationLanguages.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationLid.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationModels.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationRecognizer.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/FitHintText.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/LiveCaptions.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/SpeechSettingsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/EditWidgetActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftMessageBottomSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftRecipientSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/SendGiftSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/GroupCallActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsHints.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsLanguageMenu.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsSettings.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsSettingsActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsTranslator.java
+- TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+- TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity2.java
+- TMessagesProj/src/main/java/org/telegram/ui/ProfileStoriesCollectionTabs.java
+- TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/SecretVoicePlayer.java
+- TMessagesProj/src/main/java/org/telegram/ui/SelectAnimatedEmojiDialog.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stars/GiftBubbleShader.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftPreviewSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/DarkThemeResourceProvider.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/HintView2.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PreviewView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/SelectAudioAlert.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryCaptions.java
+- TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/ThemePreviewActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceFieldOverlay.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceLiveController.java
+- TMessagesProj/src/main/java/org/telegram/ui/VoiceLive/VoiceLiveOverlay.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletChatSendTransition.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSendTransition.java
+- TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletStakingUI.java
+- TMessagesProj/src/main/java/org/telegram/ui/bots/ChatAttachAlertBotWebViewLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/iv/ChatAttachAlertRichLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditorToolbar.java
+- TMessagesProj/src/main/java/org/telegram/ui/recyclerview/ChatListItemAnimator.java
+- TMessagesProj/src/main/java/org/telegram/utils/file/pkpass/PkPassLoader.java
+- TMessagesProj/src/main/java/org/telegram/utils/gallery/GallerySnapshot.java
+- TMessagesProj/src/main/java/org/telegram/utils/gallery/GalleryStore.java
+- TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
+- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassCaptureSignature.java
+- TMessagesProj/src/main/java/org/telegram/utils/glass/GlassEngine.java
+- TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
+- TMessagesProj/src/main/java/org/telegram/utils/glass/positions/GlassPositionsMerger.java
+- TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceBitmap.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/audio/AudioRecordingSession.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
+- TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetClientNative.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetEngineService.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetGestureArbiter.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetRemoteEngine.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetSandboxNative.java
+- TMessagesProj/src/main/java/org/telegram/utils/twidget/WidgetStressRunner.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/AgslRenderers.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/ComposeRenderers.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/MotionBackgroundDrawable.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/PlainRenderers.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/ShaderCache.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/TwoPassRenderers.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/WallpaperFrame.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/WallpaperMemos.java
+- TMessagesProj/src/main/java/org/telegram/utils/wallpaper/drawable/WallpaperRenderer.java
+- TMessagesProj/src/main/res/drawable/news_arrow_up.xml
+- TMessagesProj/src/main/res/drawable/news_chat_add.xml
+- TMessagesProj/src/main/res/drawable/news_chevron_down.xml
+- TMessagesProj/src/main/res/drawable/news_customize.xml
+- TMessagesProj/src/main/res/drawable/news_menu_check.xml
+- TMessagesProj/src/main/res/raw/gift_bubble.agsl
+- TMessagesProj/src/main/res/raw/wallpaper_neg_intensity.agsl
+- TMessagesProj/src/main/res/raw/wallpaper_pos_intensity.agsl
+- TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/HardwareVideoEncoder.java
+- TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/README.telegram.md
+- gradle.properties
+
+## Conflict/adaptation files — TODO
+- TMessagesProj/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00001.patch
+- TMessagesProj/jni/Application.mk — Locally removed/relocated file: do not resurrect without review; docs/upstream-sync-todo/00002.patch
+- TMessagesProj/jni/CMakeLists.txt — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00003.patch
+- TMessagesProj/jni/utilities.cpp — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00737.patch
+- TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00753.patch
+- TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00754.patch
+- TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00760.patch
+- TMessagesProj/src/main/java/org/telegram/tgnet/tl/TL_update.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00771.patch
+- TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00780.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/BaseCell.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00793.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00808.patch
+- TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00812.patch
+- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00813.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00816.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/BlurredLinearLayout.java — Upstream deletion overlaps local feature/stability changes; docs/upstream-sync-todo/00823.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00825.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00826.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00835.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert2.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00868.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00870.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/utils/Blur3Utils.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00873.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00875.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Components/spoilers/SpoilerEffectBitmapFactory.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00880.patch
+- TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00890.patch
+- TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00907.patch
+- TMessagesProj/src/main/java/org/telegram/ui/NewsHiddenChannelsActivity.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00915.patch
+- TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00921.patch
+- TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00924.patch
+- TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java — Three-way conflict or unsupported change: keep local file; adapt upstream delta; docs/upstream-sync-todo/00930.patch
+- TMessagesProj/src/main/res/values/strings.xml — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00990.patch
+- TMessagesProj_AppHockeyApp/src/main/java/org/telegram/messenger/ApplicationLoaderImpl.java — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00991.patch
+- TMessagesProj_AppTests/build.gradle — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00992.patch
+- TMessagesProj_AppTests/not_linked_classes.txt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00993.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00994.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AccountDaysTTL.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00995.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AiComposeTone.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00996.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AiComposeToneExample.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00997.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBot.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00998.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBotIcon.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/00999.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBotIconColor.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01000.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBots.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01001.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBotsBot.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01002.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuPeerType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01003.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AuctionBidLevel.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01004.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Audio.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01005.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Authorization.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01006.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AutoDownloadSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01007.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AutoSaveException.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01008.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AutoSaveSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01009.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AvailableEffect.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01010.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AvailableReaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01011.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BankCardOpenUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01012.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BaseTheme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01013.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Birthday.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01014.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Bool.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01015.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Boost.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01016.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotApp.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01017.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotAppSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01018.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotBusinessConnection.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01019.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotCommand.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01020.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotCommandScope.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01021.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01022.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01023.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01024.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotMenuButton.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01025.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotPreviewMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01026.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotProfileWidget.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01027.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotVerification.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01028.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotVerifierSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01029.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessAwayMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01030.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessAwayMessageSchedule.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01031.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessBotRecipients.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01032.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessBotRights.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01033.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessChatLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01034.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessGreetingMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01035.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessIntro.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01036.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessLocation.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01037.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessRecipients.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01038.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessWeeklyOpen.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01039.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BusinessWorkHours.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01040.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ButtonType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01041.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CdnConfig.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01042.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CdnPublicKey.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01043.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelAdminLogEvent.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01044.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelAdminLogEventAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01045.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelAdminLogEventsFilter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01046.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelAdminRights.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01047.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelBannedRights.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01048.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelLocation.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01049.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelMessagesFilter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01050.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelParticipant.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01051.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChannelParticipantsFilter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01052.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01053.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatAdminRights.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01054.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatAdminWithInvites.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01055.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatBannedRights.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01056.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatFull.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01057.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01058.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatInviteImporter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01059.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatOnlines.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01060.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatParticipant.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01061.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatParticipants.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01062.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatPhoto.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01063.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatReactions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01064.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatTheme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01065.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CodeSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01066.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CommunityPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01067.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CommunityPeerRequest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01068.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01069.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ConnectedBot.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01070.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ConnectedBotStarRef.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01071.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Contact.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01072.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ContactBirthday.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01073.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ContactLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01074.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ContactStatus.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01075.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_CurrencyRate.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01076.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DataJSON.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01077.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DcOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01078.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DecryptedMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01079.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DecryptedMessageAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01080.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DecryptedMessageLayer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01081.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DecryptedMessageMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01082.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DefaultHistoryTTL.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01083.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Dialog.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01084.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DialogFilter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01085.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DialogFilterSuggested.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01086.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DialogPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01087.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DisallowedGiftsSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01088.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Document.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01089.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DocumentAttribute.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01090.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DraftMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01091.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmailVerification.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01092.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmailVerifyPurpose.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01093.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiGroup.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01094.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiKeyword.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01095.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiKeywordsDifference.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01096.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiLanguage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01097.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01098.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiStatus.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01099.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EmojiURL.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01100.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EncryptedChat.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01101.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EncryptedFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01102.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EncryptedMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01103.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_EphemeralMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01104.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Error.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01105.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ExportedChatInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01106.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ExportedChatlistInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01107.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ExportedContactToken.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01108.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ExportedMessageLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01109.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ExportedNoPaidMessagesToken.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01110.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ExportedStoryLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01111.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FactCheck.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01112.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FeedItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01113.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FeedPosition.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01114.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FileHash.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01115.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FileLocation.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01116.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Folder.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01117.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FolderPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01118.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ForumTopic.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01119.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_FoundStory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01120.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Game.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01121.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GeoPoint.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01122.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GeoPointAddress.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01123.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GlobalPrivacySettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01124.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCall.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01125.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallDonor.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01126.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01127.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallParticipant.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01128.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallParticipantVideo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01129.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallParticipantVideoSourceGroup.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01130.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallStreamChannel.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01131.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_HighScore.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01132.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ImportedContact.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01133.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InlineBotSwitchPM.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01134.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InlineBotWebView.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01135.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InlineButtonType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01136.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InlineQueryPeerType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01137.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputAiComposeStyle.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01138.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputAiComposeTone.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01139.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputAppEvent.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01140.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBotApp.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01141.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBotInlineMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01142.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBotInlineMessageID.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01143.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBotInlineResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01144.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBusinessAwayMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01145.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBusinessBotRecipients.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01146.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBusinessChatLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01147.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBusinessGreetingMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01148.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBusinessIntro.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01149.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputBusinessRecipients.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01150.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChannel.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01151.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatPhoto.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01152.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatTheme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01153.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatlist.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01154.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputCheckPasswordSRP.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01155.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputClientProxy.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01156.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputCollectible.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01157.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputContact.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01158.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputDialogPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01159.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputDocument.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01160.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputEncryptedChat.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01161.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputEncryptedFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01162.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputFeedEvent.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01163.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01164.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputFileLocation.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01165.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputFolderPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01166.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputGame.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01167.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputGeoPoint.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01168.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputGroupCall.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01169.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputInvoice.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01170.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01171.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01172.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMessageReadMetric.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01173.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputNotifyPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01174.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPasskeyCredential.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01175.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPasskeyResponse.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01176.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPaymentCredentials.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01177.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01178.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPeerNotifySettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01179.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPhoneCall.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01180.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPhoto.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01181.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPrivacyKey.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01182.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputPrivacyRule.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01183.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputQuickReplyShortcut.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01184.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputReplyTo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01185.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputRichFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01186.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputRichMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01187.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputSavedStarGift.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01188.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputSecureFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01189.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputSecureValue.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01190.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputSimInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01191.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputSingleMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01192.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStarGiftAuction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01193.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStarsTransaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01194.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStickerSet.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01195.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStickerSetItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01196.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStickeredMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01197.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStorePaymentPurpose.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01198.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputTheme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01199.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputThemeSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01200.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputTonConnectOauthSession.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01201.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputUser.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01202.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputWallPaper.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01203.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputWalletCardSticker.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01204.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputWalletReplacement.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01205.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputWebDocument.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01206.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputWebFileLocation.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01207.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Invoice.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01208.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_JSONObjectValue.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01209.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_JSONValue.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01210.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_JoinChatBotResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01211.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_KeyboardButton.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01212.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_KeyboardButtonRow.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01213.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_KeyboardButtonStyle.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01214.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_KeyboardInlineButton.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01215.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_KeyboardInlineButtonRow.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01216.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_LabeledPrice.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01217.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_LangPackDifference.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01218.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_LangPackLanguage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01219.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_LangPackString.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01220.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MaskCoords.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01221.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MediaArea.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01222.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MediaAreaCoordinates.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01223.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Message.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01224.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01225.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageEntity.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01226.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageExtendedMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01227.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageFwdHeader.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01228.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01229.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessagePeerReaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01230.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessagePeerVote.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01231.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageRange.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01232.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReactions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01233.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReactor.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01234.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReplies.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01235.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReplyHeader.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01236.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReportOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01237.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageUserReaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01238.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageViews.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01239.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessagesFilter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01240.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MissingInvitee.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01241.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MyBoost.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01242.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_NearestDc.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01243.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_NotificationSound.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01244.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_NotifyPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01245.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Null.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01246.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OnrampAvailability.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01247.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OnrampLimits.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01248.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OnrampMethodAvailability.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01249.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OnrampProviderInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01250.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OnrampQuote.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01251.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OnrampSession.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01252.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_OutboxReadDate.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01253.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Page.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01254.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageBlock.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01255.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageButton.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01256.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageCaption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01257.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageListItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01258.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageListOrderedItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01259.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageRelatedArticle.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01260.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageTableCell.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01261.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PageTableRow.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01262.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PaidReactionPrivacy.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01263.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Passkey.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01264.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PasswordKdfAlgo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01265.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PaymentCharge.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01266.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PaymentFormMethod.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01267.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PaymentRequestedInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01268.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PaymentSavedCredentials.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01269.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Peer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01270.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerBlocked.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01271.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerColor.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01272.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerLocated.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01273.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerNotifyEvents.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01274.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerNotifySettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01275.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01276.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PeerStories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01277.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PendingSuggestion.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01278.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PhoneCall.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01279.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PhoneCallDiscardReason.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01280.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PhoneCallProtocol.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01281.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PhoneConnection.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01282.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Photo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01283.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PhotoSize.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01284.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Poll.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01285.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PollAnswer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01286.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PollAnswerVoters.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01287.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PollResults.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01288.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PopularContact.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01289.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PostAddress.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01290.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PostInteractionCounters.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01291.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PremiumGiftCodeOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01292.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PremiumGiftOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01293.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PremiumSubscriptionOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01294.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PrepaidGiveaway.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01295.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PrivacyKey.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01296.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PrivacyRule.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01297.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ProfileTab.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01298.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PublicForward.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01299.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_QuickReply.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01300.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Reaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01301.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReactionCount.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01302.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReactionNotificationsFrom.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01303.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReactionsNotifySettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01304.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReadParticipantDate.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01305.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReceivedNotifyMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01306.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RecentMeUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01307.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RecentStory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01308.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReplyMarkup.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01309.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReportReason.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01310.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReportResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01311.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RequestPeerType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01312.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RequestedPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01313.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RequirementToContact.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01314.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RestrictionReason.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01315.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RichButtonStyle.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01316.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RichMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01317.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_RichText.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01318.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SavedContact.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01319.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SavedDialog.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01320.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SavedReactionTag.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01321.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SavedStarGift.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01322.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SearchPostsFlood.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01323.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SearchResultsCalendarPeriod.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01324.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SearchResultsPosition.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01325.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureCredentialsEncrypted.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01326.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01327.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01328.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecurePasswordKdfAlgo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01329.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecurePlainData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01330.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureRequiredType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01331.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureSecretSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01332.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureValue.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01333.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureValueError.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01334.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureValueHash.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01335.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SecureValueType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01336.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SendAsPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01337.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SendMessageAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01338.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ShareTheme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01339.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ShareThemeBackdropOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01340.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ShareThemeBackdrops.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01341.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ShippingOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01342.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SmsJob.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01343.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SponsoredMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01344.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SponsoredMessageReportOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01345.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SponsoredPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01346.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGift.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01347.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftActiveAuctionState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01348.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAttribute.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01349.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAttributeCounter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01350.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAttributeId.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01351.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAttributeRarity.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01352.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAuctionAcquiredGift.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01353.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAuctionRound.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01354.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAuctionState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01355.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftAuctionUserState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01356.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftBackground.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01357.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftCollection.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01358.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarGiftUpgradePrice.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01359.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarRefProgram.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01360.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsAmount.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01361.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsGiftOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01362.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsGiveawayOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01363.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsGiveawayWinnersOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01364.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsRating.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01365.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsRevenueStatus.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01366.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsSubscription.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01367.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsSubscriptionPricing.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01368.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsTopupOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01369.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsTransaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01370.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StarsTransactionPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01371.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsAbsValueAndPrev.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01372.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsDateRangeDays.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01373.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsGraph.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01374.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsGroupTopAdmin.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01375.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsGroupTopInviter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01376.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsGroupTopPoster.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01377.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsPercentValue.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01378.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StatsURL.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01379.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StickerKeyword.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01380.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StickerPack.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01381.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StickerSet.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01382.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StickerSetCovered.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01383.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoriesStealthMode.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01384.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoryAlbum.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01385.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoryFwdHeader.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01386.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoryItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01387.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoryReaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01388.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoryView.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01389.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_StoryViews.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01390.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_SuggestedPost.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01391.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TextWithEntities.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01392.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Theme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01393.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ThemeSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01394.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Timezone.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01395.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TodoCompletion.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01396.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TodoItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01397.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TodoList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01398.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TonConnectManifest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01399.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TonConnectNextEventId.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01400.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TonConnectRequest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01401.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TonConnectSession.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01402.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TopPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01403.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TopPeerCategory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01404.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TopPeerCategoryPeers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01405.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_TranscriptionModel.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01406.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_True.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01407.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01408.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Updates.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01409.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UrlAuthResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01410.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01411.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserFull.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01412.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserProfilePhoto.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01413.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserStatus.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01414.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserStories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01415.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserWallet.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01416.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Username.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01417.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Video.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01418.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_VideoSize.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01419.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_VoipModel.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01420.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WallPaper.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01421.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WallPaperSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01422.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletOnchainGiftAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01423.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletOwnershipProof.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01424.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletStakingAction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01425.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01426.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransaction.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01427.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletTransactionPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01428.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WalletUserAddress.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01429.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebAuthorization.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01430.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebDocument.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01431.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebDomainException.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01432.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebPage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01433.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebPageAttribute.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01434.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebViewMessageSent.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01435.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WebViewResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01436.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_WidgetQueryType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01437.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_AuthorizationForm.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01438.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_Authorizations.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01439.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_AutoDownloadSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01440.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_AutoSaveSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01441.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_BusinessChatLinks.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01442.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_ChatThemes.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01443.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_ConnectedBots.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01444.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_ContentSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01445.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_EmailVerified.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01446.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_EmojiStatuses.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01447.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_PaidMessagesRevenue.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01448.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_PasskeyRegistrationOptions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01449.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_Passkeys.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01450.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_Password.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01451.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_PasswordInputSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01452.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_PasswordSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01453.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_PrivacyRules.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01454.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_ResetPasswordResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01455.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_ResolvedBusinessChatLinks.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01456.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_SavedMusicIds.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01457.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_SavedRingtone.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01458.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_SavedRingtones.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01459.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_SentEmailCode.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01460.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_SimBindChallenge.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01461.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_SimBindState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01462.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_Takeout.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01463.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_Themes.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01464.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_TmpPassword.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01465.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_WallPapers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01466.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_WebAuthorizations.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01467.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_WebBrowserSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01468.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_aicompose_Tones.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01469.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_Authorization.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01470.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_CodeType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01471.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_ExportedAuthorization.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01472.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_FirebasePnvIntent.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01473.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_LoggedOut.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01474.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_LoginToken.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01475.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_PasskeyLoginOptions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01476.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_PasswordRecovery.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01477.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_SentCode.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01478.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_auth_SentCodeType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01479.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_AccessSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01480.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_BotInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01481.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_ExportedBotToken.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01482.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_PopularAppBots.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01483.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_PreviewInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01484.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_RequestedButton.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01485.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_channels_AdminLogResults.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01486.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_channels_ChannelParticipant.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01487.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_channels_ChannelParticipants.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01488.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_channels_SendAsPeers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01489.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_channels_SponsoredMessageReportResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01490.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ChatlistInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01491.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ChatlistUpdates.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01492.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ExportedChatlistInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01493.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ExportedInvites.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01494.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_communities_ParticipantJoinedChats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01495.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_communities_PeerLinkRequests.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01496.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_Blocked.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01497.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_ContactBirthdays.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01498.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_Contacts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01499.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_ForeignLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01500.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_Found.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01501.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_ImportedContacts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01502.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_Link.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01503.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_MyLink.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01504.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_ResolvedPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01505.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_SponsoredPeers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01506.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_contacts_TopPeers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01507.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ephemeral_WelcomeMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01508.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_FeedMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01509.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_ForYouFeed.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01510.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_InterestCategories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01511.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_feed_InterestCategory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01512.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_fragment_CollectibleInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01513.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_AppConfig.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01514.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_AppUpdate.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01515.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_CountriesList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01516.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_Country.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01517.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_CountryCode.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01518.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_DeepLinkInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01519.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_InviteText.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01520.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_PassportConfig.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01521.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_PeerColorOption.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01522.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_PeerColorSet.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01523.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_PeerColors.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01524.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_PremiumPromo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01525.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_PromoData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01526.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_RecentMeUrls.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01527.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_Support.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01528.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_SupportName.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01529.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_TermsOfService.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01530.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_TermsOfServiceUpdate.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01531.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_TimezonesList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01532.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_help_UserInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01533.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_AffectedFoundMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01534.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_AffectedHistory.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01535.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_AffectedMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01536.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_AllStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01537.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ArchivedStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01538.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_AvailableEffects.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01539.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_AvailableReactions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01540.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotApp.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01541.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotCallbackAnswer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01542.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotPreparedInlineMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01543.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotResults.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01544.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotWidgetQueryAnswer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01545.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ChatAdminsWithInvites.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01546.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ChatFull.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01547.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ChatInviteImporters.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01548.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ChatInviteJoinResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01549.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Chats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01550.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_CheckedHistoryImportPeer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01551.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ComposedMessageWithAI.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01552.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ComposedRichMessageWithAI.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01553.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_DhConfig.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01554.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_DialogFilters.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01555.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Dialogs.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01556.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_DiscussionMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01557.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_EmojiGameInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01558.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_EmojiGameOutcome.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01559.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_EmojiGroups.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01560.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ExportedChatInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01561.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ExportedChatInvites.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01562.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_FavedStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01563.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_FeaturedStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01564.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_ForumTopics.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01565.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_FoundStickerSets.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01566.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_FoundStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01567.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_HighScores.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01568.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_HistoryImport.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01569.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_HistoryImportParsed.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01570.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_InactiveChats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01571.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_InvitedUsers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01572.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_MessageEditData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01573.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_MessageReactionsList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01574.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_MessageViews.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01575.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Messages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01576.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_MyStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01577.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_PeerDialogs.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01578.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_PeerSettings.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01579.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_PreparedInlineMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01580.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_QuickReplies.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01581.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Reactions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01582.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_RecentStickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01583.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SavedDialogs.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01584.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SavedGifs.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01585.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SavedReactionTags.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01586.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SearchCounter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01587.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SearchResultsCalendar.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01588.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SearchResultsPositions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01589.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SentEncryptedMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01590.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_SponsoredMessages.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01591.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_StickerSet.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01592.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_StickerSetInstallResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01593.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_Stickers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01594.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_TranscribedAudio.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01595.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_TranslatedRichMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01596.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_TranslatedText.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01597.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_VotesList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01598.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_WebPage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01599.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_WebPagePreview.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01600.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_WidgetPublicData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01601.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_BankCardData.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01602.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_CheckCanSendGiftResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01603.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_CheckedGiftCode.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01604.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ConnectedStarRefBots.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01605.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_CurrencyRates.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01606.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ExportedInvoice.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01607.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_GiveawayInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01608.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_PaymentForm.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01609.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_PaymentReceipt.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01610.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_PaymentResult.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01611.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ResaleStarGifts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01612.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_SavedInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01613.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_SavedStarGifts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01614.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftActiveAuctions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01615.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftAuctionAcquiredGifts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01616.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftAuctionState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01617.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftCollections.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01618.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftDepositPayload.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01619.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainOfferTx.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01620.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainOfferTxInitState.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01621.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainOfferTxMessage.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01622.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftOnchainSalePayload.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01623.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftUpgradeAttributes.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01624.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftUpgradePreview.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01625.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftWithdrawalUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01626.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGifts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01627.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarsRevenueAdsAccountUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01628.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarsRevenueStats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01629.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarsRevenueWithdrawalUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01630.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarsStatus.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01631.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_SuggestedStarRefBots.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01632.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_UniqueStarGift.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01633.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_UniqueStarGiftValueInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01634.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ValidatedRequestedInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01635.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_ExportedGroupCallInvite.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01636.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_GroupCall.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01637.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_GroupCallStars.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01638.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_GroupCallStreamChannels.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01639.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_GroupCallStreamRtmpUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01640.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_GroupParticipants.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01641.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_JoinAsPeers.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01642.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_phone_PhoneCall.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01643.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_photos_Photo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01644.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_photos_Photos.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01645.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_premium_BoostsList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01646.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_premium_BoostsStatus.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01647.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_premium_MyBoosts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01648.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_smsjobs_EligibilityToJoin.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01649.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_smsjobs_Status.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01650.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stats_BroadcastStats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01651.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stats_MegagroupStats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01652.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stats_MessageStats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01653.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stats_PollStats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01654.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stats_PublicForwards.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01655.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stats_StoryStats.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01656.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stickers_SuggestedShortName.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01657.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_storage_FileType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01658.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_Albums.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01659.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_AllStories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01660.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_CanSendStoryCount.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01661.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_FoundStories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01662.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_PeerStories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01663.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_Stories.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01664.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_StoryReactionsList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01665.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_StoryViews.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01666.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_stories_StoryViewsList.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01667.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_toncenter_ApiResponse.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01668.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_toncenter_StreamingUrl.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01669.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_updates_ChannelDifference.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01670.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_updates_Difference.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01671.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_updates_State.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01672.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_upload_CdnFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01673.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_upload_File.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01674.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_upload_WebFile.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01675.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_users_SavedMusic.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01676.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_users_UserFull.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01677.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_users_Users.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01678.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_Card.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01679.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_CardSticker.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01680.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_EncryptedSecretPhrasePart.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01681.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_ExistingBalance.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01682.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_HolderDc.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01683.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_NftAttribute.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01684.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_NftItem.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01685.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_NftItems.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01686.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_ProofChallenge.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01687.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_SecretPhraseParts.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01688.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_StakingInfo.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01689.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_StakingPrepared.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01690.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_TonConnectChallenge.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01691.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_TonConnectPending.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01692.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_TonConnectSessions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01693.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_Transactions.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01694.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_wallet_UserAddresses.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01695.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/BaseSchemeTest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01696.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/SchemeCase.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01697.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/SchemeTest.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01698.patch
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01699.patch
+- TMessagesProj_AppTests/tlscheme/237.json — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01700.patch
+- buildSrc/build.gradle.kts — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01703.patch
+- buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01704.patch
+- buildSrc/src/main/kotlin/com/example/TestGeneratorPlugin.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01705.patch
+- buildSrc/src/main/kotlin/com/example/TestGeneratorTask.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01706.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/GenerateSchemeTestsTask.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01707.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/SchemeTestsGenerator.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01708.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/SchemeTestsPlugin.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01709.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/emit/CaseTableEmitter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01710.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/emit/ModelEmitter.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01711.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/emit/Names.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01712.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/plan/Linker.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01713.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/plan/SchemeTestPlan.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01714.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/plan/SchemeTestPlanner.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01715.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/plan/SchemeTestRules.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01716.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/tgnet/TgnetSourceScanner.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01717.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/tgnet/TlrpcLayer.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01718.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/tl/TlChangelog.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01719.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/tl/TlScheme.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01720.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/tl/TlSchemeLoader.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01721.patch
+- buildSrc/src/main/kotlin/org/telegram/schemetests/tl/TlType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01722.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeAllLayersParser.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01723.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeChangelogGen.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01724.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01725.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01726.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeTlValidator.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01727.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/models/Rules.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01728.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/models/RulesHolder.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01729.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/models/TlChangelog.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01730.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/models/TlModels.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01731.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchema.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01732.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaFull.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01733.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01734.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJsonParser.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01735.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaObject.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01736.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParam.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01737.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01738.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaPrimitiveType.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01739.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/telegram/TelegramCodeParser.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01740.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/telegram/TelegramTlClass.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01741.patch
+- buildSrc/src/main/kotlin/org/telegram/tlrpc/telegram/TelegramTlClasses.kt — Identity/build/layout policy: explicit adaptation required; docs/upstream-sync-todo/01742.patch
+
+## Submodule changes
+- TMessagesProj/jni/tinyasr: ['160000', 'commit', '890dcd172bbcb04db72b5539b44c519a920670a4'] -> ['160000', 'commit', '70dc7786290e6481693242ab9f296b6e446576e1']
+- TMessagesProj/jni/tinylid: ['160000', 'commit', 'dc720ee2289ff0cbf5959a888294be1b928ac072'] -> ['160000', 'commit', '5fea3f090665ecec763589a5b1c5af43595e3e6d']
+- TMessagesProj/jni/tlottie: ['160000', 'commit', '31f1b542f88e7b4be9a01e749920d857535fc715'] -> ['160000', 'commit', '59164037c284f877c75b9b791d2cdd098b4352a9']
+- TMessagesProj/jni/twidget/nova: ['160000', 'commit', 'a0d05eaabffd719627c9e7304604d60af04acb32'] -> None
+- TMessagesProj/jni/twidget/nova-safe: None -> ['160000', 'commit', 'a0d05eaabffd719627c9e7304604d60af04acb32']
+- TMessagesProj/jni/twidget/twidget: ['160000', 'commit', '21f54c13d1764ffacfdb7c528603c73d16cf43af'] -> ['160000', 'commit', 'fc24c4ebaf8cbdf4ffb4efa9b5ef2fbe504c11f4']
+- TMessagesProj/jni/twidget/widget-sandbox: ['160000', 'commit', '8cc07581e844581059269dac79a04144f729117c'] -> ['160000', 'commit', 'e4601ae1873e5421d46eb4020124241531460adf']
+
+## Dependency changes
+- TMessagesProj/build.gradle
+- TMessagesProj_AppTests/build.gradle
+- buildSrc/build.gradle.kts
+- gradle.properties
+
+## High-risk areas
+- TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+- TMessagesProj/jni/tgnet/ConnectionsManager.h
+- TMessagesProj/jni/tgnet/ConnectionsManagerEngine.cpp
+- TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+- TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+- TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
+- TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+- TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
+- TMessagesProj/src/main/java/org/telegram/messenger/TranslateController.java
+- TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertAudioLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert2.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialog.java
+- TMessagesProj/src/main/java/org/telegram/ui/Components/voip/PrivateVideoPreviewDialogNew.java
+- TMessagesProj/src/main/java/org/telegram/ui/Dictation/DictationAudio.java
+- TMessagesProj/src/main/java/org/telegram/ui/NewsTranslator.java
+- TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/SelectAudioAlert.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/audio/AudioRecordingSession.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
+- TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
+- TMessagesProj_AppHockeyApp/src/main/java/org/telegram/messenger/ApplicationLoaderImpl.java
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Audio.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AutoDownloadSettings.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotBusinessConnection.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotPreviewMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_DecryptedMessageMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallParticipantVideo.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_GroupCallParticipantVideoSourceGroup.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputClientProxy.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputSingleMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputStickeredMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MediaArea.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MediaAreaCoordinates.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageExtendedMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_NotificationSound.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_PhoneConnection.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ReactionNotificationsFrom.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Video.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_VideoSize.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_account_AutoDownloadSettings.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_TranscribedAudio.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_TranslatedRichMessage.kt
+- TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_TranslatedText.kt
+- TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/HardwareVideoEncoder.java
+
+## NixgramX preservation
+- package name preserved: app.nixgramx.android (identity files retained)
+- branding preserved: identity files retained; runtime Not tested
+- FCM preserved: config retained; runtime Not tested
+- signing config preserved: build files / keystores retained
+- API credential injection and Telegram channel configuration: retained; integration Not tested
+- updater preserved: local hooks retained; Not tested
+- translation preserved: no conflict overwrite; Not tested
+- deleted-message features preserved: no conflict overwrite; Not tested
+- NagramX feature hooks and stability fixes preserved: three-way application only; semantic verification Not tested
+
+## Checks
+- Gradle config: Not tested — see CI job summary for actual results
+- Java/Kotlin compile: Not tested — see CI job summary for actual results
+- resource merge: Not tested — see CI job summary for actual results
+- manifest merge: Not tested — see CI job summary for actual results
+- arm64 Debug build: Not tested — see CI job summary for actual results
+- native build status: Not tested — see CI job summary for actual results
+- universal build: Not tested — see CI job summary for actual results
+
+## Manual verification required
+- [ ] Login — Not tested
+- [ ] Messaging — Not tested
+- [ ] Translation — Not tested
+- [ ] Deleted Messages — Not tested
+- [ ] Media — Not tested
+- [ ] Push / FCM — Not tested
+- [ ] Proxy / network — Not tested
+- [ ] Notification — Not tested
+- [ ] Multi-account — Not tested
+
+## Review gate
+Mechanical application is not semantic validation. Resolve every TODO using the official new implementation and re-weave local features. Do not revert official code, delete hooks, silence exceptions or comment out functionality to compile.
+After resolving TODOs, set docs/upstream-base.json base to the target, add its commit to synced_commits and clear pending. CI rejects pending adaptations.
+PR waiting for review. No auto merge, no release, no APK publication.
+
+## Supersedes
+- supersedes previous upstream PR #253; inspect and port any useful reviewer adaptations before merging.
+
+CI run: https://github.com/Anndy999/NixgramX/actions/runs/48108729133 (actual results in job summary).

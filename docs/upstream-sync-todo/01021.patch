@@ -1,0 +1,12 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotCommandScope.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotCommandScope.kt
+deleted file mode 100644
+index bee1c1918f6cc63978c75a8bac82c808488c0b1a..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotCommandScope.kt
++++ /dev/null
+@@ -1,6 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_BotCommandScope : TlGen_Object

@@ -1,0 +1,39 @@
+diff --git a/TMessagesProj/jni/utilities.cpp b/TMessagesProj/jni/utilities.cpp
+index 147c78a7849dde0911b122b416ade11fa3570741..2958238219d03b514739ef9b3588341e94083f3c 100644
+--- a/TMessagesProj/jni/utilities.cpp
++++ b/TMessagesProj/jni/utilities.cpp
+@@ -4,10 +4,6 @@
+ #include <unistd.h>
+ #include <string>
+ 
+-#include <android/log.h>
+-#include "breakpad/src/client/linux/handler/exception_handler.h"
+-#include "breakpad/src/client/linux/handler/minidump_descriptor.h"
+-
+ 
+ thread_local static char buf[PATH_MAX + 1];
+ 
+@@ -34,23 +30,3 @@ extern "C" JNIEXPORT jstring Java_org_telegram_messenger_Utilities_readlinkFd(JN
+     }
+     return value;
+ }
+-
+-bool dumpCallback(const google_breakpad::MinidumpDescriptor &descriptor,
+-                  void *context,
+-                  bool succeeded) {
+-
+-    __android_log_print(ANDROID_LOG_DEBUG, "tmessages",
+-                        "Wrote breakpad minidump at %s succeeded=%d\n", descriptor.path(),
+-                        succeeded);
+-    return false;
+-}
+-
+-extern "C"
+-JNIEXPORT void JNICALL
+-Java_org_telegram_messenger_Utilities_setupNativeCrashesListener(JNIEnv *env, jclass clazz,
+-                                                                 jstring path) {
+-    const char *dumpPath = (char *) env->GetStringUTFChars(path, NULL);
+-    google_breakpad::MinidumpDescriptor descriptor(dumpPath);
+-    new google_breakpad::ExceptionHandler(descriptor, NULL, dumpCallback, NULL, true, -1);
+-    env->ReleaseStringUTFChars(path, dumpPath);
+-}

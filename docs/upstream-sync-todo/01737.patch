@@ -1,0 +1,12 @@
+diff --git a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParam.kt b/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParam.kt
+deleted file mode 100644
+index 9921c4754cd1f05a7acbae737a8528a2b1cf8a5b..0000000000000000000000000000000000000000
+--- a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParam.kt
++++ /dev/null
+@@ -1,6 +0,0 @@
+-package org.telegram.tlrpc.schema
+-
+-data class TlSchemaParam(
+-    val name: String,
+-    val type: TlSchemaParamType
+-)

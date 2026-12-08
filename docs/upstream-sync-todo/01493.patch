@@ -1,0 +1,29 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ExportedChatlistInvite.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ExportedChatlistInvite.kt
+deleted file mode 100644
+index b1d0d6fceb9b8aaf3dee0f523642d36fea985c6b..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_chatlists_ExportedChatlistInvite.kt
++++ /dev/null
+@@ -1,23 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_chatlists_ExportedChatlistInvite : TlGen_Object {
+-  public data class TL_chatlists_exportedChatlistInvite(
+-    public val filter: TlGen_DialogFilter,
+-    public val invite: TlGen_ExportedChatlistInvite,
+-  ) : TlGen_chatlists_ExportedChatlistInvite() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      filter.serializeToStream(stream)
+-      invite.serializeToStream(stream)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0x10E6E3A6U
+-    }
+-  }
+-}

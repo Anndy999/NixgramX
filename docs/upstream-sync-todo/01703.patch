@@ -1,0 +1,29 @@
+diff --git a/buildSrc/build.gradle.kts b/buildSrc/build.gradle.kts
+index 5d45a1203b784818ba7c9f80b5a83aa23077772d..31c498d2254ad55d61e878fc3d1e1535d312302d 100644
+--- a/buildSrc/build.gradle.kts
++++ b/buildSrc/build.gradle.kts
+@@ -13,9 +13,9 @@ gradlePlugin {
+             id = "org.telegram.build-app-plugin"
+             implementationClass = "org.telegram.plugin.TelegramBuildAppPlugin"
+         }
+-        register("testGenerator") {
+-            id = "test-generator"
+-            implementationClass = "com.example.TestGeneratorPlugin"
++        register("schemeTests") {
++            id = "org.telegram.scheme-tests"
++            implementationClass = "org.telegram.schemetests.SchemeTestsPlugin"
+         }
+     }
+ }
+@@ -25,11 +25,6 @@ repositories {
+     mavenCentral()
+     gradlePluginPortal()
+ }
+-/*
+-val checkEmojiKeyboard by tasks.registering(GenerateSchemeTask::class) {
+-
+-}
+-*/
+ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+     incremental = false
+ }

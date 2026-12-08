@@ -1,0 +1,24 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/BaseSchemeTest.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/BaseSchemeTest.kt
+index b356300e89d53b471587284f45282c718ac93183..d974818cc29efa9dacee129c8d176355690bc9b0 100644
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/BaseSchemeTest.kt
++++ b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/BaseSchemeTest.kt
+@@ -10,6 +10,7 @@ import com.appmattus.kotlinfixture.decorator.nullability.RandomlyNullStrategy
+ import com.appmattus.kotlinfixture.decorator.nullability.nullabilityStrategy
+ import com.appmattus.kotlinfixture.decorator.recursion.RecursionStrategy
+ import com.appmattus.kotlinfixture.decorator.recursion.recursionStrategy
++import org.junit.Assume.assumeTrue
+ import org.junit.BeforeClass
+ import org.telegram.tgnet.ConnectionsManager
+ import org.telegram.tgnet.InputSerializedData
+@@ -40,6 +41,11 @@ open class BaseSchemeTest {
+         }
+     }
+ 
++    protected fun runCase(case: SchemeCase) {
++        assumeTrue("no tgnet class reads ${case.model.qualifiedName}", case.deserializers.isNotEmpty())
++        case.deserializers.forEach { test_TLdeserialize(case.model, it, case.legacyLayer) }
++    }
++
+     protected fun test_TLdeserialize(
+         clazz: KClass<out TlGen_Object>,
+         deserializer: ((stream: InputSerializedData, constructor: Int, exception: Boolean) -> TLObject),
