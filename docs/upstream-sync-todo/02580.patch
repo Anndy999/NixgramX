@@ -1,0 +1,12 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotPreparedInlineMessage.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotPreparedInlineMessage.kt
+deleted file mode 100644
+index 849bf0dc634e3756d3fdb9d20ce15018e527aa36..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_messages_BotPreparedInlineMessage.kt
++++ /dev/null
+@@ -1,6 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_messages_BotPreparedInlineMessage : TlGen_Object

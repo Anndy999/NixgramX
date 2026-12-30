@@ -1,0 +1,28 @@
+diff --git a/TMessagesProj_AppStandalone/src/main/java/org/telegram/ui/Components/UpdateAppAlertDialog.java b/TMessagesProj_AppStandalone/src/main/java/org/telegram/ui/Components/UpdateAppAlertDialog.java
+index 4902d972e7434413b9f67c0f4c9e5c63b640b8c6..b5fad6cb4716aaadd9f0f19b6a09ef1686f5e5e1 100644
+--- a/TMessagesProj_AppStandalone/src/main/java/org/telegram/ui/Components/UpdateAppAlertDialog.java
++++ b/TMessagesProj_AppStandalone/src/main/java/org/telegram/ui/Components/UpdateAppAlertDialog.java
+@@ -30,12 +30,13 @@ import org.telegram.messenger.MessageObject;
+ import org.telegram.messenger.R;
+ import org.telegram.messenger.SvgHelper;
+ import org.telegram.tgnet.TLRPC;
++import org.telegram.tlgen.*;
+ import org.telegram.ui.ActionBar.BottomSheet;
+ import org.telegram.ui.ActionBar.Theme;
+ 
+ public class UpdateAppAlertDialog extends BottomSheet {
+ 
+-    private TLRPC.TL_help_appUpdate appUpdate;
++    private TLGen_help_AppUpdate_appUpdate appUpdate;
+     private int accountNum;
+     private RadialProgress radialProgress;
+     private FrameLayout radialProgressView;
+@@ -134,7 +135,7 @@ public class UpdateAppAlertDialog extends BottomSheet {
+         }
+     }
+ 
+-    public UpdateAppAlertDialog(Context context, TLRPC.TL_help_appUpdate update, int account) {
++    public UpdateAppAlertDialog(Context context, TLGen_help_AppUpdate_appUpdate update, int account) {
+         super(context, false);
+         appUpdate = update;
+         accountNum = account;

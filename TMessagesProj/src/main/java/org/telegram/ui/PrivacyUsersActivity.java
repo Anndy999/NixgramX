@@ -30,7 +30,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -510,7 +510,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                     long uid = blocked ? getMessagesController().blockePeers.keyAt(index) : uidArray.get(index);
                     userCell.setTag(uid);
                     if (uid > 0) {
-                        TLRPC.User user = getMessagesController().getUser(uid);
+                        TLGen_User user = getMessagesController().getUser(uid);
                         if (user != null) {
                             String number;
                             if (user.bot) {
@@ -525,7 +525,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                             userCell.setData(null, null, null, false);
                         }
                     } else {
-                        TLRPC.Chat chat = getMessagesController().getChat(-uid);
+                        TLGen_Chat chat = getMessagesController().getChat(-uid);
                         if (chat != null) {
                             String subtitle;
                             if (chat.participants_count != 0) {

@@ -1,0 +1,31 @@
+diff --git a/TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java b/TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java
+index df015ae7c355f14f38507584bdd9c3c1d6862ceb..4c95f105053bfae64e09d684a1513e068451823b 100644
+--- a/TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java
++++ b/TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java
+@@ -14,7 +14,7 @@ import androidx.core.app.NotificationManagerCompat;
+ import androidx.core.app.ServiceCompat;
+ 
+ import org.telegram.messenger.web.R;
+-import org.telegram.tgnet.TL_smsjobs;
++import org.telegram.tlgen.*;
+ import org.telegram.ui.LaunchActivity;
+ 
+ public class SMSJobsNotification extends Service {
+@@ -115,7 +115,7 @@ public class SMSJobsNotification extends Service {
+             builder.setContentIntent(pendingIntent);
+         }
+         builder.setContentTitle(LocaleController.getString(R.string.SmsNotificationTitle));
+-        TL_smsjobs.TL_smsjobs_status status = SMSJobController.getInstance(currentAccount).currentStatus;
++        TLGen_smsjobs_Status status = SMSJobController.getInstance(currentAccount).currentStatus;
+         final int sent = status != null ? status.recent_sent : 0;
+         final int all = status != null ? status.recent_sent + status.recent_remains : 100;
+         builder.setContentText(LocaleController.formatString(R.string.SmsNotificationSubtitle, sent, all));
+@@ -132,7 +132,7 @@ public class SMSJobsNotification extends Service {
+     public void update() {
+         if (builder != null) {
+             builder.setContentTitle(LocaleController.getString(R.string.SmsNotificationTitle));
+-            TL_smsjobs.TL_smsjobs_status status = SMSJobController.getInstance(currentAccount).currentStatus;
++            TLGen_smsjobs_Status status = SMSJobController.getInstance(currentAccount).currentStatus;
+             final int sent = status != null ? status.recent_sent : 0;
+             final int all = status != null ? status.recent_sent + status.recent_remains : 100;
+             builder.setContentText(LocaleController.formatString(R.string.SmsNotificationSubtitle, sent, all));

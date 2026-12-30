@@ -1,0 +1,73 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index 83f2f72684b6d0a1094f5d3aeee98c3b707b9450..002416f52aef665ace3a0b25a0486ad6bec9234c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -55,6 +55,7 @@ import org.telegram.messenger.SharedConfig;
+ import org.telegram.messenger.UserConfig;
+ import org.telegram.messenger.UserObject;
+ import org.telegram.tgnet.TLRPC;
++import org.telegram.tlgen.*;
+ import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
+ import org.telegram.ui.ActionBar.BaseFragment;
+ import org.telegram.ui.ActionBar.EdgeToEdgeSupportMode;
+@@ -381,6 +382,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabs[INDEX_CALLS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CALLS, R.string.MainTabsCalls);
+         tabs[INDEX_PROFILE] = GlassTabView.createAvatar(context, resourceProvider, currentAccount, R.string.MainTabsProfile);
+         tabs[INDEX_CHATS].setOnLongClickListener(this::openFoldersSelector);
++        tabs[INDEX_NEWS].setOnLongClickListener(this::openNewsSettings);
+         tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
+         tabs[INDEX_CALLS].setOnLongClickListener(this::openCallsSelector);
+         tabs[INDEX_PROFILE].setOnLongClickListener(this::openAccountSelector);
+@@ -500,6 +502,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return true;
+     }
+ 
++    /** [NEWS-SETTINGS] A long press on News opens its settings, through the feed when it is open (it follows a change). */
++    private boolean openNewsSettings(View anchor) {
++        if (getContext() == null || getParentActivity() == null || !newsTabShown) return false;
++        for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
++            final BaseFragment fragment = fragmentsArr.valueAt(a).fragment;
++            if (fragment instanceof NewsActivity) {
++                ((NewsActivity) fragment).openNewsSettings();
++                return true;
++            }
++        }
++        presentFragment(new NewsSettingsActivity(null));
++        return true;
++    }
++
+     public boolean openCallsSelector(View anchor) {
+         if (getContext() == null || getParentActivity() == null) return false;
+         final ItemOptions o = ItemOptions.makeOptions(this, anchor);
+@@ -581,11 +597,11 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+     private boolean hasUnmutedUnreadDialogs(MessagesController.DialogFilter folder) {
+         final MessagesController messagesController = getMessagesController();
+-        final ArrayList<TLRPC.Dialog> dialogs = folder.isDefault()
++        final ArrayList<TLGen_Dialog> dialogs = folder.isDefault()
+                 ? messagesController.getDialogs(0)
+                 : messagesController.getAllDialogs();
+         for (int i = 0; i < dialogs.size(); i++) {
+-            final TLRPC.Dialog dialog = dialogs.get(i);
++            final TLGen_Dialog dialog = dialogs.get(i);
+             if (!folder.isDefault()) {
+                 long dialogId = dialog.id;
+                 if (DialogObject.isEncryptedDialog(dialogId)) {
+@@ -742,7 +758,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         btn.setOrientation(LinearLayout.HORIZONTAL);
+         ThemeBind.selectorBackground(btn, Theme.createRadSelectorDrawable(getThemedColor(Theme.key_listSelector), 0, 0), null, ThemeBind.of(Theme.key_listSelector), getResourceProvider());
+ 
+-        final TLRPC.User user = UserConfig.getInstance(account).getCurrentUser();
++        final TLGen_User user = UserConfig.getInstance(account).getCurrentUser();
+ 
+         final AvatarDrawable avatarDrawable = new AvatarDrawable();
+         avatarDrawable.setInfo(user);
+@@ -1310,7 +1326,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+     private boolean accountSwitchHintShown;
+ 
+     private void showAccountChangeHint() {
+-        if (accountSwitchHintShown) return;
++        if (accountSwitchHintShown || UserConfig.getActivatedAccountsCount() < 2) return;
+ 
+         if (accountSwitchHint == null && HintsController.Hint.AccountSwitchHint.show()) {
+             AndroidUtilities.runOnUIThread(() -> {

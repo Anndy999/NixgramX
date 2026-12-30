@@ -1,0 +1,73 @@
+diff --git a/Tools/tlgen-textmate/language-configuration.json b/Tools/tlgen-textmate/language-configuration.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..993a171286ebc30b1bd05f980a631c470d52ce28
+--- /dev/null
++++ b/Tools/tlgen-textmate/language-configuration.json
+@@ -0,0 +1,67 @@
++{
++  "comments": {
++    "lineComment": "#"
++  },
++  "brackets": [
++    [
++      "{",
++      "}"
++    ],
++    [
++      "(",
++      ")"
++    ],
++    [
++      "<",
++      ">"
++    ],
++    [
++      "[",
++      "]"
++    ]
++  ],
++  "autoClosingPairs": [
++    {
++      "open": "{",
++      "close": "}"
++    },
++    {
++      "open": "(",
++      "close": ")"
++    },
++    {
++      "open": "[",
++      "close": "]"
++    },
++    {
++      "open": "\"",
++      "close": "\"",
++      "notIn": [
++        "string",
++        "comment"
++      ]
++    }
++  ],
++  "surroundingPairs": [
++    [
++      "{",
++      "}"
++    ],
++    [
++      "(",
++      ")"
++    ],
++    [
++      "[",
++      "]"
++    ],
++    [
++      "\"",
++      "\""
++    ]
++  ],
++  "indentationRules": {
++    "increaseIndentPattern": "\\{\\s*$",
++    "decreaseIndentPattern": "^\\s*\\}"
++  }
++}

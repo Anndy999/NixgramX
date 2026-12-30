@@ -1,0 +1,31 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBotIconColor.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBotIconColor.kt
+deleted file mode 100644
+index 98aae9b16b48e25545955bc2eb2d1a5f7cdfa743..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_AttachMenuBotIconColor.kt
++++ /dev/null
+@@ -1,25 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.Int
+-import kotlin.String
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_AttachMenuBotIconColor : TlGen_Object {
+-  public data class TL_attachMenuBotIconColor(
+-    public val name: String,
+-    public val color: Int,
+-  ) : TlGen_AttachMenuBotIconColor() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeString(name)
+-      stream.writeInt32(color)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0x4576F3F0U
+-    }
+-  }
+-}

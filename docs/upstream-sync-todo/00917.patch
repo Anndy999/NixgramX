@@ -1,0 +1,14 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index b5f91ded8cfc62285e43d8b458ad734e9b9dc69f..635c9824297ec9d07985c75fbad90bbc2d845f9f 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -449,7 +449,8 @@
+ 
+         <receiver
+             android:name=".SmsReceiver"
+-            android:exported="true">
++            android:exported="true"
++            android:permission="com.google.android.gms.auth.api.phone.permission.SEND">
+             <intent-filter>
+                 <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED"/>
+             </intent-filter>

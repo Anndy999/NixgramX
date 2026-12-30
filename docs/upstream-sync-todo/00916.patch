@@ -1,0 +1,13 @@
+diff --git a/TMessagesProj/proguard-rules.pro b/TMessagesProj/proguard-rules.pro
+index b2964458d6ab04d4e509e0161070e935b86ad9a3..e8cdf6a8e4dc95659e46ecf2babbdc2274a17b15 100644
+--- a/TMessagesProj/proguard-rules.pro
++++ b/TMessagesProj/proguard-rules.pro
+@@ -88,6 +88,8 @@
+ -keep class io.nano.tex.** {*;}
+ 
+ -keep class org.telegram.tgnet.** { *; }
++# Generated classes of all TL methods: the MTProto log writes the fields by their names, the method itself by getName()
++-keepclassmembers,allowshrinking class org.telegram.tlgen.** { !static <fields>; }
+ 
+ # JLatexMath: macro/atom classes are loaded reflectively by Class.forName
+ -keep class org.scilab.forge.jlatexmath.** { *; }

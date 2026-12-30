@@ -1,0 +1,28 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftUpgradeAttributes.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftUpgradeAttributes.kt
+deleted file mode 100644
+index bfd70feccd56f883c05b7ab57783948be4277a00..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_StarGiftUpgradeAttributes.kt
++++ /dev/null
+@@ -1,22 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.UInt
+-import kotlin.collections.List
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_payments_StarGiftUpgradeAttributes : TlGen_Object {
+-  public data class TL_payments_starGiftUpgradeAttributes(
+-    public val attributes: List<TlGen_StarGiftAttribute>,
+-  ) : TlGen_payments_StarGiftUpgradeAttributes() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      TlGen_Vector.serialize(stream, attributes)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0x46C6E36FU
+-    }
+-  }
+-}

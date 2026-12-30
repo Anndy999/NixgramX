@@ -1,0 +1,31 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_PreviewInfo.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_PreviewInfo.kt
+deleted file mode 100644
+index c48990248d871a2b9923ec2d367eb58bdb13b9d3..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_bots_PreviewInfo.kt
++++ /dev/null
+@@ -1,25 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.String
+-import kotlin.UInt
+-import kotlin.collections.List
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_bots_PreviewInfo : TlGen_Object {
+-  public data class TL_bots_previewInfo(
+-    public val media: List<TlGen_BotPreviewMedia>,
+-    public val lang_codes: List<String>,
+-  ) : TlGen_bots_PreviewInfo() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      TlGen_Vector.serialize(stream, media)
+-      TlGen_Vector.serializeString(stream, lang_codes)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0x0CA71D64U
+-    }
+-  }
+-}

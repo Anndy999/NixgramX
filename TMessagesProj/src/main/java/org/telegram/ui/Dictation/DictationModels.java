@@ -1,5 +1,6 @@
 // [DICTATION] The on-device speech models' files, from the server (messages.getTranscriptionModels, layer 234): one
-// Document per tinyasr line (by its languages: these make DictationAsr's models and languages), tinylid ("tinylid") and the Silero VAD ("silero-vad"), each gzipped.
+// Document per tinyasr line (by its languages: these make DictationAsr's models and languages), tinylid ("tinylid"), the Silero VAD ("silero-vad")
+// and tinypar ("tinypar", tinyasr 8: the paragraphs of long transcriptions), each gzipped.
 // The list is asked for the speech library's version (tinyasr_version) once a day, after an app update, and from the speech settings,
 // and kept (with each entry's Document) for offline use. A Document downloads through FileLoader into the cache, is
 // unzipped into its place and the cache copy dropped; the Document's id is remembered with the file. A newer Document for
@@ -11,13 +12,13 @@ import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.FileLoader;
+import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserConfig;
@@ -25,6 +26,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tlgen.*;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -40,9 +42,9 @@ import java.util.zip.GZIPInputStream;
 
 final class DictationModels {
 
-    private static final String TAG = "Dictation";
     static final String LID = "tinylid";
     static final String VAD = "silero-vad";
+    static final String PAR = "tinypar";
     private static final long CHECK_PERIOD = 24 * 60 * 60 * 1000L;
     private static final long EMPTY_CHECK_PERIOD = 60 * 60 * 1000L; // none for this app yet: they may come any time
     private static final long MIN_FETCH_PERIOD = 60 * 1000L; // the method's flood limit: 20 a minute
@@ -56,7 +58,7 @@ final class DictationModels {
         void on(long read, long total);
     }
 
-    private static ArrayList<TLRPC.TL_transcriptionModel> list; // null: never fetched
+    private static ArrayList<TLGen_TranscriptionModel> list; // null: never fetched
     private static long lastFetch;
     private static CountDownLatch fetching;
 
@@ -74,29 +76,29 @@ final class DictationModels {
 
     // ---------------------------------------------------------------- the list
 
-    private static synchronized ArrayList<TLRPC.TL_transcriptionModel> cached() {
+    private static synchronized ArrayList<TLGen_TranscriptionModel> cached() {
         if (list == null) {
             final String s = prefs().getString(PREFS_LIST, null);
             if (s == null) return null;
             try {
                 final SerializedData data = new SerializedData(Base64.decode(s, Base64.DEFAULT));
                 final int n = data.readInt32(true);
-                final ArrayList<TLRPC.TL_transcriptionModel> l = new ArrayList<>(n);
-                for (int i = 0; i < n; i++) l.add(TLRPC.TL_transcriptionModel.TLdeserialize(data, data.readInt32(true), true));
+                final ArrayList<TLGen_TranscriptionModel> l = new ArrayList<>(n);
+                for (int i = 0; i < n; i++) l.add(TLGen_TranscriptionModel.TLdeserialize(data, data.readInt32(true), true));
                 data.cleanup();
                 list = l;
             } catch (Throwable e) {
-                Log.d(TAG, "speech models: cached list unreadable: " + e);
+                FileLog.e("Dictation: speech models: cached list unreadable", e);
                 prefs().edit().remove(PREFS_LIST).apply();
             }
         }
         return list;
     }
 
-    private static void store(ArrayList<TLRPC.TL_transcriptionModel> l) {
+    private static void store(ArrayList<TLGen_TranscriptionModel> l) {
         final SerializedData data = new SerializedData();
         data.writeInt32(l.size());
-        for (TLRPC.TL_transcriptionModel m : l) m.serializeToStream(data);
+        for (TLGen_TranscriptionModel m : l) m.serializeToStream(data);
         prefs().edit()
             .putString(PREFS_LIST, Base64.encodeToString(data.toByteArray(), Base64.NO_WRAP))
             .putLong(PREFS_CHECKED, System.currentTimeMillis())
@@ -118,22 +120,27 @@ final class DictationModels {
             lastDueCheck = now;
             if (due()) fetch();
         }
-        final ArrayList<TLRPC.TL_transcriptionModel> l = cached();
+        final ArrayList<TLGen_TranscriptionModel> l = cached();
         if (l == null) return false;
-        for (TLRPC.TL_transcriptionModel m : l) {
-            if (!m.languages.isEmpty() && !m.languages.contains(LID) && !m.languages.contains(VAD)) return true;
+        for (TLGen_TranscriptionModel m : l) {
+            if (isModel(m)) return true;
         }
         return false;
     }
 
+    /** A tinyasr line's entry (not tinylid's, the VAD's or tinypar's). */
+    static boolean isModel(TLGen_TranscriptionModel m) {
+        return !m.languages.isEmpty() && !m.languages.contains(LID) && !m.languages.contains(VAD) && !m.languages.contains(PAR);
+    }
+
     /** The list known so far (null: never fetched). */
-    static ArrayList<TLRPC.TL_transcriptionModel> cachedList() {
+    static ArrayList<TLGen_TranscriptionModel> cachedList() {
         return cached();
     }
 
     /** The list's last fetch is a day old (an empty one: an hour, or not this launch), from an older app, or there's none. */
     private static boolean due() {
-        final ArrayList<TLRPC.TL_transcriptionModel> l = cached();
+        final ArrayList<TLGen_TranscriptionModel> l = cached();
         final long age = System.currentTimeMillis() - prefs().getLong(PREFS_CHECKED, 0);
         return l == null
             || age > (l.isEmpty() ? EMPTY_CHECK_PERIOD : CHECK_PERIOD)
@@ -148,7 +155,7 @@ final class DictationModels {
     }
 
     /** On a background thread: the list, fetched first if it's {@link #due} (waiting for it a while). */
-    static ArrayList<TLRPC.TL_transcriptionModel> list() {
+    static ArrayList<TLGen_TranscriptionModel> list() {
         if (due()) {
             final CountDownLatch l = fetch();
             if (l != null) await(l);
@@ -158,7 +165,7 @@ final class DictationModels {
 
     /** On a background thread: the list asked for again now (not more than once a minute: then the one known so far),
      *  whatever its age — tinylid's own update check. */
-    static ArrayList<TLRPC.TL_transcriptionModel> fresh() {
+    static ArrayList<TLGen_TranscriptionModel> fresh() {
         final CountDownLatch l = fetch();
         if (l != null) await(l);
         return cached();
@@ -179,25 +186,25 @@ final class DictationModels {
         if (!UserConfig.isValidAccount(account)) return null;
         lastFetch = now;
         final CountDownLatch latch = fetching = new CountDownLatch(1);
-        final TLRPC.TL_messages_getTranscriptionModels req = new TLRPC.TL_messages_getTranscriptionModels();
+        final TLMethod_messages_getTranscriptionModels req = new TLMethod_messages_getTranscriptionModels();
         req.version = DictationAsr.version(); // the server gives no model newer than the library compiled in
         ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> {
             if (res instanceof Vector) {
-                final ArrayList<TLRPC.TL_transcriptionModel> l = new ArrayList<>();
+                final ArrayList<TLGen_TranscriptionModel> l = new ArrayList<>();
                 for (Object o : ((Vector<?>) res).objects) {
-                    if (o instanceof TLRPC.TL_transcriptionModel && ((TLRPC.TL_transcriptionModel) o).document instanceof TLRPC.TL_document) {
-                        l.add((TLRPC.TL_transcriptionModel) o);
+                    if (o instanceof TLGen_TranscriptionModel && ((TLGen_TranscriptionModel) o).document instanceof TLRPC.TL_document) {
+                        l.add((TLGen_TranscriptionModel) o);
                     }
                 }
                 synchronized (DictationModels.class) {
                     list = l;
                     store(l);
                 }
-                Log.d(TAG, "speech models: " + l.size() + " from the server");
+                FileLog.d("Dictation: speech models: " + l.size() + " from the server");
                 DictationAsr.rebuildModels();
                 DictationAsr.notifyChanged();
             } else {
-                Log.d(TAG, "speech models: list failed: " + (err != null ? err.text : null));
+                FileLog.d("Dictation: speech models: list failed: " + (err != null ? err.text : null));
             }
             synchronized (DictationModels.class) {
                 fetching = null;
@@ -207,12 +214,12 @@ final class DictationModels {
         return latch;
     }
 
-    /** The list's entry with exactly {@code langs} (a tinyasr line's, or {@link #LID} / {@link #VAD}); null: none. */
-    static TLRPC.TL_transcriptionModel find(ArrayList<TLRPC.TL_transcriptionModel> l, String... langs) {
+    /** The list's entry with exactly {@code langs} (a tinyasr line's, or {@link #LID} / {@link #VAD} / {@link #PAR}); null: none. */
+    static TLGen_TranscriptionModel find(ArrayList<TLGen_TranscriptionModel> l, String... langs) {
         if (l == null) return null;
         final String[] want = langs.clone();
         Arrays.sort(want);
-        for (TLRPC.TL_transcriptionModel m : l) {
+        for (TLGen_TranscriptionModel m : l) {
             final String[] have = m.languages.toArray(new String[0]);
             Arrays.sort(have);
             if (Arrays.equals(want, have)) return m;
@@ -222,7 +229,7 @@ final class DictationModels {
 
     /** The (gzipped) size of the entry with {@code langs} in the list known so far, or 0. */
     static long size(String... langs) {
-        final TLRPC.TL_transcriptionModel m = find(cached(), langs);
+        final TLGen_TranscriptionModel m = find(cached(), langs);
         return m != null ? m.document.size : 0;
     }
 
@@ -258,11 +265,11 @@ final class DictationModels {
 
     /** {@code f} is there but from another Document than {@code m}'s: an update the background download skips off Wi-Fi /
      *  auto-download (the speech settings offer it). */
-    static boolean hasUpdate(TLRPC.TL_transcriptionModel m, File f) {
+    static boolean hasUpdate(TLGen_TranscriptionModel m, File f) {
         return m != null && f.exists() && prefs().getLong(PREFS_DOC + f.getName(), 0) != m.document.id;
     }
 
-    static int download(TLRPC.TL_transcriptionModel m, File f, Progress progress) {
+    static int download(TLGen_TranscriptionModel m, File f, Progress progress) {
         return download(m, f, false, progress);
     }
 
@@ -271,14 +278,14 @@ final class DictationModels {
      * it's from another Document (see {@link #canUpdate}; {@code update}: asked for from the settings, on any network).
      * @return 1 downloaded, 0 there already, -1 failed.
      */
-    static int download(TLRPC.TL_transcriptionModel m, File f, boolean update, Progress progress) {
+    static int download(TLGen_TranscriptionModel m, File f, boolean update, Progress progress) {
         if (m == null) return f.exists() ? 0 : -1;
         final TLRPC.Document doc = m.document;
         final String key = PREFS_DOC + f.getName();
         if (f.exists()) {
             if (prefs().getLong(key, 0) == doc.id) return 0;
             if (!update && !canUpdate()) {
-                Log.d(TAG, "speech models: " + f.getName() + " has an update, not on Wi-Fi / auto-download");
+                FileLog.d("Dictation: speech models: " + f.getName() + " has an update, not on Wi-Fi / auto-download");
                 return 0;
             }
         }
@@ -298,15 +305,15 @@ final class DictationModels {
                 while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             }
             if (!tmp.renameTo(f)) {
-                Log.d(TAG, "speech models: couldn't store " + f.getName());
+                FileLog.d("Dictation: speech models: couldn't store " + f.getName());
                 return -1;
             }
             prefs().edit().putLong(key, doc.id).apply();
-            Log.d(TAG, "speech models: " + f.getName() + " (" + TextUtils.join(",", m.languages) + " v" + m.version + "), "
+            FileLog.d("Dictation: speech models: " + f.getName() + " (" + TextUtils.join(",", m.languages) + " v" + m.version + "), "
                 + gz.length() + " → " + f.length() + " bytes in " + (SystemClock.elapsedRealtime() - t0) + " ms");
             return 1;
         } catch (Throwable e) {
-            Log.d(TAG, "speech models: " + f.getName() + " unzip failed: " + e);
+            FileLog.e("Dictation: speech models: " + f.getName() + " unzip failed", e);
             return -1;
         } finally {
             tmp.delete();
@@ -336,7 +343,7 @@ final class DictationModels {
                 if (id == NotificationCenter.fileLoaded) {
                     result[0] = args.length > 1 && args[1] instanceof File ? (File) args[1] : path;
                 } else if (id == NotificationCenter.fileLoadFailed) {
-                    Log.d(TAG, "speech models: " + name + " download failed (" + (args.length > 1 ? args[1] : "") + ")");
+                    FileLog.d("Dictation: speech models: " + name + " download failed (" + (args.length > 1 ? args[1] : "") + ")");
                     // a stale file reference among other things: the list is asked for again next time
                     prefs().edit().remove(PREFS_CHECKED).apply();
                 } else {
@@ -355,7 +362,7 @@ final class DictationModels {
             // no word from FileLoader for this long: given up on (the next recording tries again)
             while (!done.await(10, TimeUnit.SECONDS)) {
                 if (SystemClock.elapsedRealtime() - lastEvent[0] > STALL_MS) {
-                    Log.d(TAG, "speech models: " + name + " download stalled");
+                    FileLog.d("Dictation: speech models: " + name + " download stalled");
                     break;
                 }
             }

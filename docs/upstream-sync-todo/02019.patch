@@ -1,0 +1,11 @@
+diff --git a/TMessagesProj_AppStandalone/build.gradle b/TMessagesProj_AppStandalone/build.gradle
+index 1d54701d9a3b17b34d9899c77649331639905b51..8f7045bf1a23c42b9ea66df8076651d49a7bc290 100644
+--- a/TMessagesProj_AppStandalone/build.gradle
++++ b/TMessagesProj_AppStandalone/build.gradle
+@@ -1,5 +1,6 @@
+ apply plugin: 'com.android.application'
+ apply plugin: 'org.telegram.build-app-plugin'
++apply plugin: 'org.telegram.tl-methods'
+ 
+ repositories {
+     mavenCentral()
