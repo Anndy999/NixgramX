@@ -1,0 +1,49 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatTheme.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatTheme.kt
+deleted file mode 100644
+index 6256ba4f8adbbe8e3725ba5f78cbaa6f1fa8e9c0..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputChatTheme.kt
++++ /dev/null
+@@ -1,43 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.String
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_InputChatTheme : TlGen_Object {
+-  public data object TL_inputChatThemeEmpty : TlGen_InputChatTheme() {
+-    public const val MAGIC: UInt = 0x83268483U
+-
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-    }
+-  }
+-
+-  public data class TL_inputChatTheme(
+-    public val emoticon: String,
+-  ) : TlGen_InputChatTheme() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeString(emoticon)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0xC93DE95CU
+-    }
+-  }
+-
+-  public data class TL_inputChatThemeUniqueGift(
+-    public val slug: String,
+-  ) : TlGen_InputChatTheme() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeString(slug)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0x87E5DFE4U
+-    }
+-  }
+-}

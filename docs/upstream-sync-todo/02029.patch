@@ -1,0 +1,11 @@
+diff --git a/TMessagesProj_AppTests/build.gradle b/TMessagesProj_AppTests/build.gradle
+index b135986dd06ff67b5c4669b2fdb3fcd510c49243..748e34913ab2134ff8cd0145a81f45b3d2f68650 100644
+--- a/TMessagesProj_AppTests/build.gradle
++++ b/TMessagesProj_AppTests/build.gradle
+@@ -1,5 +1,5 @@
+ apply plugin: 'com.android.application'
+-apply plugin: 'test-generator'
++apply plugin: 'org.telegram.scheme-tests'
+ apply plugin: 'org.telegram.build-app-plugin'
+ 
+ repositories {

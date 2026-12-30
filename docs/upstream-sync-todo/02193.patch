@@ -1,0 +1,12 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputClientProxy.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputClientProxy.kt
+deleted file mode 100644
+index f53b517829dc032ad91020a89c4f8ae5c73d8f9d..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputClientProxy.kt
++++ /dev/null
+@@ -1,6 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_InputClientProxy : TlGen_Object

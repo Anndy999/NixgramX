@@ -1,0 +1,28 @@
+diff --git a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ExportedInvoice.kt b/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ExportedInvoice.kt
+deleted file mode 100644
+index 908a82831372cbf4fe610b87d6109394a919a3d8..0000000000000000000000000000000000000000
+--- a/TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_payments_ExportedInvoice.kt
++++ /dev/null
+@@ -1,22 +0,0 @@
+-package org.telegram.tgnet.model.generated
+-
+-import kotlin.String
+-import kotlin.UInt
+-import org.telegram.tgnet.OutputSerializedData
+-import org.telegram.tgnet.model.TlGen_Object
+-import org.telegram.tgnet.model.TlGen_Vector
+-
+-public sealed class TlGen_payments_ExportedInvoice : TlGen_Object {
+-  public data class TL_payments_exportedInvoice(
+-    public val url: String,
+-  ) : TlGen_payments_ExportedInvoice() {
+-    public override fun serializeToStream(stream: OutputSerializedData) {
+-      stream.writeInt32(MAGIC.toInt())
+-      stream.writeString(url)
+-    }
+-
+-    public companion object {
+-      public const val MAGIC: UInt = 0xAED0CBD9U
+-    }
+-  }
+-}

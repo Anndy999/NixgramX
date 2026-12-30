@@ -955,6 +955,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
+name = "libprisma"
+version = "0.1.0"
+dependencies = [
+ "regress",
+]
+
+[[package]]
 name = "linux-raw-sys"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1290,6 +1297,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "regress"
+version = "0.12.0"
+source = "git+https://github.com/UnigramDev/regress?rev=7c02c03a8a8c2fbddb74c167f15c3875247ebb69#7c02c03a8a8c2fbddb74c167f15c3875247ebb69"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
 name = "rustc-hash"
 version = "2.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1619,10 +1634,11 @@ name = "tgrust"
 version = "0.1.0"
 dependencies = [
  "gram-wallet",
+ "libprisma",
  "mtproto-ffi",
  "tinyasr",
- "tinylid",
  "tlottie",
+ "twidget_client",
 ]
 
 [[package]]
@@ -1650,10 +1666,6 @@ name = "tinyasr"
 version = "0.1.0"
 
 [[package]]
-name = "tinylid"
-version = "0.1.0"
-
-[[package]]
 name = "tinystr"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1665,7 +1677,7 @@ dependencies = [
 
 [[package]]
 name = "tlottie"
-version = "0.1.0"
+version = "1.0.7"
 
 [[package]]
 name = "toml"
@@ -1826,6 +1838,30 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "twidget_client"
+version = "0.1.0"
+dependencies = [
+ "twidget_filters",
+ "twidget_gesture",
+ "twidget_wire",
+]
+
+[[package]]
+name = "twidget_filters"
+version = "0.1.0"
+dependencies = [
+ "twidget_wire",
+]
+
+[[package]]
+name = "twidget_gesture"
+version = "0.1.0"
+
+[[package]]
+name = "twidget_wire"
+version = "0.1.0"
 
 [[package]]
 name = "typenum"

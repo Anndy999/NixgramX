@@ -1,0 +1,102 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
+index 2507ae35d737ae7797998be3fd2aa15c9d2dc5d1..7519154fdf6408a9acd96171584b03ce7075a62d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
+@@ -51,7 +51,7 @@ import org.telegram.messenger.MessagesStorage;
+ import org.telegram.messenger.UserConfig;
+ import org.telegram.messenger.Utilities;
+ import org.telegram.tgnet.ConnectionsManager;
+-import org.telegram.tgnet.TLRPC;
++import org.telegram.tlgen.*;
+ import org.telegram.ui.ActionBar.Theme;
+ import org.telegram.ui.ActionBar.ThemeBind;
+ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
+@@ -1984,6 +1984,9 @@ public class ViewPagerFixed extends FrameLayout {
+ 
+         public void finishAddingTabs() {
+             adapter.notifyDataSetChanged();
++            if (wrapContent) {
++                requestLayout();
++            }
+         }
+ 
+         public int getCurrentTabId() {
+@@ -2107,10 +2110,27 @@ public class ViewPagerFixed extends FrameLayout {
+             return result;
+         }
+ 
++        private boolean wrapContent;
++
++        /** Measures to the tabs' own width (capped by the parent) instead of stretching them to fill it. */
++        public void setWrapContent(boolean wrapContent) {
++            if (this.wrapContent == wrapContent) return;
++            this.wrapContent = wrapContent;
++            requestLayout();
++        }
++
+         @Override
+         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
++            final int sides = getPaddingLeft() + getPaddingRight();
++            if (wrapContent) {
++                final int contentWidth = tabs.isEmpty() ? 0 : allTabsWidth + dp(7) + dp(7) + sides;
++                final int width = MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED
++                    ? contentWidth
++                    : Math.min(contentWidth, MeasureSpec.getSize(widthMeasureSpec));
++                widthMeasureSpec = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
++            }
+             if (!tabs.isEmpty()) {
+-                int width = MeasureSpec.getSize(widthMeasureSpec) - dp(7) - dp(7);
++                int width = MeasureSpec.getSize(widthMeasureSpec) - sides - dp(7) - dp(7);
+                 int prevWidth = additionalTabWidth;
+                 if (tabs.size() == 1 || selectorType == 9 || selectorType == 10) {
+                     additionalTabWidth = 0;
+@@ -2290,7 +2310,7 @@ public class ViewPagerFixed extends FrameLayout {
+             invalidate();
+             if (!isEditing && orderChanged) {
+                 MessagesStorage.getInstance(UserConfig.selectedAccount).saveDialogFiltersOrder();
+-                TLRPC.TL_messages_updateDialogFiltersOrder req = new TLRPC.TL_messages_updateDialogFiltersOrder();
++                TLMethod_messages_updateDialogFiltersOrder req = new TLMethod_messages_updateDialogFiltersOrder();
+                 ArrayList<MessagesController.DialogFilter> filters = MessagesController.getInstance(UserConfig.selectedAccount).dialogFilters;
+                 for (int a = 0, N = filters.size(); a < N; a++) {
+                     MessagesController.DialogFilter filter = filters.get(a);
+@@ -2393,40 +2413,6 @@ public class ViewPagerFixed extends FrameLayout {
+         return null;
+     }
+ 
+-    public void drawForBlur(Canvas blurCanvas) {
+-        for (int i = 0 ; i < viewPages.length; i++) {
+-            if (viewPages[i] != null && viewPages[i].getVisibility() == View.VISIBLE) {
+-                RecyclerListView recyclerListView = findRecyclerView(viewPages[i]);
+-                if (recyclerListView != null) {
+-                    for (int j = 0; j < recyclerListView.getChildCount(); j++) {
+-                        View child = recyclerListView.getChildAt(j);
+-                        if (child.getY() < dp(203) + dp(100)) {
+-                            int restore = blurCanvas.save();
+-                            blurCanvas.translate(viewPages[i].getX(), getY() + viewPages[i].getY() + recyclerListView.getY() + child.getY());
+-                            child.draw(blurCanvas);
+-                            blurCanvas.restoreToCount(restore);
+-                        }
+-                    }
+-                }
+-            }
+-        }
+-    }
+-
+-    private RecyclerListView findRecyclerView(View view) {
+-        if (view instanceof ViewGroup) {
+-            ViewGroup viewGroup = (ViewGroup) view;
+-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+-                View child = viewGroup.getChildAt(i);
+-                if (child instanceof RecyclerListView) {
+-                    return (RecyclerListView) child;
+-                } else if (child instanceof ViewGroup) {
+-                    findRecyclerView(child);
+-                }
+-            }
+-        }
+-        return null;
+-    }
+-
+ 
+     public void setAllowDisallowInterceptTouch(boolean allowDisallowInterceptTouch) {
+         this.allowDisallowInterceptTouch = allowDisallowInterceptTouch;

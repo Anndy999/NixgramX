@@ -1,0 +1,10 @@
+diff --git a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaPrimitiveType.kt b/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaPrimitiveType.kt
+deleted file mode 100644
+index 687a8abccea649310d6e5fbb1f4f80387391eea5..0000000000000000000000000000000000000000
+--- a/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaPrimitiveType.kt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-package org.telegram.tlrpc.schema
+-
+-enum class TlSchemaPrimitiveType { INT, LONG, DOUBLE, STRING, BYTES, INT256 }
+\ No newline at end of file

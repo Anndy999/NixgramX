@@ -5,6 +5,7 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -173,10 +174,10 @@ public class DatabaseMigrationHelper {
                 long chatId = cursor.intValue(0);
                 NativeByteBuffer data = cursor.byteBufferValue(1);
                 if (data != null) {
-                    TLRPC.ChatParticipants participants = TLRPC.ChatParticipants.TLdeserialize(data, data.readInt32(false), false);
+                    TLGen_ChatParticipants participants = TLGen_ChatParticipants.TLdeserialize(data, data.readInt32(false), false);
                     data.reuse();
                     if (participants != null) {
-                        TLRPC.TL_chatFull chatFull = new TLRPC.TL_chatFull();
+                        TLGen_ChatFull_chatFull chatFull = new TLGen_ChatFull_chatFull();
                         chatFull.id = chatId;
                         chatFull.chat_photo = new TLRPC.TL_photoEmpty();
                         chatFull.notify_settings = new TLRPC.TL_peerNotifySettingsEmpty_layer77();
@@ -1734,6 +1735,29 @@ public class DatabaseMigrationHelper {
             executeTimed(database, "CREATE INDEX IF NOT EXISTS stickersets2_short_name ON stickersets2(short_name);");
             database.executeFast("PRAGMA user_version = 184").stepThis().dispose();
             version = 184;
+        }
+        if (version == 184) {
+            database.executeFast("CREATE TABLE IF NOT EXISTS news_feed_messages(feed_type INTEGER, pos INTEGER, uid INTEGER, mid INTEGER, date INTEGER, data BLOB, PRIMARY KEY(feed_type, pos));").stepThis().dispose();
+            database.executeFast("CREATE TABLE IF NOT EXISTS news_feed_state(feed_type INTEGER PRIMARY KEY, offset_pos BLOB, read_pos BLOB, updated_at INTEGER);").stepThis().dispose();
+            database.executeFast("PRAGMA user_version = 185").stepThis().dispose();
+            version = 185;
+        }
+        if (version == 185) {
+            executeTimed(database, "CREATE TABLE IF NOT EXISTS dialog_filter_cache(filter_id INTEGER, did INTEGER, date INTEGER, PRIMARY KEY(filter_id, did));");
+            executeTimed(database, "CREATE INDEX IF NOT EXISTS dialog_filter_cache_idx ON dialog_filter_cache(filter_id, date DESC);");
+            executeTimed(database, "CREATE INDEX IF NOT EXISTS folder_users_date_idx_dialogs ON dialogs(folder_id, date DESC) WHERE did > 0;");
+            database.executeFast("PRAGMA user_version = 186").stepThis().dispose();
+            version = 186;
+        }
+        if (version == 186) {
+            MessagesStorage.createVideoCaptions(database);
+            database.executeFast("PRAGMA user_version = 187").stepThis().dispose();
+            version = 187;
+        }
+        if (version == 187) {
+            database.executeFast("CREATE TABLE IF NOT EXISTS star_gift_attributes(id INTEGER PRIMARY KEY, data BLOB, hash INTEGER);").stepThis().dispose();
+            database.executeFast("PRAGMA user_version = 188").stepThis().dispose();
+            version = 188;
         }
 
         return version;

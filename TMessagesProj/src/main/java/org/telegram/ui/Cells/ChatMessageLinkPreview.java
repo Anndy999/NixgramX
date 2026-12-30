@@ -43,8 +43,8 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
@@ -54,10 +54,9 @@ import org.telegram.ui.Components.LinkPath;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.LoadingDrawable;
 import org.telegram.ui.Components.MediaActionDrawable;
-import org.telegram.ui.Components.MotionBackgroundDrawable;
+import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 import org.telegram.ui.Components.ReplyMessageLine;
 import org.telegram.ui.Components.URLSpanBotCommand;
-import org.telegram.ui.Components.spoilers.SpoilerEffect;
 import org.telegram.ui.Stories.recorder.DominantColors;
 
 import tw.nekomimi.nekogram.helpers.MessageHelper;
@@ -268,7 +267,7 @@ class ChatMessageLinkPreview {
             canvas.save();
             float x = (Math.abs(cell.siteNameLeft) > 1 ? width - dp(cell.hasInvoicePreview ? 0 : 20) - cell.siteNameWidth - cell.siteNameLeft : 0) + (cell.hasInvoicePreview ? 0 : dp(10));
             canvas.translate(linkX + x, linkPreviewY - dp(1));
-            SpoilerEffect.layoutDrawMaybe(cell.siteNameLayout, canvas);
+            cell.siteNameLayout.draw(canvas);
             canvas.restore();
 
             if (cell.titleLabelLayout != null) {
@@ -480,7 +479,7 @@ class ChatMessageLinkPreview {
             TextPaint paint = cell.titleLayout.getPaint();
             int wasAlpha = paint.getAlpha();
             paint.setAlpha((int) (wasAlpha * alpha));
-            SpoilerEffect.layoutDrawMaybe(cell.titleLayout, canvas);
+            cell.titleLayout.draw(canvas);
             paint.setAlpha(wasAlpha);
             canvas.restore();
             linkPreviewY += cell.titleLayout.getLineBottom(cell.titleLayout.getLineCount() - 1);
@@ -498,7 +497,7 @@ class ChatMessageLinkPreview {
             TextPaint paint = authorLayout.getPaint();
             int wasAlpha = paint.getAlpha();
             paint.setAlpha((int) (wasAlpha * alpha));
-            SpoilerEffect.layoutDrawMaybe(authorLayout, canvas);
+            authorLayout.draw(canvas);
             paint.setAlpha(wasAlpha);
             canvas.restore();
             linkPreviewY += authorLayout.getLineBottom(authorLayout.getLineCount() - 1);
@@ -529,7 +528,7 @@ class ChatMessageLinkPreview {
             }
             int wasAlpha = paint.getAlpha();
             paint.setAlpha((int) (wasAlpha * alpha));
-            SpoilerEffect.layoutDrawMaybe(cell.descriptionLayout, canvas);
+            cell.descriptionLayout.draw(canvas);
             paint.setAlpha(wasAlpha);
             AnimatedEmojiSpan.drawAnimatedEmojis(canvas, cell.descriptionLayout, cell.animatedEmojiDescriptionStack, 0, null, 0, 0, 0, 1f, cell.getAdaptiveEmojiColorFilter(1, cell.descriptionLayout.getPaint().getColor()));
             canvas.restore();
@@ -741,7 +740,7 @@ class ChatMessageLinkPreview {
                 if (cell.instantViewLayout != null) {
                     canvas.save();
                     canvas.translate(l - cell.instantViewLayoutLeft, instantY);
-                    SpoilerEffect.layoutDrawMaybe(cell.instantViewLayout, canvas);
+                    cell.instantViewLayout.draw(canvas);
                     canvas.restore();
                 }
             } else {
@@ -803,7 +802,7 @@ class ChatMessageLinkPreview {
                 if (cell.instantViewLayout != null) {
                     canvas.save();
                     canvas.translate(linkX + cell.instantTextX, instantY + dp(10.5f));
-                    SpoilerEffect.layoutDrawMaybe(cell.instantViewLayout, canvas);
+                    cell.instantViewLayout.draw(canvas);
                     canvas.restore();
                 }
                 if (scaleRestore) {
@@ -920,7 +919,7 @@ class ChatMessageLinkPreview {
                     }
 //                    else if (documentAttachType != DOCUMENT_ATTACH_TYPE_DOCUMENT && drawPhotoImage && photoImage.isInsideImage(x, y)) {
 //                        linkPreviewPressed = true;
-//                        TLRPC.WebPage webPage = MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
+//                        TLGen_WebPage webPage = MessageObject.getMedia(currentMessageObject.messageOwner).webpage;
 //                        if (documentAttachType == DOCUMENT_ATTACH_TYPE_GIF && buttonState == -1 && SharedConfig.isAutoplayGifs() && (photoImage.getAnimation() == null || !TextUtils.isEmpty(webPage.embed_url))) {
 //                            linkPreviewPressed = false;
 //                            return false;
@@ -936,7 +935,7 @@ class ChatMessageLinkPreview {
                         } else {
                             MediaController.getInstance().pauseMessage(cell.currentMessageObject);
                         }
-                    } else if (cell.drawInstantView || cell.currentMessageObject != null && cell.currentMessageObject.currentEvent != null && cell.currentMessageObject.currentEvent.action instanceof TLRPC.TL_channelAdminLogEventActionEditMessage) {
+                    } else if (cell.drawInstantView || cell.currentMessageObject != null && cell.currentMessageObject.currentEvent != null && cell.currentMessageObject.currentEvent.action instanceof TLGen_ChannelAdminLogEventAction_channelAdminLogEventActionEditMessage) {
                         if (cell.delegate != null) {
                             cell.delegate.didPressInstantButton(cell, cell.drawInstantViewType);
                         }
@@ -946,7 +945,7 @@ class ChatMessageLinkPreview {
                             cell.delegate.didPressImage(cell, cell.lastTouchX, cell.lastTouchY, isWebP);
                         }
                     } else if (cell.currentMessageObject != null && !cell.currentMessageObject.preview) {
-                        TLRPC.WebPage webPage = MessageObject.getMedia(cell.currentMessageObject.messageOwner).webpage;
+                        TLGen_WebPage webPage = MessageObject.getMedia(cell.currentMessageObject.messageOwner).webpage;
                         if (webPage != null && !TextUtils.isEmpty(webPage.embed_url)/* && TextUtils.isEmpty(WebPlayerView.getYouTubeVideoId(webPage.embed_url))*/) {
                             if (cell.delegate != null) {
                                 cell.delegate.needOpenWebView(cell.currentMessageObject, webPage.embed_url, webPage.site_name, webPage.title, webPage.url, webPage.embed_width, webPage.embed_height);
@@ -1028,7 +1027,7 @@ class ChatMessageLinkPreview {
                                 cell.playSoundEffect(SoundEffectConstants.CLICK);
                             }
                         } else if (!cell.currentMessageObject.preview) {
-                            TLRPC.WebPage webPage = MessageObject.getMedia(cell.currentMessageObject.messageOwner).webpage;
+                            TLGen_WebPage webPage = MessageObject.getMedia(cell.currentMessageObject.messageOwner).webpage;
                             if (webPage != null && !TextUtils.isEmpty(webPage.embed_url)) {
                                 cell.delegate.needOpenWebView(cell.currentMessageObject, webPage.embed_url, webPage.site_name, webPage.title, webPage.url, webPage.embed_width, webPage.embed_height);
                             } else if (cell.buttonState == -1 || cell.buttonState == 3) {

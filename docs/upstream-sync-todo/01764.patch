@@ -1,0 +1,32 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryThemeSheet.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryThemeSheet.java
+index 9731441e5b298c8ecfbb331e5a7356be812a4368..254531164bdde90e6f7ae59a93333d868d206c99 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryThemeSheet.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryThemeSheet.java
+@@ -15,7 +15,7 @@ import org.telegram.messenger.ChatThemeController;
+ import org.telegram.messenger.LocaleController;
+ import org.telegram.messenger.MessagesController;
+ import org.telegram.messenger.R;
+-import org.telegram.tgnet.TLRPC;
++import org.telegram.tlgen.*;
+ import org.telegram.ui.ActionBar.BackDrawable;
+ import org.telegram.ui.ActionBar.Theme;
+ import org.telegram.ui.ActionBar.ThemeBind;
+@@ -99,15 +99,15 @@ public class StoryThemeSheet extends FrameLayout {
+         }
+ 
+         if (entry != null) {
+-            TLRPC.WallPaper wallpaper = null;
++            TLGen_WallPaper wallpaper = null;
+             if (entry.backgroundWallpaperPeerId != Long.MIN_VALUE) {
+                 if (entry.backgroundWallpaperPeerId < 0) {
+-                    TLRPC.ChatFull chatFull = MessagesController.getInstance(entry.currentAccount).getChatFull(-entry.backgroundWallpaperPeerId);
++                    TLGen_ChatFull chatFull = MessagesController.getInstance(entry.currentAccount).getChatFull(-entry.backgroundWallpaperPeerId);
+                     if (chatFull != null) {
+                         wallpaper = chatFull.wallpaper;
+                     }
+                 } else {
+-                    TLRPC.UserFull userFull = MessagesController.getInstance(entry.currentAccount).getUserFull(entry.backgroundWallpaperPeerId);
++                    TLGen_UserFull userFull = MessagesController.getInstance(entry.currentAccount).getUserFull(entry.backgroundWallpaperPeerId);
+                     if (userFull != null) {
+                         wallpaper = userFull.wallpaper;
+                     }

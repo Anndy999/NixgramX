@@ -21,6 +21,8 @@ import android.widget.Toast;
 
 import androidx.collection.LongSparseArray;
 
+import org.telegram.messenger.simbinding.SimBindActivity;
+import org.telegram.messenger.simbinding.SimBindController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.AuthTokensHelper;
@@ -38,6 +40,7 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.telegram.messenger.voip.GroupCallEngine;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
@@ -55,7 +58,6 @@ import org.telegram.ui.bots.BotBiometry;
 import org.telegram.ui.bots.BotDownloads;
 import org.telegram.ui.bots.BotLocation;
 import org.telegram.ui.bots.SetupEmojiStatusSheet;
-import org.telegram.utils.settings.SharedSettings;
 
 import java.util.ArrayList;
 import java.util.Set;
@@ -90,25 +92,27 @@ public class DebugSettingsActivity extends UniversalFragment {
     private static final int ID_UPDATE_ATTACH_BOTS = 27;
     private static final int ID_CLEAR_MINIAPPS = 29;
     private static final int ID_CLEAR_LOGIN_TOKENS = 30;
-    private static final int ID_NEW_BLUR = 31;
     private static final int ID_BROWSER_COLORS = 32;
     private static final int ID_VIDEO_QUALITIES = 33;
     private static final int ID_SYSTEM_BOLD_FONT = 34;
     private static final int ID_RELOAD_APP_CONFIG = 35;
     private static final int ID_FORCE_FORUM_TABS = 36;
     private static final int ID_MEMORY_DUMP = 37;
-    private static final int ID_WALLPAPER_SHADER = 38;
     private static final int ID_FRAME_METRICS = 39;
     private static final int ID_VIEW_METRICS = 41;
-    private static final int ID_EXPERIMENTAL = 42;
     private static final int ID_CLEAR_WIDGET_HEIGHTS = 43;
     private static final int ID_WIDGET_STATIC_LAYERS = 44;
     private static final int ID_FORGET_HINTS = 45;
-    private static final int ID_COMPACT_MODE = 46;
     private static final int ID_CALL_AUDIO_DEVICE = 47;
     private static final int ID_GROUP_CALL_ENGINE = 48;
     private static final int ID_SHOW_MIGRATION_HINT = 49;
-    private static final int ID_MTPROTO_RUST_ENGINE = 50;
+    private static final int ID_ROUND_VIDEO_SETTINGS = 51;
+    private static final int ID_AUDIO_RECORDER_SETTINGS = 52;
+    private static final int ID_HEADER_SETTINGS = 53;
+    private static final int ID_SIM_BIND_VERIFY = 55;
+    private static final int ID_SIM_BIND_NEGATIVE = 56;
+    private static final int ID_SIM_BIND_POSITIVE = 57;
+    private static final int ID_SIM_BIND_CHANGED = 58;
 
     @Override
     public boolean onFragmentCreate() {
@@ -184,7 +188,12 @@ public class DebugSettingsActivity extends UniversalFragment {
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
             items.add(UItem.asCheck(ID_FLOATING_DEBUG, getString(R.string.FloatingDebugEnable)).setChecked(SharedConfig.isFloatingDebugActive));
         }
-        items.add(UItem.asCheck(ID_EXPERIMENTAL, "Experimental settings").setChecked(SharedSettings.experimentalSettingsAllowed.get()));
+        items.add(UItem.asShadow(null));
+
+        items.add(UItem.asHeader(getString(R.string.SettingsExperimental)));
+        items.add(UItem.asButton(ID_ROUND_VIDEO_SETTINGS, getString(R.string.RoundVideoSettings)));
+        items.add(UItem.asButton(ID_AUDIO_RECORDER_SETTINGS, getString(R.string.AudioRecorderSettings)));
+        items.add(UItem.asButton(ID_HEADER_SETTINGS, getString(R.string.HeaderSettings)));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("Interface"));
@@ -194,12 +203,8 @@ public class DebugSettingsActivity extends UniversalFragment {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             items.add(UItem.asCheck(ID_SYSTEM_BOLD_FONT, getString(R.string.DebugMenuUseSystemBoldFont)).setChecked(SharedConfig.useSystemBoldFont));
         }
-        if (SharedConfig.canBlurChat() && Build.VERSION.SDK_INT >= 31) {
-            items.add(UItem.asCheck(ID_NEW_BLUR, "New GPU blur").setChecked(SharedConfig.useNewBlur));
-        }
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
             items.add(UItem.asCheck(ID_PHOTOVIEWER_BLUR, "Blur in photoviewer").setChecked(SharedConfig.photoViewerBlur));
-            items.add(UItem.asCheck(ID_WALLPAPER_SHADER, "Wallpaper shader").setChecked(!SharedConfig.fastWallpaperDisabled));
         }
         items.add(UItem.asCheck(ID_FORCE_FORUM_TABS, "Force Forum Tabs").setChecked(SharedConfig.forceForumTabs));
         items.add(UItem.asCheck(ID_FRAME_METRICS, "Frame metrics").setChecked(SharedConfig.frameMetricsEnabled));
@@ -207,7 +212,6 @@ public class DebugSettingsActivity extends UniversalFragment {
             items.add(UItem.asCheck(ID_VIEW_METRICS, "Debug view metrics").setChecked(SharedConfig.debugViewMetrics));
             items.add(UItem.asCheck(ID_WIDGET_STATIC_LAYERS, "Widget static layers").setChecked(SharedConfig.widgetStaticLayers));
         }
-        items.add(UItem.asCheck(ID_COMPACT_MODE, getString(R.string.CompactMode)).setChecked(SharedConfig.compactMode));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("Camera and media"));
@@ -220,8 +224,11 @@ public class DebugSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(null));
 
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asHeader("Network"));
-            items.add(UItem.asCheck(ID_MTPROTO_RUST_ENGINE, "MTProto engine: Rust").setChecked(SharedSettings.mtprotoRustEngine.get()));
+            items.add(UItem.asHeader("SIM binding"));
+            items.add(UItem.asButton(ID_SIM_BIND_VERIFY, "Verify SIM by SMS code"));
+            items.add(UItem.asButton(ID_SIM_BIND_POSITIVE, "Send Matched SIM report"));
+            items.add(UItem.asButton(ID_SIM_BIND_NEGATIVE, "Send SIM missing report"));
+            items.add(UItem.asButton(ID_SIM_BIND_CHANGED, "Send number mismatch report"));
             items.add(UItem.asShadow(null));
         }
 
@@ -283,10 +290,6 @@ public class DebugSettingsActivity extends UniversalFragment {
                 break;
             case ID_CLEAR_MEDIA_CACHE:
                 clearSentMediaCache();
-                break;
-            case ID_COMPACT_MODE:
-                SharedConfig.toggleCompactMode();
-                Theme.applyChatTheme(false, false);
                 break;
             case ID_FORGET_HINTS:
                 forgetAllHints();
@@ -383,13 +386,13 @@ public class DebugSettingsActivity extends UniversalFragment {
                 break;
             case ID_REMOVE_PREMIUM_SUGGESTIONS: {
                 getMessagesController().loadAppConfig();
-                TLRPC.TL_help_dismissSuggestion req = new TLRPC.TL_help_dismissSuggestion();
+                TLMethod_help_dismissSuggestion req = new TLMethod_help_dismissSuggestion();
                 req.suggestion = "VALIDATE_PHONE_NUMBER";
-                req.peer = new TLRPC.TL_inputPeerEmpty();
+                req.peer = new TLGen_InputPeer_inputPeerEmpty();
                 getConnectionsManager().sendRequest(req, (response, error) -> {
-                    TLRPC.TL_help_dismissSuggestion req2 = new TLRPC.TL_help_dismissSuggestion();
+                    TLMethod_help_dismissSuggestion req2 = new TLMethod_help_dismissSuggestion();
                     req2.suggestion = "VALIDATE_PASSWORD";
-                    req2.peer = new TLRPC.TL_inputPeerEmpty();
+                    req2.peer = new TLGen_InputPeer_inputPeerEmpty();
                     getConnectionsManager().sendRequest(req2, (res2, err2) -> {
                         getMessagesController().loadAppConfig();
                     });
@@ -435,9 +438,6 @@ public class DebugSettingsActivity extends UniversalFragment {
             case ID_CLEAR_LOGIN_TOKENS:
                 AuthTokensHelper.clearLogInTokens();
                 break;
-            case ID_NEW_BLUR:
-                SharedConfig.toggleUseNewBlur();
-                break;
             case ID_BROWSER_COLORS:
                 SharedConfig.toggleBrowserAdaptableColors();
                 break;
@@ -461,9 +461,6 @@ public class DebugSettingsActivity extends UniversalFragment {
             case ID_MEMORY_DUMP:
                 FileLog.getInstance().dumpMemory(true);
                 break;
-            case ID_WALLPAPER_SHADER:
-                SharedConfig.toggleFastWallpaperDisabled();
-                break;
             case ID_FRAME_METRICS:
                 SharedConfig.toggleFrameMetricsEnabled();
                 if (LaunchActivity.instance != null) {
@@ -475,8 +472,14 @@ public class DebugSettingsActivity extends UniversalFragment {
                 prefs.edit().putBoolean("debugViewMetrics", SharedConfig.debugViewMetrics = !SharedConfig.debugViewMetrics).apply();
                 break;
             }
-            case ID_EXPERIMENTAL:
-                SharedSettings.experimentalSettingsAllowed.toggle();
+            case ID_ROUND_VIDEO_SETTINGS:
+                presentFragment(new RoundVideoSettingsActivity());
+                break;
+            case ID_AUDIO_RECORDER_SETTINGS:
+                presentFragment(new AudioRecorderSettingsActivity());
+                break;
+            case ID_HEADER_SETTINGS:
+                presentFragment(new HeaderSettingsActivity());
                 break;
             case ID_CLEAR_WIDGET_HEIGHTS:
                 // Chats opened after this lay their widgets out as on first sight.
@@ -489,10 +492,26 @@ public class DebugSettingsActivity extends UniversalFragment {
                 // Frames drawn from now on follow it; one already in a layer keeps it until the next frame.
                 SharedConfig.toggleWidgetStaticLayers();
                 break;
-            case ID_MTPROTO_RUST_ENGINE: {
-                // tgnet reads it when an account's network starts: the running process keeps its engine.
-                boolean rust = SharedSettings.mtprotoRustEngine.toggle();
-                BulletinFactory.of(this).createSimpleBulletin(R.raw.info, rust ? "Rust MTProto engine after a restart" : "tgnet sessions after a restart").show();
+            case ID_SIM_BIND_VERIFY:
+                SimBindActivity.startBind(this, () -> {});
+                break;
+            case ID_SIM_BIND_POSITIVE:
+            case ID_SIM_BIND_NEGATIVE:
+            case ID_SIM_BIND_CHANGED: {
+                final int kind = item.id == ID_SIM_BIND_POSITIVE ? SimBindController.DEBUG_REPORT_MATCHED : item.id == ID_SIM_BIND_CHANGED ? SimBindController.DEBUG_REPORT_MISMATCH : SimBindController.DEBUG_REPORT_MISSING;
+                final String name = kind == SimBindController.DEBUG_REPORT_MATCHED ? "Matched" : kind == SimBindController.DEBUG_REPORT_MISMATCH ? "Number mismatch" : "SIM missing";
+                final SimBindController controller = SimBindController.getInstance(currentAccount);
+                if (!controller.isPrimary()) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, "This session is not the SIM binding primary: nothing is reported").show();
+                    break;
+                }
+                controller.debugSendReport(kind, ok -> {
+                    // the report may freeze the account, which replaces the whole screen stack before the answer comes
+                    if (fragmentView == null || !fragmentView.isAttachedToWindow() || isRemovingFromStack()) {
+                        return;
+                    }
+                    BulletinFactory.of(this).createSimpleBulletin(ok ? R.raw.done : R.raw.error, name + (ok ? " SIM report sent" : " SIM report failed")).show();
+                });
                 break;
             }
             default:
@@ -513,6 +532,7 @@ public class DebugSettingsActivity extends UniversalFragment {
         ChatThemeController.getInstance(currentAccount).clearCache();
         getMessagesController().getMainSettings().edit().remove("peerColors").remove("profilePeerColors").apply();
         org.telegram.ui.Dictation.DictationLid.forgetLanguage(); // [DICTATION]
+        NewsHints.resetAll(); // [NEWS] pinch to zoom, sources and translation cards show again
     }
 
     private void forgetAllHints() {
@@ -521,6 +541,7 @@ public class DebugSettingsActivity extends UniversalFragment {
         editor.remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew").remove("speedhint").remove("gifhint").remove("reminderhint").remove("soundHint").remove("themehint").remove("bganimationhint").remove("filterhint").remove("n_0").remove("storyprvhint").remove("storyhint").remove("storyhint2").remove("storydualhint").remove("storysvddualhint").remove("stories_camera").remove("dualcam").remove("dualmatrix").remove("dual_available").remove("archivehint").remove("askNotificationsAfter").remove("askNotificationsDuration").remove("viewoncehint").remove("voicepausehint").remove("taptostorysoundhint").remove("nothanos").remove("voiceoncehint").remove("savedhint").remove("savedsearchhint").remove("savedsearchtaghint").remove("newppsms").remove("monetizationadshint").remove("seekSpeedHintShowed").remove("unsupport_video/av01").remove("statusgiftpage").remove("multistorieshint").remove("trimvoicehint").remove("taptostoryhighlighthint").remove("proxycheckstatusip").remove("callmiconstart").remove("showchattagsinfo").remove("language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
         HintsController.resetAll();
         org.telegram.ui.Dictation.DictationLid.forgetLanguage(); // [DICTATION]
+        NewsHints.resetAll(); // [NEWS]
         SharedPrefsHelper.cleanupAccount(currentAccount);
         MessagesController.getEmojiSettings(currentAccount).edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
         MessagesController.getGlobalNotificationsSettings().edit().remove("disable_sharing_learn").remove("askedAboutFSILockscreen").apply();
@@ -675,7 +696,7 @@ public class DebugSettingsActivity extends UniversalFragment {
 
         showDialog(new ShareAlert(getParentActivity(), null, info.toString(), false, null, false) {
             @Override
-            protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+            protected void onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                 if (!showToast) return;
                 AndroidUtilities.runOnUIThread(() -> {
                     BulletinFactory.createInviteSentBulletin(getParentActivity(), contentView, dids.size(), dids.size() == 1 ? dids.valueAt(0).id : 0, count, getThemedColor(Theme.key_undo_background), getThemedColor(Theme.key_undo_infoColor)).show();

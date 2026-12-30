@@ -92,6 +92,8 @@ public final class ProfileButtonsGlass {
     /** The menus of the header's buttons: the glass of the button going over to the frosted glass of the open menu. */
     public final BlurredBackgroundDrawableViewFactory menuFactory;
     public final GlassSourceCrossfade menuSource;
+    /** The tabs of the media: the glass of the simple screens, no lens. */
+    public final BlurredBackgroundDrawableViewFactory tabsFactory;
 
     private final ReferenceList<View> views = new ReferenceList<>();
     private final ReferenceList<BlurredBackgroundDrawable> drawables = new ReferenceList<>();
@@ -121,6 +123,8 @@ public final class ProfileButtonsGlass {
         menuSource = new GlassSourceCrossfade(headerSource, new SettingsSource(simpleGlass.frostedFactory));
         menuFactory = createFactory(engine, menuSource);
         menuFactory.setLiquidGlassEffectAllowed(true);
+
+        tabsFactory = createFactory(engine, new SettingsSource(simpleGlass.factory));
     }
 
     private BlurredBackgroundDrawableViewFactory createFactory(GlassEngine engine, GlassSource source) {

@@ -44,6 +44,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -145,6 +146,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         listView.setAllowTapAboveContent(false);
         addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
         addView(listView.getOverlayView(), LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
+        addCaptureScrolledView(listView);
         listView.seedEmptyArticle();
         listView.resetHistoryBaseline();
 
@@ -161,6 +163,9 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         toolbar.setTopGradientVisible(false);
         updateSendButtonLocked();
         addView(toolbar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
+        // while the keyboard rises the layout is already resized and the toolbar still follows the keyboard below it
+        toolbar.setClipChildren(false);
+        setClipChildren(false);
 
         updateHistoryButtons();
         updateToolbarBlockType();
@@ -191,7 +196,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         @Override public void onAiStyle() {
             final RichEditorListView.SelectionEdit edit = listView.beginSelectionEdit();
             if (edit == null) return;
-            final TL_iv.RichMessage rich = edit.extractRichMessage();
+            final TLGen_RichMessage rich = edit.extractRichMessage();
             if (rich == null || rich.blocks.isEmpty()) return;
             new AIEditorAlert(getContext(), resourcesProvider)
                 .setText(rich)
@@ -202,8 +207,80 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
 
     private void updateToolbarTopOffset() {
         if (toolbar == null) return;
-        final int minTop = AndroidUtilities.statusBarHeight + (ActionBar.getCurrentActionBarHeight() - dp(44)) / 2 - dp(8);
-        toolbar.setTopButtonsOffset(Math.max(minTop, firstItemTopRaw()));
+        final int minTop = parentAlert.getSafeInsetTop() + (parentAlert.getLegacyHeaderRowHeight() - dp(44)) / 2 - dp(8);
+        // laid out at their top-most place, moved down to the list's top by a translation: the list's top moves every
+        // frame of a scroll or a keyboard's move, and a new layout of the sheet for each frame is too heavy
+        toolbar.setTopButtonsOffset(minTop);
+        toolbar.setTopButtonsTranslationY(Math.max(0, firstItemTopRaw() + (int) listView.getTranslationY() - minTop));
+    }
+
+    /*
+     * The editor is laid out higher with the keyboard (see onPreMeasure): its list moves from where it was to there with
+     * the keyboard, by a translation that goes with the keyboard's move.
+     */
+    private int settledListTop = -1;
+    private float listTopFrom;
+    private boolean listTopMoving, listTopOpening;
+    /** The list's own move when the keyboard has moved already (its inset came after it): not tied to the keyboard. */
+    private android.animation.ValueAnimator listTopAnimator;
+    /** Keyboard frames since the move started: none means the list moves on its own (see listTopFramesCheck). */
+    private int listTopFrames;
+    private final Runnable listTopFramesCheck = () -> {
+        if (listTopMoving && listTopAnimator == null && listTopFrames == 0) {
+            startListTopAnimator();
+        }
+    };
+
+    /** Stops the list's own move and puts the list at its place. */
+    private void cancelListTopMove() {
+        listView.removeCallbacks(listTopFramesCheck);
+        if (listTopAnimator != null) {
+            final android.animation.ValueAnimator animator = listTopAnimator;
+            listTopAnimator = null;
+            animator.cancel();
+        }
+        listTopMoving = false;
+        setListTopProgress(1f);
+    }
+
+    private void applyListTopMove(float visibility) {
+        if (listTopAnimator != null) {
+            return;
+        }
+        setListTopProgress(listTopOpening ? visibility : 1f - visibility);
+    }
+
+    /** The list's own move to its new place. */
+    private void startListTopAnimator() {
+        final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        animator.addUpdateListener(a -> {
+            if (listTopAnimator == a) {
+                setListTopProgress((float) a.getAnimatedValue());
+            }
+        });
+        animator.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator animation) {
+                if (listTopAnimator == animation) {
+                    listTopAnimator = null;
+                    listTopMoving = false;
+                    setListTopProgress(1f);
+                }
+            }
+        });
+        animator.setDuration(250);
+        animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        listTopAnimator = animator;
+        animator.start();
+    }
+
+    private void setListTopProgress(float progress) {
+        final float translation = listTopMoving ? listTopFrom * (1f - Utilities.clamp(progress, 1f, 0f)) : 0;
+        if (listView.getTranslationY() != translation) {
+            listView.setTranslationY(translation);
+            parentAlert.updateLayout(this, false, 0);
+            updateToolbarTopOffset();
+        }
     }
 
     private int firstItemTopRaw() {
@@ -248,7 +325,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         if (!(parentAlert.baseFragment instanceof ChatActivity)) return false;
         final ChatActivity chatActivity = (ChatActivity) parentAlert.baseFragment;
         if (!listView.canUndo()) return false;
-        final TL_iv.RichMessage rich = listView.buildDraftRichMessage();
+        final TLGen_RichMessage rich = listView.buildDraftRichMessage();
         AccountInstance.getInstance(currentAccount).getMediaDataController().saveDraft(
             chatActivity.getDialogId(),
             chatActivity.getDraftThreadId(),
@@ -298,7 +375,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
                 if (table == null) {
                     final RichTableCell focused = listView.findFocusedTableCell();
                     if (focused != null && focused.getModel() != null) {
-                        final TL_iv.pageTableCell cur = listView.focusedCellOf(focused);
+                        final TLGen_PageTableCell cur = listView.focusedCellOf(focused);
                         if (cur != null) {
                             listView.enterCellSelectionMode(focused, cur);
                             table = focused;
@@ -556,7 +633,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     private boolean keyboardVisible;
 
     private int bottomNavInset() {
-        return keyboardVisible || emojiPadding > 0 ? 0 : AndroidUtilities.navigationBarHeight;
+        return keyboardVisible || emojiPadding > 0 ? 0 : parentAlert.getSafeInsetBottom();
     }
 
     private int emojiVisibleHeight() {
@@ -567,19 +644,19 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     private void layoutBottomPanels() {
         final int emojiVisible = emojiVisibleHeight();
         if (emojiView != null) {
-            emojiView.setTranslationY(emojiViewVisible ? (emojiPadding - emojiVisible) + (emojiSearchOpened ? -parentAlert.currentPanTranslationY : 0) : 0);
+            emojiView.setTranslationY(emojiViewVisible ? (emojiPadding - emojiVisible) + (emojiSearchOpened ? keyboardLag : 0) : 0);
         }
         if (toolbar != null) {
             float inset = emojiViewVisible ? emojiVisible : bottomNavInset();
             if (!emojiViewVisible || emojiSearchOpened) {
-                inset += parentAlert.currentPanTranslationY;
+                inset -= keyboardLag;
             }
             toolbar.getBottomContainer().animate().cancel();
             toolbar.getBottomContainer().setTranslationY(-inset);
 
             float gradientInset = emojiViewVisible ? emojiVisible : 0;
             if (!emojiViewVisible || emojiSearchOpened) {
-                gradientInset += parentAlert.currentPanTranslationY;
+                gradientInset -= keyboardLag;
             }
             toolbar.setBottomGradientTranslationY(-gradientInset);
 
@@ -613,6 +690,17 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     }
 
     @Override
+    public boolean usesSimpleHeader() {
+        return false;
+    }
+
+    @Override
+    protected void collectCaptureViews(ArrayList<View> out) {
+        out.add(listView);
+        out.add(listView.getOverlayView());
+    }
+
+    @Override
     public int needsActionBar() {
         return 0;
     }
@@ -629,7 +717,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
 
     @Override
     public int getListTopPadding() {
-        return listView.getPaddingTop() - AndroidUtilities.statusBarHeight - ActionBar.getCurrentActionBarHeight();
+        return listView.getPaddingTop() - parentAlert.getSafeInsetTop() - parentAlert.getLegacyHeaderRowHeight();
     }
 
     @Override
@@ -653,8 +741,14 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         if (top == Integer.MAX_VALUE) {
             return Integer.MAX_VALUE;
         }
+        if (!listTopMoving && listView.getTranslationY() == 0 && !parentAlert.isKeyboardAnimating() && !parentAlert.isKeyboardTransitionPending()) {
+            // the place before a keyboard's move (its new layout comes before the move starts)
+            settledListTop = top;
+        }
+        // where the list is seen (see applyListTopMove)
+        top += (int) listView.getTranslationY();
         listView.setTopGlowOffset(Math.max(0, top));
-        final int adjusted = top - AndroidUtilities.statusBarHeight;
+        final int adjusted = top - parentAlert.getSafeInsetTop();
         int newOffset = dp(7);
         if (adjusted >= dp(7) && hadFirstChild) {
             newOffset = adjusted;
@@ -680,7 +774,8 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     @Override
     public void onPreMeasure(int availableWidth, int availableHeight) {
         final boolean wasKeyboardVisible = keyboardVisible;
-        keyboardVisible = parentAlert.sizeNotifierFrameLayout.measureKeyboardHeight() > dp(20);
+        // laid out for where the keyboard goes (a predicted hide gives the height back at once)
+        keyboardVisible = parentAlert.isImeTargetVisible();
         if (!keyboardVisible && wasKeyboardVisible) {
             if (menu != null) {
                 menu.dismiss();
@@ -692,7 +787,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
             paddingTop = dp(52);
             parentAlert.setAllowNestedScroll(false);
         } else {
-            if (!AndroidUtilities.isTablet() && AndroidUtilities.displaySize.x > AndroidUtilities.displaySize.y) {
+            if (parentAlert.isLandscapeSheet()) {
                 paddingTop = (int) (availableHeight / 3.5f);
             } else {
                 paddingTop = (availableHeight / 5 * 2);
@@ -703,7 +798,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
             }
             parentAlert.setAllowNestedScroll(true);
         }
-        paddingTop += AndroidUtilities.statusBarHeight + ActionBar.getCurrentActionBarHeight();
+        paddingTop += parentAlert.getSafeInsetTop() + parentAlert.getLegacyHeaderRowHeight();
 
         final int attachButtonsExtra = (listView.hasAnyText() || emojiViewVisible) ? 0 : parentAlert.getTypeButtonsHeight();
         final int paddingBottom = bottomNavInset() + dp(TOOLBAR_BOTTOM_INSET + 50) + attachButtonsExtra + emojiPadding;
@@ -727,10 +822,45 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         invalidate();
     }
 
+    /** How far (px) the keyboard still is below its target while it moves (negative while it goes down). */
+    private float keyboardLag;
+
     @Override
-    public void onPanTransitionStart(boolean keyboardVisible, int contentHeight) {
-        super.onPanTransitionStart(keyboardVisible, contentHeight);
+    public int getImeMode() {
+        // the editor's toolbar and its emoji panel are placed against the keyboard
+        return IME_RESIZE;
+    }
+
+    @Override
+    public boolean allowsImePrediction() {
+        // laid out for a predicted hide at once, the list and the toolbar move with it (see onKeyboardTransitionStart)
+        return true;
+    }
+
+    @Override
+    public void onKeyboardTransitionStart(boolean keyboardVisible) {
+        super.onKeyboardTransitionStart(keyboardVisible);
         this.keyboardVisible = keyboardVisible;
+        // the toolbar starts where the panels are (the keyboard's first frame may come later)
+        keyboardLag = parentAlert.getKeyboardTransitionLag();
+        // the list starts where it was seen (its new place is laid out already)
+        final int now = firstItemTopRaw();
+        final float seen = settledListTop >= 0 && !listTopMoving ? settledListTop : now + listView.getTranslationY();
+        listTopFrom = listView.getChildCount() > 0 ? seen - now : 0;
+        listTopOpening = keyboardVisible;
+        listTopMoving = listTopFrom != 0;
+        if (listTopAnimator != null) {
+            final android.animation.ValueAnimator animator = listTopAnimator;
+            listTopAnimator = null;
+            animator.cancel();
+        }
+        applyListTopMove(keyboardVisible ? 0f : 1f);
+        listTopFrames = 0;
+        if (listTopMoving) {
+            // no keyboard frame by the next frame (the keyboard had moved already): the list goes there on its own
+            listView.removeCallbacks(listTopFramesCheck);
+            listView.postOnAnimation(listTopFramesCheck);
+        }
         layoutBottomPanels();
         if (keyboardVisible && emojiViewVisible && !emojiSearchOpened) {
             hideEmojiPopup();
@@ -739,15 +869,30 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     }
 
     @Override
-    public void onContainerTranslationUpdated(float currentPanTranslationY) {
-        super.onContainerTranslationUpdated(currentPanTranslationY);
+    public void onKeyboardTransition(float visibility, float lag) {
+        super.onKeyboardTransition(visibility, lag);
+        keyboardLag = lag;
+        listTopFrames++;
+        applyListTopMove(visibility);
         layoutBottomPanels();
     }
 
     @Override
-    public void onPanTransitionEnd() {
-        super.onPanTransitionEnd();
-        keyboardVisible = parentAlert.sizeNotifierFrameLayout.measureKeyboardHeight() > dp(20);
+    public void onKeyboardTransitionEnd() {
+        super.onKeyboardTransitionEnd();
+        keyboardLag = 0;
+        listView.removeCallbacks(listTopFramesCheck);
+        if (listTopAnimator == null) {
+            if (listTopMoving && listTopFrames == 0) {
+                // the move ended with no keyboard frame: the list goes on its own
+                startListTopAnimator();
+            } else {
+                listTopMoving = false;
+                applyListTopMove(1f);
+            }
+        }
+        // where the keyboard went (a predicted hide ends before the keyboard's inset comes)
+        keyboardVisible = parentAlert.isImeTargetVisible();
         layoutBottomPanels();
         updateToolbarTopOffset();
     }
@@ -800,7 +945,21 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
     }
 
     @Override
+    public void onKeyboardReset() {
+        cancelListTopMove();
+        settledListTop = -1;
+    }
+
+    @Override
+    public void onSheetWindowSizeChanged() {
+        // the place seen belongs to the other size: a move that starts next starts from where the list is seen
+        settledListTop = -1;
+    }
+
+    @Override
     public void onHide() {
+        // a move of the list goes on while the layout fades out (it stops once hidden)
+        settledListTop = -1;
         if (commandSuggestions != null) commandSuggestions.hide();
         if (emojiViewVisible) hideEmojiPopup();
         if (sendButtonShown) {
@@ -842,7 +1001,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         }
         ArrayList<TLRPC.Photo> sendPhotos = listView.collectPhotos();
         ArrayList<TLRPC.Document> sendDocs = listView.collectDocuments();
-        final ArrayList<TLRPC.InputUser> sendUsers = RichMessageButtonUsers.collect(currentAccount, sendBlocks);
+        final ArrayList<TLGen_InputUser> sendUsers = RichMessageButtonUsers.collect(currentAccount, sendBlocks);
         long monoForumPeerId = 0;
         MessageObject replyToMsg = null;
         MessageObject replyToTopMsg = null;
@@ -917,7 +1076,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         message.peer_id = MessagesController.getInstance(currentAccount).getPeer(dialogId);
         message.from_id = MessagesController.getInstance(currentAccount).getPeer(UserConfig.getInstance(currentAccount).getClientUserId());
         message.flags2 |= TLObject.FLAG_13;
-        message.rich_message = new TL_iv.RichMessage();
+        message.rich_message = new TLGen_RichMessage();
         message.rich_message.blocks = previewBlocks;
         message.rich_message.photos = listView.collectPhotos();
         message.rich_message.documents = listView.collectDocuments();
@@ -1068,7 +1227,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
                 listView.pendingMediaRow = null;
                 alert.dismiss(true);
             }
-            @Override public void didSelectBot(TLRPC.User user) {}
+            @Override public void didSelectBot(TLGen_User user) {}
             @Override public void onCameraOpened() {}
             @Override public boolean needEnterComment() { return false; }
             @Override public void doOnIdle(Runnable runnable) { NotificationCenter.getInstance(currentAccount).doOnIdle(runnable); }
@@ -1191,10 +1350,10 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         int h = parentAlert.sizeNotifierFrameLayout.measureKeyboardHeight();
         if (h <= 0) {
             h = MessagesController.getGlobalEmojiSettings().getInt(
-                AndroidUtilities.displaySize.x > AndroidUtilities.displaySize.y ? "kbd_height_land3" : "kbd_height", dp(200));
+                parentAlert.isWindowLandscape() ? "kbd_height_land3" : "kbd_height", dp(200));
         }
         if (h <= 0) h = dp(200);
-        return h + AndroidUtilities.navigationBarHeight;
+        return h + parentAlert.getSafeInsetBottom();
     }
 
     private void createEmojiView() {
@@ -1202,7 +1361,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         emojiView = new EmojiView(parentAlert.baseFragment, true, false, false, getContext(), true, null, parentAlert.sizeNotifierFrameLayout, true, resourcesProvider, false);
         emojiView.setVisibility(GONE);
         emojiView.fixBottomTabContainerTranslation = false;
-        emojiView.setBottomInset(AndroidUtilities.navigationBarHeight);
+        emojiView.setBottomInset(parentAlert.getSafeInsetBottom());
         emojiView.hideBottomTabContainerBackground();
         emojiView.setDelegate(new EmojiView.EmojiViewDelegate() {
             @Override
@@ -1285,7 +1444,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
             final RichEditText et = listView.findFocusedEditText();
             if (et != null) {
                 et.requestEditFocus();
-                AndroidUtilities.showKeyboard(et);
+                parentAlert.showSoftInput(et);
             }
             hideEmojiPopup(true);
         } else {
@@ -1304,7 +1463,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         emojiViewVisible = true;
         emojiPadding = h;
         final RichEditText et = listView.findFocusedEditText();
-        if (et != null) AndroidUtilities.hideKeyboard(et);
+        if (et != null) parentAlert.hideSoftInput(et);
         if (toolbar != null) toolbar.setEmojiOpened(true);
         updateAttachButtons(false);
         requestLayout();
@@ -1346,7 +1505,8 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
 
     @Override
     public void onHidden() {
-
+        cancelListTopMove();
+        settledListTop = -1;
     }
 
     @Override

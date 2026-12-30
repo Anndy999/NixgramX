@@ -41,6 +41,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.utils.TextWatcherImpl;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.SharedAudioCell;
@@ -64,7 +65,6 @@ import org.telegram.utils.glass.source.GlassSourceRenderNode;
 import org.telegram.ui.Components.blur3.utils.Blur3Utils;
 import org.telegram.utils.glass.GlassEngine;
 import org.telegram.utils.glass.positions.GlassPositionsArray;
-import org.telegram.utils.glass.positions.GlassPositionsMerger;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -282,7 +282,6 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
 
         glassEngine.setRoot(containerView);
         glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
-        glassEngine.setPositionsMerger(new GlassPositionsMerger(Float.POSITIVE_INFINITY, dp(48)));
     }
 
     @Override
@@ -503,8 +502,8 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
 
         loadingSharedAudio = true;
 
-        final TLRPC.TL_messages_searchGlobal req = new TLRPC.TL_messages_searchGlobal();
-        req.filter = new TLRPC.TL_inputMessagesFilterMusic();
+        final TLMethod_messages_searchGlobal req = new TLMethod_messages_searchGlobal();
+        req.filter = new TLGen_MessagesFilter_inputMessagesFilterMusic();
         req.q = lastLoadingSharedAudioQuery = query == null ? "" : query;
         req.limit = 20;
         if (sharedAudio != null && sharedAudio.size() > 0) {
@@ -516,13 +515,13 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
         } else {
             req.offset_rate = 0;
             req.offset_id = 0;
-            req.offset_peer = new TLRPC.TL_inputPeerEmpty();
+            req.offset_peer = new TLGen_InputPeer_inputPeerEmpty();
         }
         loadingSharedAudioRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
             willLoadSharedAudio = false;
             loadingSharedAudio = false;
-            if (res instanceof TLRPC.messages_Messages) {
-                final TLRPC.messages_Messages r = (TLRPC.messages_Messages) res;
+            if (res instanceof TLGen_messages_Messages) {
+                final TLGen_messages_Messages r = (TLGen_messages_Messages) res;
                 MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                 MessagesController.getInstance(currentAccount).putChats(r.chats, false);
 
@@ -531,7 +530,7 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
                     sharedAudio.add(messageObject);
                 }
 
-                sharedAudioHasMore = r instanceof TLRPC.TL_messages_messagesSlice && sharedAudio.size() < r.count;
+                sharedAudioHasMore = r instanceof TLGen_messages_Messages_messagesSlice && sharedAudio.size() < r.count;
                 nextSearchRate = r.next_rate;
             } else {
                 sharedAudioHasMore = false;
@@ -547,7 +546,7 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
     private boolean globalAudioHasMore;
     private boolean loadingGlobalAudio;
     private boolean willLoadGlobalAudio;
-    private TLRPC.User globalAudioBot;
+    private TLGen_User globalAudioBot;
     private boolean resolvingGlobalAudioBot;
     private boolean failedToResolveGlobalAudioBot;
     private int loadingGlobalAudioRequestId = -1;
@@ -599,8 +598,8 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
         }
 
         loadingGlobalAudio = true;
-        final TLRPC.User self = UserConfig.getInstance(currentAccount).getCurrentUser();
-        final TLRPC.TL_messages_getInlineBotResults req = new TLRPC.TL_messages_getInlineBotResults();
+        final TLGen_User self = UserConfig.getInstance(currentAccount).getCurrentUser();
+        final TLMethod_messages_getInlineBotResults req = new TLMethod_messages_getInlineBotResults();
         req.bot = MessagesController.getInstance(currentAccount).getInputUser(globalAudioBot);
         req.peer = MessagesController.getInputPeer(self);
         req.offset = globalAudio.isEmpty() || globalAudioOffset == null ? "" : globalAudioOffset;
@@ -610,15 +609,15 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
             willLoadGlobalAudio = false;
             if (res != null) {
                 MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-                for (TLRPC.BotInlineResult r : res.results) {
-                    if (r instanceof TLRPC.TL_botInlineMediaResult) {
-                        final TLRPC.TL_botInlineMediaResult rMedia = (TLRPC.TL_botInlineMediaResult) r;
+                for (TLGen_BotInlineResult r : res.results) {
+                    if (r instanceof TLGen_BotInlineResult_botInlineMediaResult) {
+                        final TLGen_BotInlineResult_botInlineMediaResult rMedia = (TLGen_BotInlineResult_botInlineMediaResult) r;
                         if (rMedia.document != null) {
                             final TLRPC.TL_message message = new TLRPC.TL_message();
                             message.out = true;
                             message.id = globalAudioId--;
-                            message.peer_id = new TLRPC.TL_peerUser();
-                            message.from_id = new TLRPC.TL_peerUser();
+                            message.peer_id = new TLGen_Peer_peerUser();
+                            message.from_id = new TLGen_Peer_peerUser();
                             message.peer_id.user_id = message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                             message.date = (int) (System.currentTimeMillis() / 1000);
                             message.message = "";
@@ -674,8 +673,8 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
                     TLRPC.TL_message message = new TLRPC.TL_message();
                     message.out = true;
                     message.id = id;
-                    message.peer_id = new TLRPC.TL_peerUser();
-                    message.from_id = new TLRPC.TL_peerUser();
+                    message.peer_id = new TLGen_Peer_peerUser();
+                    message.from_id = new TLGen_Peer_peerUser();
                     message.peer_id.user_id = message.from_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
                     message.date = (int) (System.currentTimeMillis() / 1000);
                     message.message = "";
